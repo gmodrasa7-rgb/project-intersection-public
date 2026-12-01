@@ -233,6 +233,8 @@ def gate_3(sandbox: Path, root: Path, generated_path: Path) -> dict:
         )
     except subprocess.TimeoutExpired:
         return {"status": "FAIL", "reason": "CANONICAL_VERIFIER_TIMEOUT"}
+    except AuditError as exc:
+        return {"status": "FAIL", "reason": str(exc)}
     verifier_ok = proc.returncode == 0
     if not (byte_exact and semantic_exact and verifier_ok):
         return {"status": "FAIL", "reason": "RESULT_OR_VERIFIER_MISMATCH",
