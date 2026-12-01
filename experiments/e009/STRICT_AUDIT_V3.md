@@ -49,11 +49,12 @@ python run_capsule_v3.py --expected-commit "$(git rev-parse HEAD)" \
 ```
 
 The manifest is deterministic for a given commit. The manifest hash must be retained
-outside the mutable checkout. In GitHub Actions, configure repository variable
-`E009_MANIFEST_SHA256` to that digest for the exact audited commit. The workflow
-always runs compilation and unit tests; it runs G1-G6 only when this external pin is
-configured and matches. Do not calculate the expected hash and accept it in the same
-untrusted execution step as a substitute for an external trust anchor.
+outside the mutable checkout. In GitHub Actions, either configure repository variable
+`E009_MANIFEST_SHA256` or manually dispatch the workflow and supply the retained digest
+as `expected_manifest_sha256`. Both routes bind the expected digest to the exact audited
+commit. The workflow always runs compilation and unit tests; it runs G1-G6 only when
+this external pin is supplied and matches. Do not calculate the expected hash and accept
+it in the same untrusted execution step as a substitute for an external trust anchor.
 
 ## Current limitations
 - The test suite exercises deterministic G4 and receipt-schema behavior. Full G1-G6
