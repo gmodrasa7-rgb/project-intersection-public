@@ -1,0 +1,99 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import run_capsule_v3 as audit
+
+
+def fixture():
+    profiles = {}
+    stress = {}
+    for policy, regret, recovery, harm in [
+        ("TWO_RULE_SIMPLE", .06, .23, .001),
+        ("SECURITY_BOUNDED", .10, .25, .001),
+        ("MINIMAL_4VAR", .065, .22, 0.0),
+        ("PROJECT_V3", .09, .239, .016),
+    ]:
+        stress[policy] = {"n": 9600, "mean_regret": regret,
+                          "mean_recovery": recovery, "severe_harm_rate": harm}
+    for profile in audit.PROFILE_NAMES:
+        profiles[profile] = {
+            p: {"n": 3200, "mean_regret": v["mean_regret"]}
+            for p, v in stress.items()
+        }
+    best = .06
+    improvement = (best - .09) / best
+    criteria = {
+        audit.CRITERIA[0]: improvement >= .05,
+        audit.CRITERIA[1]: .239 <= 1.02 * .22,
+        audit.CRITERIA[2]: .016 <= .001 + .02,
+        audit.CRITERIA[3]: True,
+    }
+    return {
+        "status": audit.EXPECTED_STATUS, "case_count": 32,
+        "stress_primary_definition": "variant=stress, sigma in {0.08,0.15}, all preregistered weight profiles",
+        "stress_primary": stress, "stress_by_weight_profile": profiles,
+        "survival_criteria": {**criteria, audit.RESIDUAL: all(criteria.values())},
+        "profile_failures": [],
+        "project_v3_vs_best_simple_regret_improvement": improvement,
+    }
+
+
+class Gate4Tests(unittest.TestCase):
+    def test_canonical_structure_recomputes_negative_verdict(self):
+        result = audit.recompute_survival(fixture())
+        self.assertEqual(result["status"], "PASS")
+        self.assertFalse(result["computed_residual"])
+        self.assertEqual(result["criteria_count"], 4)
+
+    def test_missing_criterion_is_rejected(self):
+        data = fixture()
+        del data["survival_criteria"][audit.CRITERIA[0]]
+        with self.assertRaises(audit.AuditError):
+            audit.recompute_survival(data)
+
+    def test_flipped_criterion_is_rejected(self):
+        data = fixture()
+        data["survival_criteria"][audit.CRITERIA[0]] = True
+        with self.assertRaises(audit.AuditError):
+            audit.recompute_survival(data)
+
+    def test_duplicate_or_extra_profiles_are_rejected(self):
+        data = fixture()
+        data["stress_by_weight_profile"]["unregistered"] = {}
+        with self.assertRaises(audit.AuditError):
+            audit.recompute_survival(data)
+
+    def test_nonfinite_is_rejected(self):
+        data = fixture()
+        data["stress_primary"]["PROJECT_V3"]["mean_regret"] = float("nan")
+        with self.assertRaises(audit.AuditError):
+            audit.recompute_survival(data)
+
+    def test_denominator_drift_is_rejected(self):
+        data = fixture()
+        data["stress_primary"]["PROJECT_V3"]["n"] = 3200
+        with self.assertRaises(audit.AuditError):
+            audit.recompute_survival(data)
+
+
+class ReceiptTests(unittest.TestCase):
+    def test_receipt_required_key_removal_is_rejected(self):
+        receipt = {
+            "schema_version": "1.0", "experiment": "E009",
+            "execution_type": "PROJECT_RERUN_SYNTHETIC_NOT_INDEPENDENT",
+            "executable_spec_commit": "x", "benchmark_git_blob_sha": "x",
+            "benchmark_sha256": "x", "generated_result_sha256": "x",
+            "semantic_result_sha256": "x", "result_status": "x",
+            "policy_or_threshold_changes_after_spec_merge": False,
+            "independent_validation": False, "generation_promotion": False,
+            "scientific_evidence_boundary": "synthetic project rerun only",
+        }
+        del receipt["benchmark_sha256"]
+        with self.assertRaisesRegex(audit.AuditError, "SCHEMA_MISSING_REQUIRED_KEYS"):
+            audit._strict_receipt_schema(receipt)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
