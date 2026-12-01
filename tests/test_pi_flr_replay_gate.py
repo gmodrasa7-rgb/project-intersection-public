@@ -142,6 +142,28 @@ class ReplayGateTests(unittest.TestCase):
         self.assertEqual(gap["unmapped_material_paths"],["tools/unclassified_analysis.py"])
 
 
+    def test_e009_capsule_changes_have_explicit_replay_coverage(self):
+        expected = {
+            "knowledge/language-edition-register.json":
+                {"LANGUAGE_INVENTORY", "NAV_LINKS"},
+            "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json":
+                {"RISE_MANIFEST"},
+            "experiments/e009/STRICT_AUDIT_V3.md":
+                {"E009_SPEC", "NAV_LINKS"},
+            "experiments/e009/run_capsule_v3.py":
+                {"E009_SPEC", "E009_RESULT", "E009_CAPSULE_TESTS"},
+            "experiments/e009/test_capsule_v3.py":
+                {"E009_CAPSULE_TESTS", "FLR_META", "FLR_MUTANTS"},
+            ".github/workflows/e009-strict-audit-v3.yml":
+                {"E009_SPEC", "E009_RESULT", "E009_CAPSULE_TESTS",
+                 "FLR_META", "FLR_MUTANTS", "NAV_LINKS"},
+        }
+        for path, checks in expected.items():
+            plan = rg.planned_replay(self.data, [path])
+            self.assertEqual(set(plan["check_ids"]), checks, path)
+            self.assertEqual(plan["unmapped_material_paths"], [], path)
+
+
     def test_unmapped_python_change_blocks_scoped_success(self):
         plan=rg.planned_replay(self.data,["tools/unclassified_analysis.py"])
         self.assertEqual(plan["unmapped_material_paths"],["tools/unclassified_analysis.py"])
