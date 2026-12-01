@@ -70,6 +70,12 @@ class Gate4Tests(unittest.TestCase):
         with self.assertRaises(audit.AuditError):
             audit.recompute_survival(data)
 
+    def test_declared_policy_set_is_exact(self):
+        data = fixture()
+        data["policies"].remove("MAK_PLUS_POINTWISE")
+        with self.assertRaises(audit.AuditError):
+            audit.recompute_survival(data)
+
     def test_duplicate_or_extra_profiles_are_rejected(self):
         data = fixture()
         data["stress_by_weight_profile"]["unregistered"] = {}
@@ -117,6 +123,31 @@ class ReceiptTests(unittest.TestCase):
         del receipt["benchmark_sha256"]
         with self.assertRaisesRegex(audit.AuditError, "SCHEMA_MISSING_REQUIRED_KEYS"):
             audit._strict_receipt_schema(receipt)
+
+
+class FinalReceiptTests(unittest.TestCase):
+    def test_final_report_hash_and_gate_consistency(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            report_path = root / "report.json"
+            hash_path = root / "report.sha256"
+            report = {
+                "report_type": "E009_STRICT_AUDIT_V3",
+                "timestamp_utc": "2026-12-02T00:00:00+00:00",
+                "source_commit": "a" * 40,
+                "environment": {},
+                "scientific_boundary": {},
+                "overall_status": "PASS",
+                "gates": {f"G{i}": {"status": "PASS"} for i in range(1, 7)},
+            }
+            audit.atomic_json(report_path, report)
+            audit.atomic_text(hash_path, audit.sha256(report_path) + "\\n")
+            self.assertEqual(audit.verify_final_report(report_path, hash_path)["status"], "PASS")
+            report["gates"]["G3"] = {"status": "FAIL"}
+            audit.atomic_json(report_path, report)
+            audit.atomic_text(hash_path, audit.sha256(report_path) + "\\n")
+            self.assertEqual(audit.verify_final_report(report_path, hash_path)["reason"],
+                             "OVERALL_PASS_WITH_NONPASS_GATE")
 
 
 if __name__ == "__main__":
