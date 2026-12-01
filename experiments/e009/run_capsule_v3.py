@@ -437,11 +437,16 @@ def _strict_receipt_schema(receipt: dict) -> None:
 def gate_5(sandbox: Path, generated_path: Path) -> dict:
     result_path = sandbox / "RESULT.json"
     receipt_path = sandbox / "EXECUTION_RECEIPT.json"
-    original_result = result_path.read_bytes()
-    original_receipt = receipt_path.read_bytes()
-    tests = {}
     try:
-        original = json.loads(original_result)
+        original_result = result_path.read_bytes()
+        original_receipt = receipt_path.read_bytes()
+    except OSError as exc:
+        return {"status": "FAIL", "reason": f"MUTATION_BASELINE_READ_FAILED:{exc}"}
+
+    tests = {}
+    test_error = None
+    restoration_error = None
+    try:
         # M1: alter exactly one scalar: PROJECT_V3 primary regret.
         m1 = json.loads(original_result)
         old = m1["stress_primary"]["PROJECT_V3"]["mean_regret"]
@@ -455,7 +460,8 @@ def gate_5(sandbox: Path, generated_path: Path) -> dict:
             "mutated_fields": 1, "returncode": p.returncode,
             "expected_diagnostic_seen": exact_m1,
         }
-        # M2: remove a required receipt key and require the strict schema validator to reject it.
+
+        # M2: persist the receipt mutation and use the same validator called by G3.
         receipt = json.loads(original_receipt)
         del receipt["benchmark_sha256"]
         _write_mutated(receipt_path, receipt)
@@ -470,32 +476,42 @@ def gate_5(sandbox: Path, generated_path: Path) -> dict:
             "status": "PASS" if rejected and diagnostic == "SCHEMA_MISSING_REQUIRED_KEYS:benchmark_sha256" else "FAIL",
             "dropped_key": "benchmark_sha256", "diagnostic": diagnostic,
         }
-        # G4 oracle mutation: one criterion is flipped; recomputation must reject it.
+
+        # M3: flip one preregistered criterion and require G4 to reject it.
         try:
             mutated = json.loads(generated_path.read_text(encoding="utf-8"))
             mutated["survival_criteria"][CRITERIA[0]] = not mutated["survival_criteria"][CRITERIA[0]]
             recompute_survival(mutated)
             rejected_g4 = False
             diagnostic_g4 = "NO_REJECTION"
-        except (AuditError, KeyError, TypeError) as exc:
+        except (AuditError, KeyError, TypeError, AttributeError) as exc:
             rejected_g4 = True
             diagnostic_g4 = str(exc)
         tests["M3_criterion_flip"] = {
             "status": "PASS" if rejected_g4 else "FAIL", "diagnostic": diagnostic_g4,
         }
-    except (OSError, KeyError, TypeError, json.JSONDecodeError, subprocess.TimeoutExpired) as exc:
-        return {"status": "FAIL", "reason": f"MUTATION_TEST_ERROR:{type(exc).__name__}:{exc}",
-                "tests": tests}
+    except (OSError, KeyError, TypeError, AttributeError, json.JSONDecodeError,
+            subprocess.TimeoutExpired) as exc:
+        test_error = f"{type(exc).__name__}:{exc}"
     finally:
-        result_path.write_bytes(original_result)
-        receipt_path.write_bytes(original_receipt)
-    restored = sha256(result_path) == hashlib.sha256(original_result).hexdigest() and \
-               sha256(receipt_path) == hashlib.sha256(original_receipt).hexdigest()
+        try:
+            result_path.write_bytes(original_result)
+            receipt_path.write_bytes(original_receipt)
+        except OSError as exc:
+            restoration_error = f"{type(exc).__name__}:{exc}"
+
+    if restoration_error:
+        return {"status": "FAIL", "reason": "MUTATION_RESTORATION_FAILED:" + restoration_error,
+                "tests": tests}
+    restored = (sha256(result_path) == hashlib.sha256(original_result).hexdigest()
+                and sha256(receipt_path) == hashlib.sha256(original_receipt).hexdigest())
     tests["restoration"] = {"status": "PASS" if restored else "FAIL"}
+    if test_error:
+        return {"status": "FAIL", "reason": "MUTATION_TEST_ERROR:" + test_error,
+                "tests": tests, "original_artifacts_restored": restored}
     passed = all(v["status"] == "PASS" for v in tests.values())
     return {"status": "PASS" if passed else "FAIL", "tests": tests,
             "original_result_sha256_restored": restored}
-
 
 def verify_final_report(report_path: Path, hash_path: Path) -> dict:
     try:
