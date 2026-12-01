@@ -500,7 +500,8 @@ def run(args) -> int:
     g1 = gate_1(root, manifest_path, args.expected_commit, args.expected_manifest_sha256)
     gates["G1"] = g1
     if g1["status"] != "PASS":
-        return emit_report(root, manifest, gates, "FAIL")
+        overall = "INDETERMINATE" if g1["status"] == "INDETERMINATE" else "FAIL"
+        return emit_report(root, manifest, gates, overall)
     manifest = load_json(manifest_path)
     g2 = gate_2(root, args.timeout)
     gates["G2"] = {k: v for k, v in g2.items() if k not in ("sandbox_dir", "sandbox_parent", "generated_result")}
