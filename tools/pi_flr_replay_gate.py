@@ -22,8 +22,12 @@ RECEIPT="pi_flr_replay_receipt.json"
 COMMANDS={
     "README_L0":["python3","tools/check_readme_l0.py"],
     "LANGUAGE":["python3","tools/check_language_separation.py","--self-test"],
+    "LANGUAGE_INVENTORY":["python3","tools/audit_bilingual_navigation.py","--self-test"],
     "RISE_MANIFEST":["python3","tools/pi_rise_manifest_guard.py"],
     "E010_LINEAGE":["python3","tools/pi_flr_experiment_identity.py"],
+    "E009_SPEC":["python3","experiments/e009/validate.py"],
+    "E009_RESULT":["python3","experiments/e009/verify_result.py"],
+    "E009_CAPSULE_TESTS":["python3","-m","unittest","discover","-s","experiments/e009","-p","test_capsule_v3.py"],
     "NAV_LINKS":["python3","tools/check_public_navigation.py","--strict-all"],
     "PI_ACCESS":["python3","tools/audit_pi_access.py","--self-test"],
     "FLR_META":["python3","tools/pi_flr_audit.py"],
@@ -48,7 +52,13 @@ RULE_CHECKS={
 DIRECT_PATH_CHECKS = {
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
+    "knowledge/language-edition-register.json": ("LANGUAGE_INVENTORY", "NAV_LINKS"),
+    "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
     ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),
+    ".github/workflows/e009-strict-audit-v3.yml": ("E009_SPEC", "E009_RESULT", "E009_CAPSULE_TESTS", "FLR_META", "FLR_MUTANTS", "NAV_LINKS"),
+    "experiments/e009/STRICT_AUDIT_V3.md": ("E009_SPEC", "NAV_LINKS"),
+    "experiments/e009/run_capsule_v3.py": ("E009_SPEC", "E009_RESULT", "E009_CAPSULE_TESTS"),
+    "experiments/e009/test_capsule_v3.py": ("E009_CAPSULE_TESTS", "FLR_META", "FLR_MUTANTS"),
 }
 
 
