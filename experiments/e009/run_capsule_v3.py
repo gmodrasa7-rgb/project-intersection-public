@@ -601,7 +601,7 @@ def emit_report(root: Path, manifest: dict, gates: dict, overall: str) -> int:
             return 1
         print(f"[{overall}] {REPORT} sha256={digest}")
         for name in sorted(report["gates"]):
-            print(name, report["gates"][name]["status"])
+            print(name, json.dumps(report["gates"][name], ensure_ascii=False, sort_keys=True))
         return 0 if overall == "PASS" else 1
     except (OSError, AuditError, KeyError, TypeError) as exc:
         print(f"RECEIPT_FAILURE:{exc}", file=sys.stderr)
