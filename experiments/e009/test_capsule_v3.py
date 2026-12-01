@@ -79,6 +79,19 @@ class Gate4Tests(unittest.TestCase):
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_valid_receipt_schema_is_accepted(self):
+        receipt = {
+            "schema_version": "1.0", "experiment": "E009",
+            "execution_type": "PROJECT_RERUN_SYNTHETIC_NOT_INDEPENDENT",
+            "executable_spec_commit": "x", "benchmark_git_blob_sha": "x",
+            "benchmark_sha256": "x", "generated_result_sha256": "x",
+            "semantic_result_sha256": "x", "result_status": "x",
+            "policy_or_threshold_changes_after_spec_merge": False,
+            "independent_validation": False, "generation_promotion": False,
+            "scientific_evidence_boundary": "synthetic project rerun only",
+        }
+        audit._strict_receipt_schema(receipt)
+
     def test_receipt_required_key_removal_is_rejected(self):
         receipt = {
             "schema_version": "1.0", "experiment": "E009",
