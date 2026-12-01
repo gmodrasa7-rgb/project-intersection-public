@@ -10,7 +10,7 @@ version preserves the receipt and explicitly writes the re-executed result.
 
 ## Gate contract
 - G1: checks actual Git HEAD, externally pinned manifest SHA-256, exact source file set,
-  and separate RESULT/receipt hashes.
+  reference artifacts, and the E009 workflow, language inventory, and PI-FLR replay controls.
 - G2: bounded benchmark execution with explicit `--out`; keeps committed receipt.
   This is a temporary working directory, **not** an OS security sandbox: the subprocess
   retains the runner's user permissions, inherited environment, network and filesystem access.
@@ -57,8 +57,10 @@ this external pin is supplied and matches. Do not calculate the expected hash an
 it in the same untrusted execution step as a substitute for an external trust anchor.
 
 ## Current limitations
-- The test suite exercises deterministic G4 and receipt-schema behavior. Full G1-G6
-  reproduction still requires a clean checkout and a separately pinned manifest digest.
+- The test suite exercises deterministic G4, receipt-schema, and final-report behavior.
+  Full G1-G6 reproduction still requires a clean checkout and a separately pinned manifest digest.
+- PI-FLR's scoped replay now maps the E009 runner, test, docs, and workflow paths to
+  explicit E009 validation, canonical result reproduction, capsule tests, and replay controls.
 - The canonical `verify_result.py` is unchanged. Its failure interface is
   human-readable text/SystemExit, not a stable machine-readable error-code API.
 - No changes are made to frozen E009 benchmark source, result, receipt, or protocol.
