@@ -1,0 +1,42 @@
+name: E009 Strict Audit Capsule v3
+
+on:
+  push:
+    branches:
+      - "audit/e009-strict-capsule-v3-20261202"
+  pull_request:
+    paths:
+      - "experiments/e009/**"
+      - ".github/workflows/e009-strict-audit-v3.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  strict-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and unit-test
+        working-directory: experiments/e009
+        run: |
+          python -m py_compile run_capsule_v3.py test_capsule_v3.py
+          python -m unittest -v test_capsule_v3.py
+      - name: Execute strict reproduction gates
+        working-directory: experiments/e009
+        env:
+          PINNED_COMMIT: ${{ github.sha }}
+        run: |
+          python run_capsule_v3.py --init-manifest --commit "$PINNED_COMMIT"
+          MANIFEST_SHA="$(sha256sum MANIFEST_SHA256_V3.json | cut -d ' ' -f 1)"
+          echo "Manifest SHA-256: $MANIFEST_SHA"
+          python run_capsule_v3.py \
+            --expected-commit "$PINNED_COMMIT" \
+            --expected-manifest-sha256 "$MANIFEST_SHA"
