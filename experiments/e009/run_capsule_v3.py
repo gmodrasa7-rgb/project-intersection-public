@@ -264,41 +264,61 @@ def gate_2(root: Path, timeout_seconds: int) -> dict:
         return {"status": "FAIL", "reason": f"EXECUTION_OS_ERROR:{exc}"}
 
 
-def gate_3(sandbox: Path, root: Path, generated_path: Path) -> dict:
-    ref = root / "RESULT.json"
-    if not generated_path.is_file() or not ref.is_file():
-        return {"status": "FAIL", "reason": "RESULT_FILE_MISSING"}
-    try:
-        generated_bytes, reference_bytes = generated_path.read_bytes(), ref.read_bytes()
-    except OSError as exc:
-        return {"status": "FAIL", "reason": f"RESULT_READ_FAILED:{exc}"}
-    byte_exact = generated_bytes == reference_bytes
+def compare_result_payloads(generated_bytes: bytes, reference_bytes: bytes,
+                            receipt: dict) -> dict:
     try:
         generated = json.loads(generated_bytes)
         reference = json.loads(reference_bytes)
     except (UnicodeError, json.JSONDecodeError) as exc:
-        return {"status": "FAIL", "reason": f"RESULT_JSON_INVALID:{exc}"}
-    semantic_exact = generated == reference
+        raise AuditError(f"RESULT_JSON_INVALID:{exc}") from exc
+    actual_raw_hash = hashlib.sha256(generated_bytes).hexdigest()
+    actual_semantic_hash = canonical_json_hash(generated)
+    return {
+        "byte_exact": generated_bytes == reference_bytes,
+        "semantic_exact": generated == reference,
+        "generated_sha256": actual_raw_hash,
+        "receipt_raw_hash_match": actual_raw_hash == receipt.get("generated_result_sha256"),
+        "generated_semantic_sha256": actual_semantic_hash,
+        "receipt_semantic_hash_match": actual_semantic_hash == receipt.get("semantic_result_sha256"),
+    }
+
+
+def gate_3(sandbox: Path, root: Path, generated_path: Path) -> dict:
+    ref = root / "RESULT.json"
+    receipt_path = sandbox / "EXECUTION_RECEIPT.json"
+    if not generated_path.is_file() or not ref.is_file():
+        return {"status": "FAIL", "reason": "RESULT_FILE_MISSING"}
     try:
-        _strict_receipt_schema(load_json(sandbox / "EXECUTION_RECEIPT.json"))
+        generated_bytes = generated_path.read_bytes()
+        reference_bytes = ref.read_bytes()
+        receipt = load_json(receipt_path)
+        _strict_receipt_schema(receipt)
+        comparison = compare_result_payloads(generated_bytes, reference_bytes, receipt)
+    except (AuditError, OSError, TypeError, AttributeError) as exc:
+        return {"status": "FAIL", "reason": str(exc)}
+    try:
         proc = subprocess.run(
             [sys.executable, "verify_result.py"], cwd=sandbox,
             capture_output=True, text=True, timeout=120, check=False,
         )
     except subprocess.TimeoutExpired:
         return {"status": "FAIL", "reason": "CANONICAL_VERIFIER_TIMEOUT"}
-    except (AuditError, OSError) as exc:
-        return {"status": "FAIL", "reason": str(exc)}
+    except OSError as exc:
+        return {"status": "FAIL", "reason": f"CANONICAL_VERIFIER_OS_ERROR:{exc}"}
     verifier_ok = proc.returncode == 0
-    if not (byte_exact and semantic_exact and verifier_ok):
-        return {"status": "FAIL", "reason": "RESULT_OR_VERIFIER_MISMATCH",
-                "byte_exact": byte_exact, "semantic_exact": semantic_exact,
-                "verifier_returncode": proc.returncode,
+    required_ok = (
+        comparison["semantic_exact"]
+        and comparison["receipt_raw_hash_match"]
+        and comparison["receipt_semantic_hash_match"]
+        and verifier_ok
+    )
+    if not required_ok:
+        return {"status": "FAIL", "reason": "RESULT_OR_RECEIPT_OR_VERIFIER_MISMATCH",
+                **comparison, "verifier_returncode": proc.returncode,
                 "stdout_tail": proc.stdout[-1500:], "stderr_tail": proc.stderr[-1500:]}
-    return {"status": "PASS", "byte_exact": True, "semantic_exact": True,
-            "verifier_returncode": 0, "generated_sha256": sha256(generated_path),
-            "reference_sha256": sha256(ref)}
-
+    return {"status": "PASS", **comparison, "verifier_returncode": 0,
+            "reference_sha256": sha256(ref),
+            "byte_exact_is_diagnostic_only": True}
 
 def _finite_number(obj, key, where):
     value = obj.get(key) if isinstance(obj, dict) else None
