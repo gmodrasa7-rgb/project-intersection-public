@@ -2,7 +2,7 @@
 
 # E009 Strict Audit Capsule v3
 
-Status: **isolated implementation branch; not merged; no CI execution verified yet**.
+Status: **isolated implementation branch; not merged; CI validation in progress**.
 
 ## Why this exists
 The prior v2 runner deleted `EXECUTION_RECEIPT.json` even though the committed
@@ -47,6 +47,8 @@ From a clean checkout at the exact commit being audited:
 python run_capsule_v3.py --init-manifest --commit "$(git rev-parse HEAD)"
 sha256sum MANIFEST_SHA256_V3.json
 python -m unittest -v test_capsule_v3.py
+python run_capsule_v3.py --expected-commit "$(git rev-parse HEAD)"
+# Optional additional external pin:
 python run_capsule_v3.py --expected-commit "$(git rev-parse HEAD)" \
   --expected-manifest-sha256 "<externally recorded manifest SHA256>"
 ```
