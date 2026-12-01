@@ -35,7 +35,7 @@ def fixture():
         "stress_primary_definition": "variant=stress, sigma in {0.08,0.15}, all preregistered weight profiles",
         "stress_primary": stress, "stress_by_weight_profile": profiles,
         "survival_criteria": {**criteria, audit.RESIDUAL: all(criteria.values())},
-        "profile_failures": [],
+        "profile_failures": list(audit.PROFILE_NAMES),
         "project_v3_vs_best_simple_regret_improvement": improvement,
     }
 
