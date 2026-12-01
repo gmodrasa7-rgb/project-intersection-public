@@ -146,6 +146,8 @@ class ReplayGateTests(unittest.TestCase):
         expected = {
             "knowledge/language-edition-register.json":
                 {"LANGUAGE_INVENTORY", "NAV_LINKS"},
+            "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json":
+                {"RISE_MANIFEST"},
             "experiments/e009/STRICT_AUDIT_V3.md":
                 {"E009_SPEC", "NAV_LINKS"},
             "experiments/e009/run_capsule_v3.py":
