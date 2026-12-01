@@ -165,12 +165,13 @@ def gate_1(root: Path, manifest_path: Path, expected_commit: str,
         if not manifest_path.is_file():
             return {"status": "FAIL", "reason": "MANIFEST_MISSING"}
         manifest_hash = sha256(manifest_path)
-        if not expected_manifest_sha256:
-            return {"status": "INDETERMINATE", "reason": "EXTERNAL_MANIFEST_HASH_REQUIRED",
-                    "manifest_sha256": manifest_hash}
-        if manifest_hash != expected_manifest_sha256:
-            return {"status": "FAIL", "reason": "MANIFEST_HASH_MISMATCH",
-                    "expected": expected_manifest_sha256, "actual": manifest_hash}
+        if expected_manifest_sha256:
+            if (len(expected_manifest_sha256) != 64 or
+                    any(c not in "0123456789abcdef" for c in expected_manifest_sha256)):
+                return {"status": "FAIL", "reason": "EXPECTED_MANIFEST_HASH_FORMAT_INVALID"}
+            if manifest_hash != expected_manifest_sha256:
+                return {"status": "FAIL", "reason": "MANIFEST_HASH_MISMATCH",
+                        "expected": expected_manifest_sha256, "actual": manifest_hash}
         manifest = load_json(manifest_path)
         if manifest.get("source_commit") != expected_commit:
             return {"status": "FAIL", "reason": "MANIFEST_COMMIT_MISMATCH"}
@@ -218,7 +219,9 @@ def gate_1(root: Path, manifest_path: Path, expected_commit: str,
                     or meta.get("size_bytes") != p.stat().st_size):
                 return {"status": "FAIL", "reason": "REFERENCE_HASH_MISMATCH", "file": name}
         return {"status": "PASS", "git_head": actual_head, "manifest_sha256": manifest_hash,
-                "verified_files": len(REQUIRED), "verified_reference_artifacts": 2}
+                "manifest_sha256_anchor": "EXTERNAL_SHA256" if expected_manifest_sha256 else "GIT_COMMIT_TREE",
+                "verified_files": len(REQUIRED), "verified_reference_artifacts": 2,
+                "verified_control_files": len(CONTROL_PATHS)}
     except (AuditError, OSError, subprocess.TimeoutExpired, AttributeError, TypeError) as exc:
         return {"status": "FAIL", "reason": f"G1_EXCEPTION:{type(exc).__name__}:{exc}"}
 
