@@ -470,13 +470,11 @@ def verify_final_report(report_path: Path, hash_path: Path) -> dict:
         for name in expected_names:
             if not isinstance(gates[name], dict) or gates[name].get("status") not in allowed:
                 return {"status": "FAIL", "reason": f"INVALID_GATE_STATUS:{name}"}
-        if gates["G6"].get("status") != "PASS":
-            return {"status": "FAIL", "reason": "G6_NOT_PASS_IN_FINAL_REPORT"}
-        if report.get("overall_status") == "PASS" and any(gates[f"G{i}"].get("status") != "PASS" for i in range(1, 6)):
+        if report.get("overall_status") == "PASS" and any(gates[f"G{i}"].get("status") != "PASS" for i in range(1, 7)):
             return {"status": "FAIL", "reason": "OVERALL_PASS_WITH_NONPASS_GATE"}
         if report.get("overall_status") not in {"PASS", "FAIL", "INDETERMINATE"}:
             return {"status": "FAIL", "reason": "INVALID_OVERALL_STATUS"}
-        gate_statuses = [gates[f"G{i}"].get("status") for i in range(1, 6)]
+        gate_statuses = [gates[f"G{i}"].get("status") for i in range(1, 7)]
         if report["overall_status"] == "FAIL" and "FAIL" not in gate_statuses:
             return {"status": "FAIL", "reason": "OVERALL_FAIL_WITHOUT_FAILED_GATE"}
         if report["overall_status"] == "INDETERMINATE" and "INDETERMINATE" not in gate_statuses:
@@ -524,6 +522,15 @@ def emit_report(root: Path, manifest: dict, gates: dict, overall: str) -> int:
         hash_path.write_text(digest + "\n", encoding="ascii", newline="\n")
         final_check = verify_final_report(report_path, hash_path)
         if final_check["status"] != "PASS":
+            report["gates"]["G6"] = {"status": "FAIL", "reason": final_check.get("reason", "FINAL_REPORT_RECHECK_FAILED")}
+            report["overall_status"] = "FAIL"
+            atomic_json(report_path, report)
+            digest = sha256(report_path)
+            hash_path.write_text(digest + "\\n", encoding="ascii", newline="\\n")
+            second_check = verify_final_report(report_path, hash_path)
+            if second_check["status"] != "PASS":
+                print(f"RECEIPT_FAILURE:{second_check}", file=sys.stderr)
+                return 1
             return 1
         print(f"[{overall}] {REPORT} sha256={digest}")
         for name in sorted(report["gates"]):
