@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent
 CONTROL_PATHS = (
     ".github/workflows/e009-strict-audit-v3.yml",
     "knowledge/language-edition-register.json",
+    "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json",
     "tests/test_pi_flr_replay_gate.py",
     "tools/pi_flr_replay_gate.py",
 )
