@@ -144,6 +144,8 @@ class ReplayGateTests(unittest.TestCase):
 
     def test_e009_capsule_changes_have_explicit_replay_coverage(self):
         expected = {
+            "knowledge/language-edition-register.json":
+                {"LANGUAGE_INVENTORY", "NAV_LINKS"},
             "experiments/e009/STRICT_AUDIT_V3.md":
                 {"E009_SPEC", "NAV_LINKS"},
             "experiments/e009/run_capsule_v3.py":
