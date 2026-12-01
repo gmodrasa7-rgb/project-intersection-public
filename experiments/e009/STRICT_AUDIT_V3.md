@@ -1,3 +1,5 @@
+<!-- PI-LANGUAGE-EXEMPT: Technical audit protocol; executable source, tests and CI are canonical. This is reviewer-facing implementation metadata, not a bilingual research or public narrative edition. -->
+
 # E009 Strict Audit Capsule v3
 
 Status: **isolated implementation branch; not merged; no CI execution verified yet**.
