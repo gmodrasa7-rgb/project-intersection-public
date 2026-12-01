@@ -145,7 +145,7 @@ class FinalReceiptTests(unittest.TestCase):
             self.assertEqual(audit.verify_final_report(report_path, hash_path)["status"], "PASS")
             report["gates"]["G3"] = {"status": "FAIL"}
             audit.atomic_json(report_path, report)
-            audit.atomic_text(hash_path, audit.sha256(report_path) + "\\n")
+            audit.atomic_text(hash_path, audit.sha256(report_path) + "\n")
             self.assertEqual(audit.verify_final_report(report_path, hash_path)["reason"],
                              "OVERALL_PASS_WITH_NONPASS_GATE")
 
