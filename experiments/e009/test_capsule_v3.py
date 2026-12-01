@@ -141,7 +141,7 @@ class FinalReceiptTests(unittest.TestCase):
                 "gates": {f"G{i}": {"status": "PASS"} for i in range(1, 7)},
             }
             audit.atomic_json(report_path, report)
-            audit.atomic_text(hash_path, audit.sha256(report_path) + "\\n")
+            audit.atomic_text(hash_path, audit.sha256(report_path) + "\n")
             self.assertEqual(audit.verify_final_report(report_path, hash_path)["status"], "PASS")
             report["gates"]["G3"] = {"status": "FAIL"}
             audit.atomic_json(report_path, report)
