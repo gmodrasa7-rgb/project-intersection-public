@@ -526,7 +526,7 @@ def emit_report(root: Path, manifest: dict, gates: dict, overall: str) -> int:
             report["overall_status"] = "FAIL"
             atomic_json(report_path, report)
             digest = sha256(report_path)
-            hash_path.write_text(digest + "\\n", encoding="ascii", newline="\\n")
+            hash_path.write_text(digest + "\n", encoding="ascii", newline="\n")
             second_check = verify_final_report(report_path, hash_path)
             if second_check["status"] != "PASS":
                 print(f"RECEIPT_FAILURE:{second_check}", file=sys.stderr)
