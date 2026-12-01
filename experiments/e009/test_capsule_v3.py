@@ -28,7 +28,7 @@ def fixture():
         audit.CRITERIA[0]: improvement >= .05,
         audit.CRITERIA[1]: .239 <= 1.02 * .22,
         audit.CRITERIA[2]: .016 <= .001 + .02,
-        audit.CRITERIA[3]: True,
+        audit.CRITERIA[3]: False,
     }
     return {
         "status": audit.EXPECTED_STATUS, "case_count": 32,
