@@ -171,8 +171,8 @@ def gate_1(root: Path, manifest_path: Path, expected_commit: str,
                 return {"status": "FAIL", "reason": "REFERENCE_HASH_MISMATCH", "file": name}
         return {"status": "PASS", "git_head": actual_head, "manifest_sha256": manifest_hash,
                 "verified_files": len(REQUIRED), "verified_reference_artifacts": 2}
-    except AuditError as exc:
-        return {"status": "FAIL", "reason": str(exc)}
+    except (AuditError, OSError, subprocess.TimeoutExpired, AttributeError, TypeError) as exc:
+        return {"status": "FAIL", "reason": f"G1_EXCEPTION:{type(exc).__name__}:{exc}"}
 
 
 def gate_2(root: Path, timeout_seconds: int) -> dict:
@@ -180,10 +180,10 @@ def gate_2(root: Path, timeout_seconds: int) -> dict:
     tmp = Path(tempfile.mkdtemp(prefix="e009_capsule_v3_"))
     sandbox = tmp / "e009"
     sandbox.mkdir()
-    for name in REQUIRED:
-        shutil.copy2(root / name, sandbox / name)
     out = sandbox / "REEXECUTED_RESULT.json"
     try:
+        for name in REQUIRED:
+            shutil.copy2(root / name, sandbox / name)
         proc = subprocess.run(
             [sys.executable, "benchmark.py", "--execute", "--out", str(out)],
             cwd=sandbox, capture_output=True, text=True, timeout=timeout_seconds, check=False,
@@ -217,7 +217,10 @@ def gate_3(sandbox: Path, root: Path, generated_path: Path) -> dict:
     ref = root / "RESULT.json"
     if not generated_path.is_file() or not ref.is_file():
         return {"status": "FAIL", "reason": "RESULT_FILE_MISSING"}
-    generated_bytes, reference_bytes = generated_path.read_bytes(), ref.read_bytes()
+    try:
+        generated_bytes, reference_bytes = generated_path.read_bytes(), ref.read_bytes()
+    except OSError as exc:
+        return {"status": "FAIL", "reason": f"RESULT_READ_FAILED:{exc}"}
     byte_exact = generated_bytes == reference_bytes
     try:
         generated = json.loads(generated_bytes)
@@ -465,7 +468,7 @@ def verify_final_report(report_path: Path, hash_path: Path) -> dict:
             return {"status": "FAIL", "reason": "FINAL_GATE_SET_MISMATCH"}
         allowed = {"PASS", "FAIL", "INDETERMINATE", "NOT_RUN"}
         for name in expected_names:
-            if gates[name].get("status") not in allowed:
+            if not isinstance(gates[name], dict) or gates[name].get("status") not in allowed:
                 return {"status": "FAIL", "reason": f"INVALID_GATE_STATUS:{name}"}
         if gates["G6"].get("status") != "PASS":
             return {"status": "FAIL", "reason": "G6_NOT_PASS_IN_FINAL_REPORT"}
@@ -484,7 +487,7 @@ def verify_final_report(report_path: Path, hash_path: Path) -> dict:
             return {"status": "FAIL", "reason": "FINAL_REPORT_HASH_MISMATCH",
                     "expected": expected_hash, "actual": actual_hash}
         return {"status": "PASS", "final_report_sha256": actual_hash}
-    except (AuditError, OSError, UnicodeError) as exc:
+    except (AuditError, OSError, UnicodeError, AttributeError, TypeError) as exc:
         return {"status": "FAIL", "reason": str(exc)}
 
 
