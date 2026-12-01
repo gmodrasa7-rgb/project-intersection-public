@@ -226,6 +226,7 @@ def gate_3(sandbox: Path, root: Path, generated_path: Path) -> dict:
         return {"status": "FAIL", "reason": f"RESULT_JSON_INVALID:{exc}"}
     semantic_exact = generated == reference
     try:
+        _strict_receipt_schema(load_json(sandbox / "EXECUTION_RECEIPT.json"))
         proc = subprocess.run(
             [sys.executable, "verify_result.py"], cwd=sandbox,
             capture_output=True, text=True, timeout=120, check=False,
