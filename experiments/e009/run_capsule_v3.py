@@ -21,7 +21,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CONTROL_PATHS = (".github/workflows/e009-strict-audit-v3.yml",)
+CONTROL_PATHS = (
+    ".github/workflows/e009-strict-audit-v3.yml",
+    "knowledge/language-edition-register.json",
+    "tests/test_pi_flr_replay_gate.py",
+    "tools/pi_flr_replay_gate.py",
+)
 REQUIRED = (
     "benchmark.py",
     "verify_result.py",
