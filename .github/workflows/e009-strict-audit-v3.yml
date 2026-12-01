@@ -59,3 +59,14 @@ jobs:
             ARGS+=(--expected-manifest-sha256 "$EXPECTED_MANIFEST_SHA256")
           fi
           python run_capsule_v3.py "${ARGS[@]}"
+
+      - name: Upload strict audit report and checksum
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e009-strict-audit-v3-report
+          path: |
+            experiments/e009/EXTERNAL_REPRO_REPORT_V3.json
+            experiments/e009/EXTERNAL_REPRO_REPORT_V3.sha256
+          if-no-files-found: warn
+          retention-days: 30
