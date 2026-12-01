@@ -10,6 +10,7 @@ def fixture():
     profiles = {}
     stress = {}
     for policy, regret, recovery, harm in [
+        ("MAK_PLUS_POINTWISE", .11, .25, .004),
         ("TWO_RULE_SIMPLE", .06, .23, .001),
         ("SECURITY_BOUNDED", .10, .25, .001),
         ("MINIMAL_4VAR", .065, .22, 0.0),
@@ -31,7 +32,8 @@ def fixture():
         audit.CRITERIA[3]: False,
     }
     return {
-        "status": audit.EXPECTED_STATUS, "case_count": 32,
+        "schema_version": "1.0", "status": audit.EXPECTED_STATUS, "case_count": 32,
+        "policies": list(audit.POLICIES),
         "stress_primary_definition": "variant=stress, sigma in {0.08,0.15}, all preregistered weight profiles",
         "stress_primary": stress, "stress_by_weight_profile": profiles,
         "survival_criteria": {**criteria, audit.RESIDUAL: all(criteria.values())},
@@ -92,9 +94,9 @@ class ReceiptTests(unittest.TestCase):
         receipt = {
             "schema_version": "1.0", "experiment": "E009",
             "execution_type": "PROJECT_RERUN_SYNTHETIC_NOT_INDEPENDENT",
-            "executable_spec_commit": "x", "benchmark_git_blob_sha": "x",
-            "benchmark_sha256": "x", "generated_result_sha256": "x",
-            "semantic_result_sha256": "x", "result_status": "x",
+            "executable_spec_commit": "a" * 40, "benchmark_git_blob_sha": "b" * 40,
+            "benchmark_sha256": "c" * 64, "generated_result_sha256": "d" * 64,
+            "semantic_result_sha256": "e" * 64, "result_status": "PROJECT_V3_RESIDUAL_SURVIVES_FALSE",
             "policy_or_threshold_changes_after_spec_merge": False,
             "independent_validation": False, "generation_promotion": False,
             "scientific_evidence_boundary": "synthetic project rerun only",
