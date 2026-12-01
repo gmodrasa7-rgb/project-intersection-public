@@ -11,9 +11,9 @@ The prior v2 runner deleted `EXECUTION_RECEIPT.json` even though the committed
 version preserves the receipt and explicitly writes the re-executed result.
 
 ## Gate contract
-- G1: checks actual Git HEAD, externally pinned manifest SHA-256, exact source file set,
-  reference artifacts, and the E009 workflow, language inventory, PI-RISE publication manifest,
-  and PI-FLR replay controls.
+- G1: checks actual Git HEAD as the primary immutable trust anchor, exact source-file and
+  control-file sets, reference artifacts, and their SHA-256/size values. An externally
+  retained manifest digest is an optional additional pin, not a prerequisite.
 - G2: bounded benchmark execution with explicit `--out`; keeps committed receipt.
   This is a temporary working directory, **not** an OS security sandbox: the subprocess
   retains the runner's user permissions, inherited environment, network and filesystem access.
@@ -51,17 +51,18 @@ python run_capsule_v3.py --expected-commit "$(git rev-parse HEAD)" \
   --expected-manifest-sha256 "<externally recorded manifest SHA256>"
 ```
 
-The manifest is deterministic for a given commit. The manifest hash must be retained
-outside the mutable checkout. In GitHub Actions, either configure repository variable
-`E009_MANIFEST_SHA256` or manually dispatch the workflow and supply the retained digest
-as `expected_manifest_sha256`. Both routes bind the expected digest to the exact audited
-commit. The workflow always runs compilation and unit tests; it runs G1-G6 only when
-this external pin is supplied and matches. Do not calculate the expected hash and accept
-it in the same untrusted execution step as a substitute for an external trust anchor.
+The manifest is deterministic for a given commit. The Git commit SHA supplied by the
+GitHub event is the primary trust anchor: G1 checks that HEAD equals that SHA and that
+every registered source/control file is unchanged from the committed tree. An externally
+retained manifest digest can be supplied through repository variable
+`E009_MANIFEST_SHA256` or the optional manual-dispatch input
+`expected_manifest_sha256` as an additional independent pin. The workflow always runs
+compilation, unit tests, and G1-G6; an optional external digest is checked if supplied.
 
 ## Current limitations
 - The test suite exercises deterministic G4, receipt-schema, and final-report behavior.
-  Full G1-G6 reproduction still requires a clean checkout and a separately pinned manifest digest.
+  Full G1-G6 reproduction runs in a clean GitHub Actions checkout; an external manifest
+  digest is optional additional assurance.
 - PI-FLR's scoped replay now maps the E009 runner, test, docs, workflow, language-register, and PI-RISE-manifest paths to
   explicit E009 validation, canonical result reproduction, capsule tests, and replay controls.
 - The canonical `verify_result.py` is unchanged. Its failure interface is
