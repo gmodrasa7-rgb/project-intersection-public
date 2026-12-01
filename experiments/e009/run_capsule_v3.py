@@ -28,6 +28,9 @@ REQUIRED = (
     "EXECUTION_RECEIPT.json",
     "EXECUTABLE_PROTOCOL_v1_1.md",
     "paired_observation_audit.py",
+    "run_capsule_v3.py",
+    "test_capsule_v3.py",
+    "STRICT_AUDIT_V3.md",
 )
 POLICIES = ("TWO_RULE_SIMPLE", "SECURITY_BOUNDED", "MINIMAL_4VAR", "PROJECT_V3")
 PROFILE_NAMES = ("safety_heavy", "balanced", "adaptability_heavy")
@@ -146,6 +149,12 @@ def gate_1(root: Path, manifest_path: Path, expected_commit: str,
         registered = manifest.get("files")
         if not isinstance(registered, dict) or set(registered) != set(REQUIRED):
             return {"status": "FAIL", "reason": "MANIFEST_FILE_SET_MISMATCH"}
+        diff = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", *REQUIRED],
+                              cwd=root, timeout=15, check=False)
+        if diff.returncode != 0:
+            return {"status": "FAIL", "reason": "WORKTREE_SOURCE_DIFFERS_FROM_COMMIT"}
+        if diff.returncode not in (0, 1):
+            return {"status": "FAIL", "reason": "GIT_DIFF_CHECK_FAILED", "returncode": diff.returncode}
         for name in REQUIRED:
             p = root / name
             if not p.is_file():
@@ -320,7 +329,7 @@ def gate_4(generated_path: Path) -> dict:
     try:
         return recompute_survival(load_json(generated_path))
     except AuditError as exc:
-        return {"status": "INDETERMINATE", "reason": str(exc)}
+        return {"status": "FAIL", "reason": str(exc)}
 
 
 def _write_mutated(path: Path, value) -> None:
@@ -424,6 +433,10 @@ def verify_final_report(report_path: Path, hash_path: Path) -> dict:
                 return {"status": "FAIL", "reason": f"INVALID_GATE_STATUS:{name}"}
         if gates["G6"].get("status") != "PASS":
             return {"status": "FAIL", "reason": "G6_NOT_PASS_IN_FINAL_REPORT"}
+        if report.get("overall_status") == "PASS" and any(gates[f"G{i}"].get("status") != "PASS" for i in range(1, 6)):
+            return {"status": "FAIL", "reason": "OVERALL_PASS_WITH_NONPASS_GATE"}
+        if report.get("overall_status") not in {"PASS", "FAIL", "INDETERMINATE"}:
+            return {"status": "FAIL", "reason": "INVALID_OVERALL_STATUS"}
         expected_hash = hash_path.read_text(encoding="ascii").strip()
         actual_hash = sha256(report_path)
         if expected_hash != actual_hash:
