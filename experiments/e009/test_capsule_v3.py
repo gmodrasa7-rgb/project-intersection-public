@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -93,6 +94,34 @@ class Gate4Tests(unittest.TestCase):
         data["stress_primary"]["PROJECT_V3"]["n"] = 3200
         with self.assertRaises(audit.AuditError):
             audit.recompute_survival(data)
+
+
+class ArtifactComparisonTests(unittest.TestCase):
+    def test_semantic_result_and_receipt_hash_allow_formatting_difference(self):
+        value = {"policy": "PROJECT_V3", "note": "é", "regret": 0.25}
+        generated = json.dumps(value, sort_keys=True, separators=(",", ":"),
+                               ensure_ascii=False).encode("utf-8")
+        reference = json.dumps(value, indent=2, ensure_ascii=False).encode("utf-8")
+        receipt = {
+            "generated_result_sha256": hashlib.sha256(generated).hexdigest(),
+            "semantic_result_sha256": audit.canonical_json_hash(value),
+        }
+        result = audit.compare_result_payloads(generated, reference, receipt)
+        self.assertFalse(result["byte_exact"])
+        self.assertTrue(result["semantic_exact"])
+        self.assertTrue(result["receipt_raw_hash_match"])
+        self.assertTrue(result["receipt_semantic_hash_match"])
+
+    def test_receipt_raw_hash_mutation_is_rejected(self):
+        value = {"regret": 0.25}
+        generated = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+        receipt = {
+            "generated_result_sha256": "0" * 64,
+            "semantic_result_sha256": audit.canonical_json_hash(value),
+        }
+        result = audit.compare_result_payloads(generated, generated, receipt)
+        self.assertFalse(result["receipt_raw_hash_match"])
+        self.assertTrue(result["receipt_semantic_hash_match"])
 
 
 class ReceiptTests(unittest.TestCase):
