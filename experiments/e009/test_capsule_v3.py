@@ -41,6 +41,15 @@ def fixture():
 
 
 class Gate4Tests(unittest.TestCase):
+    def test_committed_e009_result_recomputes_exactly(self):
+        source = Path(__file__).resolve().parent / "RESULT.json"
+        data = json.loads(source.read_text(encoding="utf-8"))
+        result = audit.recompute_survival(data)
+        self.assertEqual(result["status"], "PASS")
+        self.assertFalse(result["computed_residual"])
+        self.assertEqual(result["profile_failures"], list(audit.PROFILE_NAMES))
+        self.assertAlmostEqual(result["recomputed_improvement"], -0.42348132449545167, places=12)
+
     def test_canonical_structure_recomputes_negative_verdict(self):
         result = audit.recompute_survival(fixture())
         self.assertEqual(result["status"], "PASS")
