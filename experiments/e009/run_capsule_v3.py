@@ -32,7 +32,7 @@ REQUIRED = (
     "test_capsule_v3.py",
     "STRICT_AUDIT_V3.md",
 )
-POLICIES = ("TWO_RULE_SIMPLE", "SECURITY_BOUNDED", "MINIMAL_4VAR", "PROJECT_V3")
+POLICIES = ("MAK_PLUS_POINTWISE", "TWO_RULE_SIMPLE", "SECURITY_BOUNDED", "MINIMAL_4VAR", "PROJECT_V3")
 PROFILE_NAMES = ("safety_heavy", "balanced", "adaptability_heavy")
 CRITERIA = (
     "criterion_regret_5pct_better_than_best_simple",
@@ -119,7 +119,6 @@ def init_manifest(root: Path, commit: str, out: Path) -> None:
             name: {"sha256": sha256(root / name), "size_bytes": (root / name).stat().st_size}
             for name in ("RESULT.json", "EXECUTION_RECEIPT.json")
         },
-        "environment": {"python": platform.python_version(), "implementation": platform.python_implementation()},
         "scientific_boundary": "synthetic project rerun only; not independent validation",
     }
     atomic_json(out, manifest)
@@ -151,9 +150,9 @@ def gate_1(root: Path, manifest_path: Path, expected_commit: str,
             return {"status": "FAIL", "reason": "MANIFEST_FILE_SET_MISMATCH"}
         diff = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", *REQUIRED],
                               cwd=root, timeout=15, check=False)
-        if diff.returncode != 0:
+        if diff.returncode == 1:
             return {"status": "FAIL", "reason": "WORKTREE_SOURCE_DIFFERS_FROM_COMMIT"}
-        if diff.returncode not in (0, 1):
+        if diff.returncode != 0:
             return {"status": "FAIL", "reason": "GIT_DIFF_CHECK_FAILED", "returncode": diff.returncode}
         for name in REQUIRED:
             p = root / name
@@ -167,7 +166,8 @@ def gate_1(root: Path, manifest_path: Path, expected_commit: str,
             return {"status": "FAIL", "reason": "REFERENCE_SET_MISMATCH"}
         for name, meta in refs.items():
             p = root / name
-            if not p.is_file() or meta.get("sha256") != sha256(p):
+            if (not p.is_file() or meta.get("sha256") != sha256(p)
+                    or meta.get("size_bytes") != p.stat().st_size):
                 return {"status": "FAIL", "reason": "REFERENCE_HASH_MISMATCH", "file": name}
         return {"status": "PASS", "git_head": actual_head, "manifest_sha256": manifest_hash,
                 "verified_files": len(REQUIRED), "verified_reference_artifacts": 2}
@@ -260,10 +260,17 @@ def _policy_metrics(container, policy, where):
 
 
 def recompute_survival(data: dict) -> dict:
+    if not isinstance(data, dict):
+        raise AuditError("RESULT_ROOT_NOT_OBJECT")
+    if data.get("schema_version") != "1.0":
+        raise AuditError("RESULT_SCHEMA_VERSION_MISMATCH")
     if data.get("status") != EXPECTED_STATUS:
         raise AuditError("EVIDENCE_BOUNDARY_STATUS_MISMATCH")
     if data.get("case_count") != 32:
         raise AuditError("CASE_COUNT_MISMATCH")
+    declared_policies = data.get("policies")
+    if not isinstance(declared_policies, list) or len(declared_policies) != len(POLICIES) or set(declared_policies) != set(POLICIES):
+        raise AuditError("POLICY_SET_MISMATCH")
     if data.get("stress_primary_definition") != "variant=stress, sigma in {0.08,0.15}, all preregistered weight profiles":
         raise AuditError("PRIMARY_STRESS_DEFINITION_MISMATCH")
     stress = data.get("stress_primary")
@@ -331,7 +338,7 @@ def recompute_survival(data: dict) -> dict:
 def gate_4(generated_path: Path) -> dict:
     try:
         return recompute_survival(load_json(generated_path))
-    except AuditError as exc:
+    except (AuditError, TypeError, AttributeError, KeyError) as exc:
         return {"status": "FAIL", "reason": str(exc)}
 
 
@@ -351,10 +358,35 @@ def _strict_receipt_schema(receipt: dict) -> None:
     missing = required - set(receipt)
     if missing:
         raise AuditError("SCHEMA_MISSING_REQUIRED_KEYS:" + ",".join(sorted(missing)))
-    if receipt.get("experiment") != "E009":
-        raise AuditError("SCHEMA_INVALID_EXPERIMENT")
+    if receipt.get("schema_version") != "1.0" or receipt.get("experiment") != "E009":
+        raise AuditError("SCHEMA_INVALID_VERSION_OR_EXPERIMENT")
+    string_fields = (
+        "execution_type", "executable_spec_commit", "benchmark_git_blob_sha",
+        "benchmark_sha256", "generated_result_sha256", "semantic_result_sha256",
+        "result_status", "scientific_evidence_boundary",
+    )
+    for key in string_fields:
+        if not isinstance(receipt.get(key), str) or not receipt[key].strip():
+            raise AuditError(f"SCHEMA_INVALID_STRING:{key}")
+    for key in ("benchmark_sha256", "generated_result_sha256", "semantic_result_sha256"):
+        value = receipt[key]
+        if len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+            raise AuditError(f"SCHEMA_INVALID_SHA256:{key}")
+    for key in ("policy_or_threshold_changes_after_spec_merge", "independent_validation", "generation_promotion"):
+        if type(receipt.get(key)) is not bool:
+            raise AuditError(f"SCHEMA_INVALID_BOOLEAN:{key}")
+    if receipt.get("execution_type") != "PROJECT_RERUN_SYNTHETIC_NOT_INDEPENDENT":
+        raise AuditError("EVIDENCE_BOUNDARY_EXECUTION_TYPE_DRIFT")
+    if receipt.get("result_status") != "PROJECT_V3_RESIDUAL_SURVIVES_FALSE":
+        raise AuditError("EVIDENCE_BOUNDARY_RESULT_STATUS_DRIFT")
+    if receipt.get("scientific_evidence_boundary") != "synthetic project rerun only":
+        raise AuditError("EVIDENCE_BOUNDARY_TEXT_DRIFT")
+    if receipt.get("policy_or_threshold_changes_after_spec_merge") is not False:
+        raise AuditError("POST_SPEC_TUNING_REPORTED")
     if receipt.get("independent_validation") is not False:
         raise AuditError("EVIDENCE_BOUNDARY_DRIFT")
+    if receipt.get("generation_promotion") is not False:
+        raise AuditError("GENERATION_PROMOTION_DRIFT")
 
 
 def gate_5(sandbox: Path, generated_path: Path) -> dict:
@@ -441,6 +473,11 @@ def verify_final_report(report_path: Path, hash_path: Path) -> dict:
             return {"status": "FAIL", "reason": "OVERALL_PASS_WITH_NONPASS_GATE"}
         if report.get("overall_status") not in {"PASS", "FAIL", "INDETERMINATE"}:
             return {"status": "FAIL", "reason": "INVALID_OVERALL_STATUS"}
+        gate_statuses = [gates[f"G{i}"].get("status") for i in range(1, 6)]
+        if report["overall_status"] == "FAIL" and "FAIL" not in gate_statuses:
+            return {"status": "FAIL", "reason": "OVERALL_FAIL_WITHOUT_FAILED_GATE"}
+        if report["overall_status"] == "INDETERMINATE" and "INDETERMINATE" not in gate_statuses:
+            return {"status": "FAIL", "reason": "OVERALL_INDETERMINATE_WITHOUT_INDETERMINATE_GATE"}
         expected_hash = hash_path.read_text(encoding="ascii").strip()
         actual_hash = sha256(report_path)
         if expected_hash != actual_hash:
@@ -466,6 +503,8 @@ def emit_report(root: Path, manifest: dict, gates: dict, overall: str) -> int:
             "unique_stress_decisions_per_policy": 3200,
             "metric_rows_per_policy": 9600,
             "weight_profiles_reweight_same_decisions": True,
+            "execution_isolation": "temporary working directory only; same OS user and inherited environment/network/filesystem permissions; not a security sandbox",
+            "report_hash_anchor": "adjacent checksum sidecar is self-consistency only; preserve digest externally for independent tamper detection",
         },
         "overall_status": overall,
         "gates": gates,
@@ -476,7 +515,7 @@ def emit_report(root: Path, manifest: dict, gates: dict, overall: str) -> int:
         draft = load_json(report_path)
         if set(draft["gates"]) != {f"G{i}" for i in range(1, 7)}:
             raise AuditError("DRAFT_GATE_SET_INVALID")
-        report["gates"]["G6"] = {"status": "PASS", "method": "final-file-reopen-and-detached-sha256"}
+        report["gates"]["G6"] = {"status": "PASS", "method": "final-file-reopen-and-adjacent-sha256-sidecar"}
         atomic_json(report_path, report)
         digest = sha256(report_path)
         hash_path.write_text(digest + "\n", encoding="ascii", newline="\n")
