@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+CONTROL_PATHS = (".github/workflows/e009-strict-audit-v3.yml",)
 REQUIRED = (
     "benchmark.py",
     "verify_result.py",
@@ -89,6 +90,23 @@ def atomic_json(path: Path, value) -> None:
         raise
 
 
+def atomic_text(path: Path, value: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="ascii", newline="\n") as f:
+            f.write(value)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
 def git_head(root: Path) -> str:
     p = subprocess.run(
         ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True,
@@ -109,6 +127,7 @@ def init_manifest(root: Path, commit: str, out: Path) -> None:
         if not p.is_file():
             raise AuditError(f"REQUIRED_FILE_MISSING:{name}")
         files[name] = {"sha256": sha256(p), "size_bytes": p.stat().st_size}
+    repo_root = root.parents[1]
     manifest = {
         "manifest_version": "3.0",
         "experiment": "E009",
@@ -118,6 +137,10 @@ def init_manifest(root: Path, commit: str, out: Path) -> None:
         "reference_artifacts": {
             name: {"sha256": sha256(root / name), "size_bytes": (root / name).stat().st_size}
             for name in ("RESULT.json", "EXECUTION_RECEIPT.json")
+        },
+        "control_files": {
+            name: {"sha256": sha256(repo_root / name), "size_bytes": (repo_root / name).stat().st_size}
+            for name in CONTROL_PATHS
         },
         "scientific_boundary": "synthetic project rerun only; not independent validation",
     }
@@ -159,14 +182,33 @@ def gate_1(root: Path, manifest_path: Path, expected_commit: str,
             if not p.is_file():
                 return {"status": "FAIL", "reason": "SOURCE_FILE_MISSING", "file": name}
             meta = registered[name]
-            if meta.get("sha256") != sha256(p) or meta.get("size_bytes") != p.stat().st_size:
+            if (not isinstance(meta, dict) or meta.get("sha256") != sha256(p)
+                    or meta.get("size_bytes") != p.stat().st_size):
                 return {"status": "FAIL", "reason": "SOURCE_FILE_HASH_MISMATCH", "file": name}
+        repo_root = root.parents[1]
+        control = manifest.get("control_files")
+        if not isinstance(control, dict) or set(control) != set(CONTROL_PATHS):
+            return {"status": "FAIL", "reason": "CONTROL_FILE_SET_MISMATCH"}
+        for name, meta in control.items():
+            p = repo_root / name
+            if (not p.is_file() or not isinstance(meta, dict)
+                    or meta.get("sha256") != sha256(p)
+                    or meta.get("size_bytes") != p.stat().st_size):
+                return {"status": "FAIL", "reason": "CONTROL_FILE_HASH_MISMATCH", "file": name}
+        control_diff = subprocess.run(
+            ["git", "diff", "--quiet", "HEAD", "--", *CONTROL_PATHS],
+            cwd=repo_root, timeout=15, check=False,
+        )
+        if control_diff.returncode != 0:
+            return {"status": "FAIL", "reason": "CONTROL_FILE_WORKTREE_DIFF",
+                    "returncode": control_diff.returncode}
         refs = manifest.get("reference_artifacts")
         if not isinstance(refs, dict) or set(refs) != {"RESULT.json", "EXECUTION_RECEIPT.json"}:
             return {"status": "FAIL", "reason": "REFERENCE_SET_MISMATCH"}
         for name, meta in refs.items():
             p = root / name
-            if (not p.is_file() or meta.get("sha256") != sha256(p)
+            if (not p.is_file() or not isinstance(meta, dict)
+                    or meta.get("sha256") != sha256(p)
                     or meta.get("size_bytes") != p.stat().st_size):
                 return {"status": "FAIL", "reason": "REFERENCE_HASH_MISMATCH", "file": name}
         return {"status": "PASS", "git_head": actual_head, "manifest_sha256": manifest_hash,
@@ -236,7 +278,7 @@ def gate_3(sandbox: Path, root: Path, generated_path: Path) -> dict:
         )
     except subprocess.TimeoutExpired:
         return {"status": "FAIL", "reason": "CANONICAL_VERIFIER_TIMEOUT"}
-    except AuditError as exc:
+    except (AuditError, OSError) as exc:
         return {"status": "FAIL", "reason": str(exc)}
     verifier_ok = proc.returncode == 0
     if not (byte_exact and semantic_exact and verifier_ok):
@@ -519,14 +561,14 @@ def emit_report(root: Path, manifest: dict, gates: dict, overall: str) -> int:
         report["gates"]["G6"] = {"status": "PASS", "method": "final-file-reopen-and-adjacent-sha256-sidecar"}
         atomic_json(report_path, report)
         digest = sha256(report_path)
-        hash_path.write_text(digest + "\n", encoding="ascii", newline="\n")
+        atomic_text(hash_path, digest + "\n")
         final_check = verify_final_report(report_path, hash_path)
         if final_check["status"] != "PASS":
             report["gates"]["G6"] = {"status": "FAIL", "reason": final_check.get("reason", "FINAL_REPORT_RECHECK_FAILED")}
             report["overall_status"] = "FAIL"
             atomic_json(report_path, report)
             digest = sha256(report_path)
-            hash_path.write_text(digest + "\n", encoding="ascii", newline="\n")
+            atomic_text(hash_path, digest + "\n")
             second_check = verify_final_report(report_path, hash_path)
             if second_check["status"] != "PASS":
                 print(f"RECEIPT_FAILURE:{second_check}", file=sys.stderr)
