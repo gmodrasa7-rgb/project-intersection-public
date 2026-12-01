@@ -378,8 +378,9 @@ def gate_5(sandbox: Path, generated_path: Path) -> dict:
         # M2: remove a required receipt key and require the strict schema validator to reject it.
         receipt = json.loads(original_receipt)
         del receipt["benchmark_sha256"]
+        _write_mutated(receipt_path, receipt)
         try:
-            _strict_receipt_schema(receipt)
+            _strict_receipt_schema(load_json(receipt_path))
             rejected = False
             diagnostic = "NO_REJECTION"
         except AuditError as exc:
