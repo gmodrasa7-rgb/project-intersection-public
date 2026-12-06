@@ -99,4 +99,4 @@
 **확인한 것:** 공식 기관·프로젝트 지도, 대표 보고서·장 구성·방법론, 원논문과 패키지 목록, 세계은행·OECD·UNU 대조, 미국 불평등 상충 논거.
 **하지 않은 것:** 전체 PDF 완독·통계 일괄 다운로드·R/Stata 재계산·독립 인과실험. 근거·인용·가설·추론은 같은 등급으로 승격하지 않음. 임의 건수로 포화 판정하지 않음. 변경 시 버전 이력·정정 보존.
 
-[창시 목적](../README.md) · [선행문헌 우선 원칙](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [공개 증거원장](PUBLIC_EVIDENCE_INDEX_KO.md) · [독립검토](PUBLIC_REVIEW_PACKET_KO.md).
+[창시 목적](../README.md) · [선행문헌 우선 원칙](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [공개 증거원장](PUBLIC_EVIDENCE_INDEX_KO.md) · [독립검토](PUBLIC_REVIEW_PACKET_KO.md).
