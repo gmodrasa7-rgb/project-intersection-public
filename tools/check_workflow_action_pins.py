@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW_DIR = ROOT / ".github" / "workflows"
-USES = re.compile(r"^\\s*uses:\\s*([^\\s#]+)")
+USES = re.compile(r"^\s*uses:\s*([^\s#]+)")
 FULL_SHA = re.compile(r"^[0-9a-fA-F]{40}$")
 
 
