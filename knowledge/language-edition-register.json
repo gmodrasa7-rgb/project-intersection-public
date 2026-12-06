@@ -2017,7 +2017,7 @@
       "content_equivalence": "NOT_REVIEWED"
     },
     {
-      "path": "research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md",
+      "path": "research/PRIOR_ART_FIRST_RESEARCH_POLICY.md",
       "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
       "counterpart_path": null,
       "content_equivalence": "NOT_REVIEWED"
@@ -2883,6 +2883,14 @@
         "research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md"
       ],
       "scope": "Paragraph-paired bilingual policy explicitly exempted from separate Original 1 / Original 2 edition structure; content equivalence remains NOT_REVIEWED."
+    },
+    {
+      "date": "2026-12-07",
+      "event": "PARAGRAPH_PAIRED_POLICY_PATH_NORMALIZED",
+      "new_documents": [
+        "research/PRIOR_ART_FIRST_RESEARCH_POLICY.md"
+      ],
+      "scope": "Neutral filename identifies paragraph-paired bilingual policy; language equivalence remains NOT_REVIEWED."
     }
   ],
   "path_layout_policy": "Keep the project root entry-only; bilingual full research editions live in existing research/ and their original historical combined documents retain stable root URLs."
