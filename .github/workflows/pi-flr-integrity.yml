@@ -22,6 +22,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Reject mutable external workflow action references
+        run: python3 tools/check_workflow_action_pins.py
+      - name: Test workflow action pin auditor
+        run: python3 -m unittest discover -s tests -p 'test_workflow_action_pins.py' -v
       - name: Initialize fail-closed replay receipt
         run: |
           printf '%s\n' '{"status":"BLOCKED_UNCONFIRMED","coverage":"NOT_OBSERVED","error_code":"AUDIT_DID_NOT_REACH_REPLAY_GATE","source_version":"PI-FLR-v0.6.0"}' > pi_flr_replay_receipt.json
