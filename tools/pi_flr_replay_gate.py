@@ -149,14 +149,14 @@ def _safe_output_tail(value, limit=2000):
     """Keep bounded diagnostic tails while masking common credential forms."""
     if not isinstance(value, str):
         return ""
-    value = re.sub(r"(?i)(authorization\\s*:\\s*bearer\\s+)[^\\s]+", r"\\1[REDACTED]", value)
+    value = re.sub(r"(?i)(authorization\s*:\s*bearer\s+)[^\s]+", r"\1[REDACTED]", value)
     value = re.sub(
-        r"(?i)\\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
-        r"sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16})\\b",
+        r"(?i)\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
+        r"sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16})\b",
         "[REDACTED_TOKEN]", value)
     value = re.sub(
-        r"(?i)\\b(password|passwd|token|secret|api[_-]?key)\\s*[:=]\\s*([^\\s,;]+)",
-        r"\\1=[REDACTED]", value)
+        r"(?i)\b(password|passwd|token|secret|api[_-]?key)\s*[:=]\s*([^\s,;]+)",
+        r"\1=[REDACTED]", value)
     return value[-limit:]
 
 
