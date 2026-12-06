@@ -112,4 +112,4 @@ WIR 기술노트는 국가별 불평등 **통계 투명성 지수**가 **소득�
 
 **미완료:** 27개 플랫폼의 모든 데이터·다운로드 파일 독해, 모든 WIL 논문 DOI 전수정리, 한국 통계 전체 시계열 계산, 임금 markdown 독립 추정, 실제 AI 행위자 동기·VC 현장검증. 이 구획은 WIL-ATLAS v0.2.0이며 기존 v0.1.0을 지우거나 '모든 WIL 문헌이 포화'라고 선언하지 않는다.
 
-[기존 자료](WIL_WORLD_INEQUALITY_SOURCE_ATLAS_2026-10-21_KO.md) · [공개 연구 원칙](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [Project Intersection 목적](../README.md).
+[기존 자료](WIL_WORLD_INEQUALITY_SOURCE_ATLAS_2026-10-21_KO.md) · [공개 연구 원칙](PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md) · [Project Intersection 목적](../README.md).
