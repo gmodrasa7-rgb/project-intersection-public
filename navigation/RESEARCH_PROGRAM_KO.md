@@ -3,7 +3,7 @@
 # Project Intersection — 연구체계·증거·공개자료실 정본 지도
 **원본2 — 한국어 | 기준일: 2026-10-20 | 상태: 갱신 가능한 연구 안내·비판적 종합, 독립 검증 결과 아님**
 
-[창시 연구질문](../README.md) · [영어 대응판](RESEARCH_PROGRAM_EN.md) · [선행논문 최우선 규칙](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [독립검토 경로](../research/PUBLIC_REVIEW_PACKET_KO.md) · [자료실 재귀개선 방법 PI-RAMP v0.2](../protocols/PI_RAMP_V0_2_KO.md) · [v0.3 선행방법·반증·효과검사](../protocols/PI_RAMP_V0_3_KO.md) · [v0.4 원저자 자료 식별·대립 근거 감사](../protocols/PI_RAMP_V0_4_EN_KO.md) · [v0.5 부분 재현·유추·실험 단위 계보](../protocols/PI_RAMP_V0_5_EN_KO.md) · [v0.6 원개체 B 보호 동기 비식별·RVD03 교차검증](../protocols/PI_RAMP_V0_6_EN_KO.md) · [v0.7 RVD-R11 조건부 구간·오른쪽 열린 상한 감사](../protocols/PI_RAMP_V0_7_EN_KO.md)
+[창시 연구질문](../README.md) · [영어 대응판](RESEARCH_PROGRAM_EN.md) · [선행논문 최우선 규칙](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [독립검토 경로](../research/PUBLIC_REVIEW_PACKET_KO.md) · [자료실 재귀개선 방법 PI-RAMP v0.2](../protocols/PI_RAMP_V0_2_KO.md) · [v0.3 선행방법·반증·효과검사](../protocols/PI_RAMP_V0_3_KO.md) · [v0.4 원저자 자료 식별·대립 근거 감사](../protocols/PI_RAMP_V0_4_EN_KO.md) · [v0.5 부분 재현·유추·실험 단위 계보](../protocols/PI_RAMP_V0_5_EN_KO.md) · [v0.6 원개체 B 보호 동기 비식별·RVD03 교차검증](../protocols/PI_RAMP_V0_6_EN_KO.md) · [v0.7 RVD-R11 조건부 구간·오른쪽 열린 상한 감사](../protocols/PI_RAMP_V0_7_EN_KO.md)
 
 ## 1. 단일 연구문제: 개별 안전장치들의 나열이 아님
 
@@ -74,7 +74,7 @@
 
 | **C10 정보·거부권·착취 기회** | 동일한 무피해 결과에서도 A의 자발적 비침해, B의 정보에 근거한 실효 거부, A의 행동불능이 관측동등. 결과만으로 내재동기 식별 불가 | [보고](../research/PRIOR_ART_INFORMED_VETO_POWER_CYCLE10_2026-10-20_KO.md) / [데이터](../research/PRIOR_ART_INFORMED_VETO_POWER_CYCLE10_2026-10-20.json) / [식별 공백](../research/PRIOR_ART_C10_IDENTIFICATION_GAPS_2026-10-20.json) |
 
-**포화 판정: 주제별 SEARCH_ACTIVE / SATURATION_NOT_VERIFIED.** 이미 축적된 전체 문헌과 DOI/정본 식별자 중복검사를 먼저 수행한 후에만 누적 수치 확정. 신규 서지와 신규 기제·반례를 구분하며 반대증거가 발견되면 포화 판정 재개. [기존 포화지도](../PRIOR_ART_SATURATION_MAP_KO.md) · [원저자 교차지도](../CORE_AND_GAPS_PRIOR_ART_CROSSWALK.md) · [최우선 연구규칙](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
+**포화 판정: 주제별 SEARCH_ACTIVE / SATURATION_NOT_VERIFIED.** 이미 축적된 전체 문헌과 DOI/정본 식별자 중복검사를 먼저 수행한 후에만 누적 수치 확정. 신규 서지와 신규 기제·반례를 구분하며 반대증거가 발견되면 포화 판정 재개. [기존 포화지도](../PRIOR_ART_SATURATION_MAP_KO.md) · [원저자 교차지도](../CORE_AND_GAPS_PRIOR_ART_CROSSWALK.md) · [최우선 연구규칙](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
 
 ## 5. 연구 논리에 따른 자료실 접근 경로
 
@@ -93,7 +93,7 @@
 
 ## 6. 다음 연구 우선순위와 외부 반증
 
-**연구행위 최우선 1:** 선행·관련 원저자 논문 조사 → 원출처 확인 → 중복제거 → 반대 근거·연구설계 비판 → 기존 원장에 기록·저장 → 읽기검증. 신규 모형·실험보다 선행. 접근 차단·검색 무성과 역시 기록. [실행 규칙](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
+**연구행위 최우선 1:** 선행·관련 원저자 논문 조사 → 원출처 확인 → 중복제거 → 반대 근거·연구설계 비판 → 기존 원장에 기록·저장 → 읽기검증. 신규 모형·실험보다 선행. 접근 차단·검색 무성과 역시 기록. [실행 규칙](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
 
 그다음 사전등록 가능한 비교: (1) 실제 착취 기회 유무 (2) 관측·감시 유무 (3) 이름만 바꾼 역할과 **실제 권력반전** (4) 명목상의 거절권과 **실제 실행가능 이탈** (5) B의 유용성과 무용성 (6) 피해의 가역성 (7) 연합 밖 제3자 비용. 결과변수는 A의 비용/편익, B의 실제 선택과 선택집합, 동일 B의 독립적 계속존재와 복구, 제3자 피해로 분리. 단순 경쟁모형 및 **식별 불가** 판정 포함. 인간 관측결과를 미래 AI의 내부 경험으로 추론 금지.
 
@@ -122,4 +122,4 @@
 
 **권한·공개 경계:** 공개 저장소는 탐색·증거 공개용이지 비공개 연구 정본의 대체물이 아니다. 열린 PR은 병합 전 **후보**. 원저자 귀속·권리·개인정보 경계는 [기여·원출처 규칙](../ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md)을 우선한다. **외부 독립심사나 실제 당사자 자료 없이 상태 승격 금지.**
 
-**변경 관리:** 독서판의 링크·설명 수정과 과학적 증거 수정은 별개 사건이다. 원출처가 바뀌면 이전 판본·부정결과·기존 ID를 유지한 채 차이를 기록한다. 새로운 항목 추가 전에 [선행 원저자 조사 우선 규칙](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md)을 적용. 이 표의 통행성은 [목적별 접근 지도](ACCESS_MAP_KO.md)를 통해 확인한다.
+**변경 관리:** 독서판의 링크·설명 수정과 과학적 증거 수정은 별개 사건이다. 원출처가 바뀌면 이전 판본·부정결과·기존 ID를 유지한 채 차이를 기록한다. 새로운 항목 추가 전에 [선행 원저자 조사 우선 규칙](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md)을 적용. 이 표의 통행성은 [목적별 접근 지도](ACCESS_MAP_KO.md)를 통해 확인한다.
