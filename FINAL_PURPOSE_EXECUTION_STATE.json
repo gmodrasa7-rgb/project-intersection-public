@@ -53,5 +53,5 @@
     "DETECTOR_FALSE_POSITIVE_OR_FALSE_NEGATIVE",
     "EXTERNAL_REPLICATION_RESULT"
   ],
-  "priority_order_scope": "Strategic discriminating actions; this list does not override the standing first activity of each research cycle: retrieve prior search records, then search, collect, verify, deduplicate, critically record and persist relevant prior art."
+  "priority_order_scope": "Strategic discriminating actions; this list does not override the PRIOR_ART_FIRST standing policy: the first activity of each research cycle is to retrieve prior search records, then search, collect, verify, deduplicate, critically record and persist relevant prior art."
 }
