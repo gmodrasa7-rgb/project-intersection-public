@@ -65,7 +65,7 @@ class ReplayGateTests(unittest.TestCase):
         self.assertEqual(outcome["status"],"BLOCKED_FAILED")
         self.assertEqual(outcome["failed_checks"],["README_L0"])
         self.assertEqual(len(called),4)
-        self.assertEqual(len(outcome["executed"]),3)
+        self.assertEqual(len(outcome["executed"]),4)
 
     def test_only_actual_subprocess_zero_counts_pass(self):
         plan=rg.planned_replay(self.data,["README.md"])
