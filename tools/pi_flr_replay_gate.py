@@ -72,6 +72,7 @@ DIRECT_PATH_CHECKS = {
     "AUTONOMOUS_RESEARCH_STATE.json": ("ROADMAP", "RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_ALL_TESTS"),
     "knowledge/language-edition-register.json": ("LANGUAGE_REGISTER", "FLR_ALL_TESTS"),
     "research/RESEARCH_VERSION_REGISTRY.json": ("VERSION_REGISTRY", "FLR_ALL_TESTS"),
+    "reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
     "tools/check_roadmap_bilingual_gate.py": ("ROADMAP", "FLR_ALL_TESTS"),
     "tools/check_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
     "tests/test_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_ALL_TESTS"),
