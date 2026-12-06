@@ -176,7 +176,7 @@ class ReplayGateTests(unittest.TestCase):
             (".github/workflows/pi-flr-integrity.yml", "RESEARCH_STATE"),
             ("FINAL_PURPOSE_EXECUTION_STATE.json", "RESEARCH_STATE"),
             ("research/RESEARCH_ROADMAP_v0_1_EN_KO.md", "RESEARCH_STATE"),
-            ("research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "RESEARCH_STATE"),
+            ("research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md", "RESEARCH_STATE"),
             ("tools/check_research_state_consistency.py", "RESEARCH_STATE"),
             ("tests/test_research_state_consistency.py", "RESEARCH_STATE"),
         ):
@@ -191,7 +191,7 @@ class ReplayGateTests(unittest.TestCase):
     def test_prior_art_policy_migration_replays_all_affected_registries(self):
         cases = (
             ("PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "LANGUAGE_REGISTER"),
-            ("research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "RESEARCH_STATE"),
+            ("research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md", "RESEARCH_STATE"),
             ("AUTONOMOUS_RESEARCH_LOOP.md", "NAV_LINKS"),
             ("PRIOR_ART_SATURATION_MAP_KO.md", "NAV_LINKS"),
             ("knowledge/README.md", "LANGUAGE_REGISTER"),
