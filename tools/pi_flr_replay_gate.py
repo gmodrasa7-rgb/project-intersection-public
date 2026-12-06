@@ -28,6 +28,7 @@ COMMANDS={
     "PI_ACCESS":["python3","tools/audit_pi_access.py","--self-test"],
     "FLR_META":["python3","tools/pi_flr_audit.py"],
     "RESEARCH_STATE":["python3","tools/check_research_state_consistency.py"],
+    "RESEARCH_STATE_TESTS":["python3","-m","unittest","discover","-s","tests","-p","test_research_state_consistency.py"],
     "FLR_MUTANTS":["python3","-m","unittest","discover","-s","tests","-p","test_pi_flr_replay_gate.py"],
     "FLR_ALL_TESTS":["python3","-m","unittest","discover","-s","tests","-p","test_pi_flr_*.py"],
 }
@@ -50,11 +51,11 @@ DIRECT_PATH_CHECKS = {
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
     ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),
-    "FINAL_PURPOSE_EXECUTION_STATE.json": ("RESEARCH_STATE", "FLR_META", "FLR_MUTANTS"),
-    "research/RESEARCH_ROADMAP_v0_1_EN_KO.md": ("RESEARCH_STATE",),
-    "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md": ("RESEARCH_STATE",),
-    "tools/check_research_state_consistency.py": ("RESEARCH_STATE", "FLR_META", "FLR_MUTANTS"),
-    "tests/test_research_state_consistency.py": ("RESEARCH_STATE", "FLR_ALL_TESTS"),
+    "FINAL_PURPOSE_EXECUTION_STATE.json": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
+    "research/RESEARCH_ROADMAP_v0_1_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
+    "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
+    "tools/check_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
+    "tests/test_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_ALL_TESTS"),
 }
 
 
