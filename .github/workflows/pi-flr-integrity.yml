@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - name: Initialize fail-closed replay receipt
         run: |
-          printf '%s\\n' '{"status":"BLOCKED_UNCONFIRMED","coverage":"NOT_OBSERVED","error_code":"AUDIT_DID_NOT_REACH_REPLAY_GATE","source_version":"PI-FLR-v0.6.0"}' > pi_flr_replay_receipt.json
+          printf '%s\n' '{"status":"BLOCKED_UNCONFIRMED","coverage":"NOT_OBSERVED","error_code":"AUDIT_DID_NOT_REACH_REPLAY_GATE","source_version":"PI-FLR-v0.6.0"}' > pi_flr_replay_receipt.json
       - name: Execute original failure replays and registry mutation tests
         run: python3 -m unittest discover -s tests -p 'test_pi_flr_audit.py' -v
       - name: Conversation failure ledger negative mutants (bounded evidence only)
