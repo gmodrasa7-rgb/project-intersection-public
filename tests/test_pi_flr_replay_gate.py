@@ -7,7 +7,9 @@ import copy
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -147,8 +149,19 @@ class ReplayGateTests(unittest.TestCase):
         out=rg.execute(rg.planned_replay(self.data,["README.md"]),
             run=lambda *a,**k:SimpleNamespace(returncode=0))
         self.assertIn("NOT_FIELD_EFFECTIVENESS",out["scope"])
-        self.assertEqual(out["future_recurrence_proof"],"NOT_ESTABLISHED")
 
+
+    def test_receipt_records_future_recurrence_as_not_established(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output=Path(tmp)/"receipt.json"
+            result={"status":"SCOPED_REPLAY_PASS","executed":[],"failed_checks":[],
+                    "scope":"ACTUAL_ALLOWLISTED_SUBPROCESS_RESULTS_NOT_FIELD_EFFECTIVENESS"}
+            with patch.object(sys,"argv",["pi_flr_replay_gate.py","--path","README.md","--output",str(output)]):
+                with patch.object(rg,"execute",return_value=result):
+                    with patch.object(rg.subprocess,"run",return_value=SimpleNamespace(returncode=0,stdout="a"*40+"\\n")):
+                        rg.main()
+            receipt=json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(receipt["future_recurrence_proof"],"NOT_ESTABLISHED")
 
     def test_current_reader_guard_code_has_precise_executable_replay(self):
         for path, expected in (
