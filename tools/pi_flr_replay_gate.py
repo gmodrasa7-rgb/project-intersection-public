@@ -246,7 +246,7 @@ def main():
                  head.returncode==0 else "UNKNOWN",
                  "baseline_commit":args.baseline_commit or "EXPLICIT_PATH_SMOKE",
                  "status":result["status"],
-                 "no_future_recurrence_proof":True}
+                 "future_recurrence_proof":"NOT_ESTABLISHED"}
         exit_bad=result["status"] in {"BLOCKED_FAILED","BLOCKED_UNMAPPED_MATERIAL"}
     except (OSError,ValueError,TypeError,KeyError,PriorArtError) as e:
         # Keep a receipt even for a malformed baseline or policy failure.
