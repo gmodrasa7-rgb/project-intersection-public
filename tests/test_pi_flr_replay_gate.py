@@ -174,6 +174,31 @@ class ReplayGateTests(unittest.TestCase):
         self.assertEqual(gap["unmapped_material_paths"],["tools/unclassified_analysis.py"])
 
 
+    def test_prior_art_policy_migration_replays_all_affected_registries(self):
+        cases = (
+            ("PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "LANGUAGE_REGISTER"),
+            ("research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "RESEARCH_STATE"),
+            ("AUTONOMOUS_RESEARCH_LOOP.md", "NAV_LINKS"),
+            ("PRIOR_ART_SATURATION_MAP_KO.md", "NAV_LINKS"),
+            ("knowledge/README.md", "LANGUAGE_REGISTER"),
+            ("navigation/FIVE_MINUTES_EN.md", "NAV_LINKS"),
+            ("navigation/FIVE_MINUTES_KO.md", "NAV_LINKS"),
+            ("navigation/RESEARCH_PROGRAM_EN.md", "LANGUAGE"),
+            ("navigation/RESEARCH_PROGRAM_KO.md", "LANGUAGE"),
+            ("navigation/START_HERE_EN.md", "NAV_LINKS"),
+            ("navigation/START_HERE_KO.md", "NAV_LINKS"),
+            ("research/PI_ROADMAP_OPERATIONAL_GATES_V0_2_3_EN_KO.md", "ROADMAP"),
+            ("AUTONOMOUS_RESEARCH_STATE.json", "ROADMAP"),
+            ("knowledge/language-edition-register.json", "LANGUAGE_REGISTER"),
+            ("research/RESEARCH_VERSION_REGISTRY.json", "VERSION_REGISTRY"),
+            ("tools/check_roadmap_bilingual_gate.py", "ROADMAP"),
+        )
+        for path, expected in cases:
+            with self.subTest(path=path):
+                plan=rg.planned_replay(self.data,[path])
+                self.assertIn(expected,plan["check_ids"])
+                self.assertEqual(plan["unmapped_material_paths"],[])
+
     def test_unmapped_python_change_blocks_scoped_success(self):
         plan=rg.planned_replay(self.data,["tools/unclassified_analysis.py"])
         self.assertEqual(plan["unmapped_material_paths"],["tools/unclassified_analysis.py"])
