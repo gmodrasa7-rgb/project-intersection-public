@@ -19,7 +19,7 @@
     "block_repeated_user_repair_burden": true,
     "e008_result_requires_frozen_executable_scoring_protocol": true,
     "freeze_internal_complexity_expansion_after_negative_incremental_result": true,
-    "research_work_policy": "research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md"
+    "research_work_policy": "research/PRIOR_ART_FIRST_RESEARCH_POLICY.md"
   },
   "priority_order": [
     "persistence_provenance_integrity",
@@ -310,7 +310,7 @@
     },
     "note": "Negative E009 result reproduced after merge. Project-v3 incremental residual remains reduced/rejected for this synthetic benchmark; no generation or independent-evidence promotion."
   },
-  "next_checkpoint": "Apply research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md before choosing new research work: collect, cross-check, deduplicate, critically compare, save and read back the relevant source record. The following retained frontier targets describe evidence needs, not permission to skip that checkpoint. F004: freeze simplification after the negative E009 result. Use TWO_RULE_SIMPLE and MINIMAL_4VAR as active baselines in a blinded or lineage-separated holdout; do not retune Project-v3 in place. F001 external lineage remains the highest evidence upgrade. F003 and F005 remain separate frontiers.",
+  "next_checkpoint": "Apply research/PRIOR_ART_FIRST_RESEARCH_POLICY.md before choosing new research work: collect, cross-check, deduplicate, critically compare, save and read back the relevant source record. The following retained frontier targets describe evidence needs, not permission to skip that checkpoint. F004: freeze simplification after the negative E009 result. Use TWO_RULE_SIMPLE and MINIMAL_4VAR as active baselines in a blinded or lineage-separated holdout; do not retune Project-v3 in place. F001 external lineage remains the highest evidence upgrade. F003 and F005 remain separate frontiers.",
   "current_public_head_semantics": "Head observed immediately before this state-file write. The commit containing this file must be resolved from Git history because a Git-tracked file cannot self-embed its own containing commit hash without changing that hash.",
   "resolved_process_findings": [
     {
@@ -392,7 +392,7 @@
       "documentation-only expansion without lower verification cost or repaired contradiction"
     ],
     "external_verification_issue": "https://github.com/gmodrasa7-rgb/project-intersection-public/issues/19",
-    "work_order_boundary": "Evidence-upgrade preference and internal-complexity freeze only. Research execution follows research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md first; operational/privacy integrity repairs may precede research. No external-replication or source-search completion is inferred.",
+    "work_order_boundary": "Evidence-upgrade preference and internal-complexity freeze only. Research execution follows research/PRIOR_ART_FIRST_RESEARCH_POLICY.md first; operational/privacy integrity repairs may precede research. No external-replication or source-search completion is inferred.",
     "revision": "2026-10-21.1"
   },
   "last_maintenance_checkpoint": {
