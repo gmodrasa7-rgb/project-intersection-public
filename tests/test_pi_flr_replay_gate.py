@@ -78,6 +78,27 @@ class ReplayGateTests(unittest.TestCase):
         self.assertEqual(len(seen),4)
         self.assertTrue(all(not isinstance(c,str) for c in seen))
 
+    def test_failed_receipt_contains_bounded_redacted_diagnostics(self):
+        plan=rg.planned_replay(self.data,["README.md"])
+        def runner(cmd,**kwargs):
+            return SimpleNamespace(returncode=1,stdout=("x"*2500)+" github_pat_"+"A"*30,
+                                   stderr="Authorization: Bearer "+"B"*32+" token=secretvalue")
+        out=rg.execute(plan,run=runner)
+        self.assertEqual(out["status"],"BLOCKED_FAILED")
+        first=out["executed"][0]
+        self.assertLessEqual(len(first["stdout_tail"]),2000)
+        self.assertLessEqual(len(first["stderr_tail"]),2000)
+        self.assertNotIn("secretvalue",first["stderr_tail"])
+        self.assertNotIn("B"*32,first["stderr_tail"])
+        self.assertNotIn("A"*30,first["stdout_tail"])
+        self.assertIn("[REDACTED]",first["stderr_tail"])
+        self.assertIn("[REDACTED_TOKEN]",first["stdout_tail"])
+
+    def test_manual_baseline_is_required_by_workflow_contract(self):
+        broken=self.workflow.replace("baseline_commit:", "optional_baseline:")
+        with self.assertRaisesRegex(rg.ReplayError,"MANUAL_BASELINE_CONTRACT_MISSING"):
+            rg.verify_contract(self.data,broken)
+
     def test_no_shell_interpolation_of_path_inputs(self):
         plan=rg.planned_replay(self.data,["README.md; echo PWNED"])
         self.assertEqual(plan["check_ids"],[])
