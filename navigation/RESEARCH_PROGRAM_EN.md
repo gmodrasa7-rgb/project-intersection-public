@@ -3,7 +3,7 @@
 # Project Intersection — Research Program, Evidence and Archive Map
 **Original 1 — English | Snapshot: 2026-10-20 | Status: living navigation / critical synthesis, not independent validation**
 
-[Founding question](../README.md) · [Korean corresponding edition](RESEARCH_PROGRAM_KO.md) · [Primary-literature-first policy](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md) · [Independent review](../research/PUBLIC_REVIEW_PACKET_EN.md) · [Archive recursive-improvement method PI-RAMP v0.2](../protocols/PI_RAMP_V0_2_EN.md) · [v0.3 evidence-transfer and falsification protocol](../protocols/PI_RAMP_V0_3_EN.md) · [v0.4 primary literature identity audit](../protocols/PI_RAMP_V0_4_EN_KO.md) · [v0.5 study/replication lineage](../protocols/PI_RAMP_V0_5_EN_KO.md) · [v0.6 B-veto motive nonidentifiability / RVD03 crosscheck](../protocols/PI_RAMP_V0_6_EN_KO.md) · [v0.7 RVD-R11 sharp bounds and uncertainty](../protocols/PI_RAMP_V0_7_EN_KO.md)
+[Founding question](../README.md) · [Korean corresponding edition](RESEARCH_PROGRAM_KO.md) · [Primary-literature-first policy](../research/PRIOR_ART_FIRST_RESEARCH_POLICY.md) · [Independent review](../research/PUBLIC_REVIEW_PACKET_EN.md) · [Archive recursive-improvement method PI-RAMP v0.2](../protocols/PI_RAMP_V0_2_EN.md) · [v0.3 evidence-transfer and falsification protocol](../protocols/PI_RAMP_V0_3_EN.md) · [v0.4 primary literature identity audit](../protocols/PI_RAMP_V0_4_EN_KO.md) · [v0.5 study/replication lineage](../protocols/PI_RAMP_V0_5_EN_KO.md) · [v0.6 B-veto motive nonidentifiability / RVD03 crosscheck](../protocols/PI_RAMP_V0_6_EN_KO.md) · [v0.7 RVD-R11 sharp bounds and uncertainty](../protocols/PI_RAMP_V0_7_EN_KO.md)
 
 ## 1. One question, not a collection of unrelated safeguards
 
@@ -74,7 +74,7 @@ These are **curated source-analysis batches**, not nine new experimental results
 
 | **C10 — informed veto and observability** | No observed harm can mean A voluntarily refrained, B knowingly blocked exploitation, or A lacked opportunity: these worlds are not identified by outcome alone | [Report](../research/PRIOR_ART_INFORMED_VETO_POWER_CYCLE10_2026-10-20_KO.md) / [data](../research/PRIOR_ART_INFORMED_VETO_POWER_CYCLE10_2026-10-20.json) / [identification gaps](../research/PRIOR_ART_C10_IDENTIFICATION_GAPS_2026-10-20.json) |
 
-**Saturation status: SEARCH_ACTIVE / NOT VERIFIED**, front by front. Deduplicate DOI/stable identifiers across all historical registers before giving a repository-global total. A fresh citation is not necessarily a new mechanism; genuine counterevidence reopens a provisionally saturated front. [Saturation map](../PRIOR_ART_SATURATION_MAP_KO.md) · [earlier-scholar crosswalk](../CORE_AND_GAPS_PRIOR_ART_CROSSWALK.md) · [binding work order](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md).
+**Saturation status: SEARCH_ACTIVE / NOT VERIFIED**, front by front. Deduplicate DOI/stable identifiers across all historical registers before giving a repository-global total. A fresh citation is not necessarily a new mechanism; genuine counterevidence reopens a provisionally saturated front. [Saturation map](../PRIOR_ART_SATURATION_MAP_KO.md) · [earlier-scholar crosswalk](../CORE_AND_GAPS_PRIOR_ART_CROSSWALK.md) · [binding work order](../research/PRIOR_ART_FIRST_RESEARCH_POLICY.md).
 
 ## 5. Physical archive → logical scientific structure
 
@@ -93,7 +93,7 @@ These are **curated source-analysis batches**, not nine new experimental results
 
 ## 6. Independent falsification and next high-value work
 
-**Primary work priority 1:** Find → verify → deduplicate → critically classify → persist original-author scholarship **before** new models or experiments. Reuse the existing canonical registers; record null searches and accessibility failures. [Detailed procedure](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md).
+**Primary work priority 1:** Find → verify → deduplicate → critically classify → persist original-author scholarship **before** new models or experiments. Reuse the existing canonical registers; record null searches and accessibility failures. [Detailed procedure](../research/PRIOR_ART_FIRST_RESEARCH_POLICY.md).
 
 Then compare at least: (1) absence/presence of real extraction opportunity, (2) observer present/absent, (3) actual power versus merely swapped role labels, (4) B's truly executable versus nominal exit, (5) B useful versus unnecessary, (6) reversible versus irreversible damage, and (7) inclusion/exclusion of affected third parties. Preregister the actor- and time-indexed outcomes separately: A's costs/benefits, B's chosen option, B's executable alternatives and identity-continuity, repair, and third-party externalities. Include a simpler rival model and an explicit **not identifiable** output. Observe behavior without inferring unmeasured subjective motives; human results are not automatically results for future AI.
 
@@ -122,4 +122,4 @@ Then compare at least: (1) absence/presence of real extraction opportunity, (2) 
 
 **Authority and publication limits:** The public repository is a disclosure/navigation interface, not a replacement for any private research source of truth. Unmerged PRs are candidates, not main releases. Respect [original-source and rights boundaries](../ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md). Do not promote a claim without real actor-level evidence or appropriately independent review.
 
-**Change rule:** Fixing reading paths is distinct from changing scientific evidence. Preserve earlier sources, negative outcomes, and IDs when updating provenance. Before a new claim or experiment, apply the [original-literature-first policy](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md). Recheck entry routes through the [English access map](ACCESS_MAP_EN.md).
+**Change rule:** Fixing reading paths is distinct from changing scientific evidence. Preserve earlier sources, negative outcomes, and IDs when updating provenance. Before a new claim or experiment, apply the [original-literature-first policy](../research/PRIOR_ART_FIRST_RESEARCH_POLICY.md). Recheck entry routes through the [English access map](ACCESS_MAP_EN.md).
