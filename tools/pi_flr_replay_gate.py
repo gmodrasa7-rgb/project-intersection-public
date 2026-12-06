@@ -145,15 +145,38 @@ def planned_replay(data, paths):
             "coverage":"MATERIAL_UNMAPPED_BLOCKS_SCOPE_PASS"}
 
 
+def _safe_output_tail(value, limit=2000):
+    """Keep bounded diagnostic tails while masking common credential forms."""
+    if not isinstance(value, str):
+        return ""
+    value = re.sub(r"(?i)(authorization\\s*:\\s*bearer\\s+)[^\\s]+", r"\\1[REDACTED]", value)
+    value = re.sub(
+        r"(?i)\\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
+        r"sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16})\\b",
+        "[REDACTED_TOKEN]", value)
+    value = re.sub(
+        r"(?i)\\b(password|passwd|token|secret|api[_-]?key)\\s*[:=]\\s*([^\\s,;]+)",
+        r"\\1=[REDACTED]", value)
+    return value[-limit:]
+
+
 def execute(plan, root=ROOT, run=subprocess.run):
     receipts=[]
     for label in plan["check_ids"]:
         require(label in COMMANDS,"UNALLOWLISTED_CHECK:"+str(label))
         cmd=COMMANDS[label]
         result=run(cmd,cwd=root,capture_output=True,text=True,check=False)
-        receipts.append({"check_id":label,
-                         "status":"PASS" if result.returncode==0 else "FAIL",
-                         "exit_code":int(result.returncode)})
+        item={"check_id":label,
+              "status":"PASS" if result.returncode==0 else "FAIL",
+              "exit_code":int(result.returncode)}
+        if result.returncode != 0:
+            stdout=_safe_output_tail(getattr(result,"stdout",""))
+            stderr=_safe_output_tail(getattr(result,"stderr",""))
+            if stdout:
+                item["stdout_tail"]=stdout
+            if stderr:
+                item["stderr_tail"]=stderr
+        receipts.append(item)
     fail=[x["check_id"] for x in receipts if x["status"]!="PASS"]
     status=("BLOCKED_FAILED" if fail else
             "BLOCKED_UNMAPPED_MATERIAL" if plan.get("unmapped_material_paths") else
