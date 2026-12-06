@@ -22,7 +22,7 @@ This protocol exists so Project Intersection can be resumed by a future human or
 새 실행자는 기억이나 과거 대화보다 다음 공개 파일을 먼저 읽는다.
 
 1. `README.md`
-2. **`research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md` — 최우선 연구작업 지침**
+2. **`research/PRIOR_ART_FIRST_RESEARCH_POLICY.md` — 최우선 연구작업 지침**
 3. `AUTONOMOUS_RESEARCH_STATE.json`
 4. `PUBLIC_EVIDENCE_INDEX.md`
 5. `RESEARCH_STATUS_POLICY.md`
@@ -37,7 +37,7 @@ This protocol exists so Project Intersection can be resumed by a future human or
 
 한 회차에는 최대 하나의 material research delta만 만든다.
 
-**최상위 상시 연구 우선순위: 관련·선행 원저자 논문 조사·수집·검증·기록·저장.** 이 우선순위는 [독립 정본 정책](research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md)에 고정한다. 문헌 포화 판정은 연구질문별로 하고, 후속 회차에서도 신규 반례·논문·인용 경로가 생기면 재개한다.
+**최상위 상시 연구 우선순위: 관련·선행 원저자 논문 조사·수집·검증·기록·저장.** 이 우선순위는 [독립 정본 정책](research/PRIOR_ART_FIRST_RESEARCH_POLICY.md)에 고정한다. 문헌 포화 판정은 연구질문별로 하고, 후속 회차에서도 신규 반례·논문·인용 경로가 생기면 재개한다.
 
 연구 수행순위:
 
