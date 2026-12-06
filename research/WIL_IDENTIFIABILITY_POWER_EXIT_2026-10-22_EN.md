@@ -95,4 +95,4 @@ Selection, attrition, omitted unpaid work, missing low-income populations and he
 
 **Not performed:** complete historical WIL paper/DOI census, raw WID extraction and Korea-series reproduction, downloading/running all original replication packages, independent wage-markdown computations, or field evidence on AI agent motives or voluntary coexistence. v0.1 remains a historical snapshot; no literature saturation claim.
 
-[First atlas](WIL_WORLD_INEQUALITY_SOURCE_ATLAS_2026-10-21_EN.md) · [prior-art-first](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [founding purpose](../README.md).
+[First atlas](WIL_WORLD_INEQUALITY_SOURCE_ATLAS_2026-10-21_EN.md) · [prior-art-first](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [founding purpose](../README.md).
