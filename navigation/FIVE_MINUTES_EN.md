@@ -27,7 +27,7 @@ The project asks when humans, deployed AI and future agents with different goals
 
 **Original literature, historical cases and counterexamples come before new-model promotion.** Collect sources, verify provenance, deduplicate, compare conflicting explanations, record the missing evidence and only then consider bounded tests. A large paper count does not establish topic saturation.
 
-[Research-first policy](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [Original-literature gaps](../PRIOR_ART_SATURATION_MAP_KO.md)
+[Research-first policy](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md) · [Original-literature gaps](../PRIOR_ART_SATURATION_MAP_KO.md)
 
 ## 4. What do the actual records support?
 
