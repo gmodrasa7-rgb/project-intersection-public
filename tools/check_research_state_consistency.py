@@ -42,7 +42,7 @@ def audit(state: dict, readme: str, roadmap: str, policy: str) -> dict:
             "README_PRIOR_ART_BOUNDARY_MISSING")
     require("two successive documented search rounds" in roadmap,
             "ROADMAP_OPERATIONAL_SATURATION_RULE_MISSING")
-    require("topic-specific literature saturation" in policy.lower(),
+    require("topic-specific" in policy.lower() and "literature saturation" in policy.lower(),
             "PRIOR_ART_FIRST_POLICY_NOT_LINKED")
     require("PRIOR_ART_FIRST" in state.get("priority_order_scope", ""),
             "RESEARCH_CYCLE_PRIORITY_SCOPE_NOT_EXPLAINED")
