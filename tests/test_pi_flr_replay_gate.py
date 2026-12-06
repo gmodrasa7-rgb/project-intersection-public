@@ -138,6 +138,7 @@ class ReplayGateTests(unittest.TestCase):
             self.assertIn(expected,plan["check_ids"])
             self.assertEqual(plan["unmapped_material_paths"],[])
         for path, expected in (
+            (".github/workflows/pi-flr-integrity.yml", "RESEARCH_STATE"),
             ("FINAL_PURPOSE_EXECUTION_STATE.json", "RESEARCH_STATE"),
             ("research/RESEARCH_ROADMAP_v0_1_EN_KO.md", "RESEARCH_STATE"),
             ("PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "RESEARCH_STATE"),
