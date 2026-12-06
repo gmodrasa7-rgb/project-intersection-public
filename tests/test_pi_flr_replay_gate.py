@@ -206,6 +206,8 @@ class ReplayGateTests(unittest.TestCase):
             ("knowledge/language-edition-register.json", "LANGUAGE_REGISTER"),
             ("research/RESEARCH_VERSION_REGISTRY.json", "VERSION_REGISTRY"),
             ("reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md", "LANGUAGE_REGISTER"),
+            ("reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md", "SPONSORSHIP"),
+            ("tools/check_public_sponsorship.py", "SPONSORSHIP"),
             ("PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md", "NAV_LINKS"),
             ("START_HERE_KO.md", "NAV_LINKS"),
             ("tools/check_roadmap_bilingual_gate.py", "ROADMAP"),
