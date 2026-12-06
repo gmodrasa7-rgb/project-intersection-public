@@ -59,6 +59,14 @@ class FLRValidationTests(unittest.TestCase):
                                     "LEDGER_OWNERSHIP_NOT_CANONICAL"):
             rise.audit(d, ROOT)
 
+    def test_regression_receipt_must_exist_before_any_fallible_check(self):
+        broken = self.workflow.replace(
+            "      - name: Initialize fail-closed replay receipt\\n"
+            "        run: |\\n"
+            "          printf '%s\\\\n' ", "", 1)
+        with self.assertRaisesRegex(flr.FLRError, "CI_FAIL_CLOSED_RECEIPT_NOT_INITIALIZED_FIRST"):
+            flr.check_ci_contract(broken)
+
     def test_regression_missing_workflow_action_pin_audit(self):
         broken = self.workflow.replace(
             "      - name: Reject mutable external workflow action references\\n"
