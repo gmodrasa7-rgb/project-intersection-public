@@ -75,12 +75,13 @@ def check_ci_contract(text):
             "CI_IDENTITY_GUARD_NOT_EXECUTED")
     require("python3 tools/check_public_navigation.py --strict-all" in text,
             "CI_WHOLE_REPOSITORY_LINK_GUARD_NOT_EXECUTED")
-    require("python3 tools/check_workflow_action_pins.py" in text and
+    require("Reject mutable external workflow action references" in text and
+            "python3 tools/check_workflow_action_pins.py" in text and
             "test_workflow_action_pins.py" in text,
             "CI_ACTION_PIN_AUDIT_NOT_EXECUTED")
     receipt_init = "Initialize fail-closed replay receipt"
-    first_checks = ("Reject mutable external workflow action references",
-                    "Execute original failure replays and registry mutation tests")
+    first_checks = ("python3 tools/check_workflow_action_pins.py",
+                    "python3 -m unittest discover -s tests -p 'test_pi_flr_audit.py' -v")
     require(receipt_init in text and all(x in text for x in first_checks) and
             text.index(receipt_init) < min(text.index(x) for x in first_checks),
             "CI_FAIL_CLOSED_RECEIPT_NOT_INITIALIZED_FIRST")
