@@ -48,7 +48,8 @@ def audit(root: Path = ROOT) -> dict:
     references = 0
     for path in files:
         content = path.read_text(encoding="utf-8")
-        references += len(USES.findall(content))
+        refs = [m.group(1) for line in content.splitlines() if (m := USES.match(line))]
+        references += sum(not ref.startswith(("./", "$/")) for ref in refs)
         errors.extend(audit_text(path.relative_to(root).as_posix(), content))
     return {
         "status": "ACTION_PIN_AUDIT_PASS" if not errors else "BLOCKED_UNPINNED_ACTION",

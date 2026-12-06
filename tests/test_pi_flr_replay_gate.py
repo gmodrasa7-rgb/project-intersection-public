@@ -196,6 +196,49 @@ class ReplayGateTests(unittest.TestCase):
         self.assertEqual(gap["unmapped_material_paths"],["tools/unclassified_analysis.py"])
 
 
+    def test_all_workflow_files_with_external_actions_replay_pin_audit(self):
+        paths = (
+            ".github/workflows/capability-lab-regression.yml",
+            ".github/workflows/ccph-epistemic-observability.yml",
+            ".github/workflows/claim-impact-guard.yml",
+            ".github/workflows/coalition-externality-probe.yml",
+            ".github/workflows/context-routing-coverage-audit.yml",
+            ".github/workflows/context-source-readback-audit.yml",
+            ".github/workflows/e008-prereg-audit.yml",
+            ".github/workflows/e009-prereg-audit.yml",
+            ".github/workflows/e010-analytic-audit.yml",
+            ".github/workflows/five-axes-terminology-regression.yml",
+            ".github/workflows/handoff-protocol-audit.yml",
+            ".github/workflows/ishpp-blind-boundary.yml",
+            ".github/workflows/knowledge-graph-audit.yml",
+            ".github/workflows/language-separation.yml",
+            ".github/workflows/library-context-continuity-audit.yml",
+            ".github/workflows/mer-ei-soft-hard-bounds.yml",
+            ".github/workflows/pacd-mia-dra.yml",
+            ".github/workflows/pacd-mia-integrity.yml",
+            ".github/workflows/pacd-prs-gate.yml",
+            ".github/workflows/pi-48h-evidence-boundary.yml",
+            ".github/workflows/pi-access-integrity.yml",
+            ".github/workflows/pi-motive-bound.yml",
+            ".github/workflows/pi-ramp-receipt.yml",
+            ".github/workflows/pi-rise-integrity.yml",
+            ".github/workflows/picb-v1.yml",
+            ".github/workflows/public-sponsorship-integrity.yml",
+            ".github/workflows/readme-language-order.yml",
+            ".github/workflows/research-version-drift.yml",
+            ".github/workflows/rvd-cycle04-logic.yml",
+            ".github/workflows/rvd-cycle05-method-regression.yml",
+            ".github/workflows/rvd-cycle06-evidence-gate.yml",
+            ".github/workflows/rvd-cycle07-effective-refusal.yml",
+            ".github/workflows/selective-truth-gate.yml",
+            ".github/workflows/semantic-fidelity-probe.yml",
+        )
+        for path in paths:
+            with self.subTest(path=path):
+                plan = rg.planned_replay(self.data, [path])
+                self.assertIn("ACTION_PINS", plan["check_ids"])
+                self.assertEqual(plan["unmapped_material_paths"], [])
+
     def test_prior_art_policy_migration_replays_all_affected_registries(self):
         cases = (
             ("PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "LANGUAGE_REGISTER"),
