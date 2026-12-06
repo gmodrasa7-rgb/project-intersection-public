@@ -2,7 +2,7 @@ name: PI-FLR recursive failure learning integrity
 on:
   pull_request:
   push:
-    branches: [main, fix/research-state-prior-art-scope-20261206]
+    branches: [main, fix/combined-actions-pin-and-prior-art-state-20261207]
   workflow_dispatch:
 
 permissions:
