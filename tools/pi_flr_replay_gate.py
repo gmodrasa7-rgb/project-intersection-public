@@ -51,6 +51,7 @@ DIRECT_PATH_CHECKS = {
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
     ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-flr-integrity.yml": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "FINAL_PURPOSE_EXECUTION_STATE.json": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
     "research/RESEARCH_ROADMAP_v0_1_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
     "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
