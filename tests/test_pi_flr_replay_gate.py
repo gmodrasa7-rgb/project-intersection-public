@@ -31,7 +31,7 @@ class ReplayGateTests(unittest.TestCase):
 
     def test_workflow_change_replays_flr_validation_and_mutations(self):
         plan=rg.planned_replay(self.data,[".github/workflows/pi-flr-integrity.yml"])
-        self.assertEqual(plan["check_ids"],["FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
+        self.assertEqual(plan["check_ids"],["ACTION_PINS","FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
 
     def test_flr_tool_changes_replay_flr_controls(self):
         plan=rg.planned_replay(self.data,["tools/pi_flr_replay_gate.py"])
