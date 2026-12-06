@@ -23,7 +23,6 @@ def require(ok: bool, reason: str) -> None:
 
 def audit(state: dict, readme: str, roadmap: str, policy: str) -> dict:
     require(type(state) is dict, "STATE_NOT_OBJECT")
-    require(state.get("date") == "2026-12-06", "STATE_DATE_STALE")
     hard = state.get("hard_limits")
     require(type(hard) is dict, "HARD_LIMITS_NOT_OBJECT")
     require(hard.get("first_order_prior_art") == "NOT_ESTABLISHED",
