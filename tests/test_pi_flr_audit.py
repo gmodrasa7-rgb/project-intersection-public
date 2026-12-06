@@ -200,7 +200,7 @@ class FLRValidationTests(unittest.TestCase):
         self.assertTrue(flr.check_ci_contract(self.workflow))
 
     def test_extra_audit_branch_does_not_remove_main_push_contract(self):
-        extra = self.workflow.replace("branches: [main, fix/research-state-prior-art-scope-20261206]",
+        extra = self.workflow.replace("branches: [main]",
                                       "branches: [main, audit/test]")
         self.assertTrue(flr.check_ci_contract(extra))
         missing_main = extra.replace("branches: [main, audit/test]",
