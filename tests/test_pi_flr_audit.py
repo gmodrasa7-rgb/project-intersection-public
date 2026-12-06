@@ -199,6 +199,15 @@ class FLRValidationTests(unittest.TestCase):
     def test_unfiltered_ci_contract(self):
         self.assertTrue(flr.check_ci_contract(self.workflow))
 
+    def test_extra_audit_branch_does_not_remove_main_push_contract(self):
+        extra = self.workflow.replace("branches: [main, fix/research-state-prior-art-scope-20261206]",
+                                      "branches: [main, audit/test]")
+        self.assertTrue(flr.check_ci_contract(extra))
+        missing_main = extra.replace("branches: [main, audit/test]",
+                                     "branches: [audit/test]")
+        with self.assertRaisesRegex(flr.FLRError, "CI_MISSING_MAIN_PUSH"):
+            flr.check_ci_contract(missing_main)
+
     def test_duplicate_case_rejected(self):
         x = self.case()
         x["cases"].append(copy.deepcopy(x["cases"][0]))
@@ -341,7 +350,7 @@ class FLRValidationTests(unittest.TestCase):
         data=json.loads((ROOT/replay.TRANSFER_PATH).read_text(encoding="utf-8"))
         plan=replay.planned_replay(data,["README.md"])
         self.assertEqual(set(plan["check_ids"]),
-                         {"README_L0","LANGUAGE","RISE_MANIFEST"})
+                         {"README_L0","LANGUAGE","RISE_MANIFEST","RESEARCH_STATE"})
         def forced_failure(command, **kwargs):
             return SimpleNamespace(returncode=1 if
                                    "tools/pi_rise_manifest_guard.py" in command else 0)
