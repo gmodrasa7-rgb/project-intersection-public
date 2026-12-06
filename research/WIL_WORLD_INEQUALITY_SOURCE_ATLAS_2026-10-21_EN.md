@@ -97,4 +97,4 @@ Three distinct levels: **L1 distribution** (the WIL's economic measurements), **
 
 **Performed:** authoritative portals, reports/chapters, methods, main original bibliographies and competing research narratives were inspected. **Not performed:** complete full-text corpus reading, bulk data imports, econometric reanalysis, independent code replication or AI behavioral field testing. Maintain this provenance and create a new version when expanded.
 
-[Founding mission](../README.md) · [prior-art-first policy](PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md) · [evidence index](PUBLIC_EVIDENCE_INDEX_EN.md) · [review packet](PUBLIC_REVIEW_PACKET_EN.md).
+[Founding mission](../README.md) · [prior-art-first policy](PRIOR_ART_FIRST_RESEARCH_POLICY.md) · [evidence index](PUBLIC_EVIDENCE_INDEX_EN.md) · [review packet](PUBLIC_REVIEW_PACKET_EN.md).
