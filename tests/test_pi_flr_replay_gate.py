@@ -147,6 +147,7 @@ class ReplayGateTests(unittest.TestCase):
         out=rg.execute(rg.planned_replay(self.data,["README.md"]),
             run=lambda *a,**k:SimpleNamespace(returncode=0))
         self.assertIn("NOT_FIELD_EFFECTIVENESS",out["scope"])
+        self.assertEqual(out["future_recurrence_proof"],"NOT_ESTABLISHED")
 
 
     def test_current_reader_guard_code_has_precise_executable_replay(self):
