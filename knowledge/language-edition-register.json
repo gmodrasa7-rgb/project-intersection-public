@@ -880,7 +880,7 @@
       "content_equivalence": "NOT_REVIEWED"
     },
     {
-      "path": "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md",
+      "path": "research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md",
       "filename_class": "COMBINED_NAMING_UNVERIFIED",
       "counterpart_path": null,
       "content_equivalence": "NOT_REVIEWED"
@@ -2430,7 +2430,7 @@
       "as_of": "2026-10-20",
       "status": "INVENTORY_SYNC_ONLY_NOT_SEMANTIC_CERTIFICATION",
       "new_documents": [
-        "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md",
+        "research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md",
         "navigation/RESEARCH_PROGRAM_EN.md",
         "navigation/RESEARCH_PROGRAM_KO.md",
         "research/PRIOR_ART_COSTLY_RIGHTS_CYCLE09_2026-10-20_KO.md",
