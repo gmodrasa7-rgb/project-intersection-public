@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE = "FINAL_PURPOSE_EXECUTION_STATE.json"
 README = "README.md"
 ROADMAP = "research/RESEARCH_ROADMAP_v0_1_EN_KO.md"
-POLICY = "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md"
+POLICY = "research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md"
 
 class StateConsistencyError(ValueError):
     pass
