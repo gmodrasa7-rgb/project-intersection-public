@@ -93,7 +93,7 @@ Human history contains repeated exploitation and resistance associated with disp
 
 **Research sequence:** Gather original studies, documented events and conflicting evidence; distinguish original sources, affected parties, time horizons and competing explanations. Only then design models and experiments for unresolved questions.
 
-[Full 1-minute guide](navigation/ONE_MINUTE_EN.md) · [Prior-art-first policy](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [Research overview](research/RESEARCH_OVERVIEW_EN.md)
+[Full 1-minute guide](navigation/ONE_MINUTE_EN.md) · [Prior-art-first policy](research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [Research overview](research/RESEARCH_OVERVIEW_EN.md)
 
 </details>
 
@@ -120,7 +120,7 @@ Human history contains repeated exploitation and resistance associated with disp
 
 </details>
 
-**Full library:** [Prior-art policy](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [Contents](navigation/RESEARCH_TOC_EN.md) · [Historical and real-world cases](research/CCPH_RESEARCH_ATLAS_EN.md) · [Evidence ledger](research/PUBLIC_EVIDENCE_INDEX_EN.md) · [Funding](funding/FUNDER_START_HERE.md) · [Concepts](research/RESEARCH_OVERVIEW_EN.md) · [Attribution and rights](ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md).
+**Full library:** [Prior-art policy](research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [Contents](navigation/RESEARCH_TOC_EN.md) · [Historical and real-world cases](research/CCPH_RESEARCH_ATLAS_EN.md) · [Evidence ledger](research/PUBLIC_EVIDENCE_INDEX_EN.md) · [Funding](funding/FUNDER_START_HERE.md) · [Concepts](research/RESEARCH_OVERVIEW_EN.md) · [Attribution and rights](ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md).
 
 The original founding-purpose sections in English and Korean are retained without changes.
 
@@ -138,7 +138,7 @@ The original founding-purpose sections in English and Korean are retained withou
 
 **Hardest case:** A no longer needs B, faces no detection, punishment or reputation loss, and gains materially from exploiting B. Roles, goals and power may change. Rules and cooperation scores alone cannot settle this case.
 
-**Current work — standing priority #1:** **Collect, classify, cross-check and compare original studies, cases and counterexamples before new models/experiments**. Deduplicate and save records; note missing evidence. Saturation is topic-specific and revisable. [Procedure](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
+**Current work — standing priority #1:** **Collect, classify, cross-check and compare original studies, cases and counterexamples before new models/experiments**. Deduplicate and save records; note missing evidence. Saturation is topic-specific and revisable. [Procedure](research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
 
 **Opening thought experiment:** *Parents raise children but do not own their future. If a monkey developed a human, could it confine that human to rules it understands?* Analogy, not evidence.
 
@@ -218,7 +218,7 @@ Project Intersection은 인간·현재 AI·미래 지능체를 포함한 서로 
 
 **연구 순서:** 원저자 문헌·실제 사건·상충 증거를 폭넓게 수집하고 출처·개체·당사자·시간·대체 설명을 구분한다. 이미 밝혀진 지식과 반례를 먼저 확인하고 남은 질문에만 모형과 실험을 적용한다.
 
-[1분 안내 전문](navigation/ONE_MINUTE_KO.md) · [선행연구 우선 원칙](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [연구 개요](research/RESEARCH_OVERVIEW_KO.md)
+[1분 안내 전문](navigation/ONE_MINUTE_KO.md) · [선행연구 우선 원칙](research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [연구 개요](research/RESEARCH_OVERVIEW_KO.md)
 
 </details>
 
@@ -246,7 +246,7 @@ Project Intersection은 인간·현재 AI·미래 지능체를 포함한 서로 
 
 </details>
 
-**그 이상 | 전문 자료실:** [선행연구 우선 원칙](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [전체 목차](navigation/RESEARCH_TOC_KO.md) · [역사·현실 사례](research/CCPH_RESEARCH_ATLAS_KO.md) · [증거 원장](research/PUBLIC_EVIDENCE_INDEX_KO.md) · [연구비·회계](funding/FUNDER_START_HERE.md) · [용어 정본](research/RESEARCH_OVERVIEW_KO.md) · [기여·권리 경계](ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md).
+**그 이상 | 전문 자료실:** [선행연구 우선 원칙](research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [전체 목차](navigation/RESEARCH_TOC_KO.md) · [역사·현실 사례](research/CCPH_RESEARCH_ATLAS_KO.md) · [증거 원장](research/PUBLIC_EVIDENCE_INDEX_KO.md) · [연구비·회계](funding/FUNDER_START_HERE.md) · [용어 정본](research/RESEARCH_OVERVIEW_KO.md) · [기여·권리 경계](ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md).
 
 영어 원본1·한국어 원본2의 기존 내용은 변경 없이 보존했다. 대문은 영어를 먼저, 한국어를 그다음에 배치한다.
 
@@ -264,7 +264,7 @@ Project Intersection은 인간·현재 AI·미래 지능체를 포함한 서로 
 
 **가장 어려운 조건:** A에게 B가 더는 필요 없고, 감시·응징·평판 부담이 없으며, B의 착취가 A에게 물질적으로 이익. 이후 목표·권력·역할까지 변화. 강제 규칙이나 높은 협력률만으로 해답 아님.
 
-**현재 작업 — 연구 최우선순위 1:** 새 모형·실험보다 **선행 원저자 연구·사례·반례의 수집 → 분류 → 교차검증 → 비교분석 → 중복제거·기록·저장** 우선. 미확보 자료를 기록하고 주제별 포화 판단은 근거에 따라 재개방. [운영규칙](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
+**현재 작업 — 연구 최우선순위 1:** 새 모형·실험보다 **선행 원저자 연구·사례·반례의 수집 → 분류 → 교차검증 → 비교분석 → 중복제거·기록·저장** 우선. 미확보 자료를 기록하고 주제별 포화 판단은 근거에 따라 재개방. [운영규칙](research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
 
 **시작 질문:** *부모가 자녀를 길렀다고 평생 통제할 수 있을까? 원숭이가 인간을 개발했다면 자신이 이해하는 규칙에 가둘 수 있을까?* 비유이며 실증 아님.
 
