@@ -192,6 +192,7 @@ class ReplayGateTests(unittest.TestCase):
             ("AUTONOMOUS_RESEARCH_STATE.json", "ROADMAP"),
             ("knowledge/language-edition-register.json", "LANGUAGE_REGISTER"),
             ("research/RESEARCH_VERSION_REGISTRY.json", "VERSION_REGISTRY"),
+            ("reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md", "LANGUAGE_REGISTER"),
             ("tools/check_roadmap_bilingual_gate.py", "ROADMAP"),
         )
         for path, expected in cases:
