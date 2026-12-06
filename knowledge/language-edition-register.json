@@ -664,12 +664,12 @@
   "metrics": {
     "markdown_total": 265,
     "filename_classes": {
-      "UNMARKED_LANGUAGE_UNVERIFIED": 46,
+      "UNMARKED_LANGUAGE_UNVERIFIED": 47,
       "LEGACY_MIXED_READER_ENTRY": 2,
       "KO_SUFFIX_UNVERIFIED": 121,
       "ORDERED_BILINGUAL_FOUNDER_OR_GOVERNANCE": 2,
       "EN_SUFFIX_UNVERIFIED": 51,
-      "COMBINED_NAMING_UNVERIFIED": 42
+      "COMBINED_NAMING_UNVERIFIED": 41
     },
     "meaning_verified_pairs": 0,
     "meaning_verified_pairs_is_a_status_count_not_a_claim_that_no_reviews_ever_occurred": true
@@ -2017,8 +2017,8 @@
       "content_equivalence": "NOT_REVIEWED"
     },
     {
-      "path": "research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md",
-      "filename_class": "COMBINED_NAMING_UNVERIFIED",
+      "path": "research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md",
+      "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
       "counterpart_path": null,
       "content_equivalence": "NOT_REVIEWED"
     },
@@ -2875,6 +2875,14 @@
         "reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md"
       ],
       "scope": "Path organization only; original bilingual content retained without translation-equivalence certification."
+    },
+    {
+      "date": "2026-12-07",
+      "event": "BILINGUAL_POLICY_FILENAME_CLARIFIED",
+      "new_documents": [
+        "research/PRIOR_ART_FIRST_RESEARCH_POLICY_BILINGUAL.md"
+      ],
+      "scope": "Paragraph-paired bilingual policy explicitly exempted from separate Original 1 / Original 2 edition structure; content equivalence remains NOT_REVIEWED."
     }
   ],
   "path_layout_policy": "Keep the project root entry-only; bilingual full research editions live in existing research/ and their original historical combined documents retain stable root URLs."
