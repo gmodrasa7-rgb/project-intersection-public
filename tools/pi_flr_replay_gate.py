@@ -194,6 +194,10 @@ def verify_contract(data, workflow):
             "REPLAY_RECEIPT_NOT_PERSISTED_FAIL_CLOSED")
     require("test_pi_flr_replay_gate.py" in workflow,
             "REPLAY_NEGATIVE_MUTATIONS_NOT_RUN")
+    require("baseline_commit:" in workflow and
+            "PI_MANUAL_BASELINE" in workflow and
+            'git cat-file -e "$BASE^{commit}"' in workflow,
+            "MANUAL_BASELINE_CONTRACT_MISSING")
     require(data.get("saturation")=="NOT_ESTABLISHED",
             "LITERATURE_SATURATION_FALSELY_CLOSED")
     return True
