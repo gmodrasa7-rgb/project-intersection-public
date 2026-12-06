@@ -59,6 +59,14 @@ class FLRValidationTests(unittest.TestCase):
                                     "LEDGER_OWNERSHIP_NOT_CANONICAL"):
             rise.audit(d, ROOT)
 
+    def test_regression_missing_workflow_action_pin_audit(self):
+        broken = self.workflow.replace(
+            "      - name: Reject mutable external workflow action references\\n"
+            "        run: python3 tools/check_workflow_action_pins.py\\n", "", 1)
+        self.assertNotEqual(broken, self.workflow)
+        with self.assertRaisesRegex(flr.FLRError, "CI_ACTION_PIN_AUDIT_NOT_EXECUTED"):
+            flr.check_ci_contract(broken)
+
     def test_regression_path_filtered_ci(self):
         """FLR-0003 known allowlist regression rejected by meta-workflow parser."""
         broken = self.workflow.replace("  pull_request:\n",
