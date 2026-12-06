@@ -204,10 +204,10 @@ class FLRValidationTests(unittest.TestCase):
         branch_index = next(i for i, line in enumerate(lines)
                             if line.startswith("    branches: ["))
         lines[branch_index] = "    branches: [main, audit/test]"
-        extra = "\\n".join(lines) + "\\n"
+        extra = "\n".join(lines) + "\n"
         self.assertTrue(flr.check_ci_contract(extra))
         lines[branch_index] = "    branches: [audit/test]"
-        missing_main = "\\n".join(lines) + "\\n"
+        missing_main = "\n".join(lines) + "\n"
         with self.assertRaisesRegex(flr.FLRError, "CI_MISSING_MAIN_PUSH"):
             flr.check_ci_contract(missing_main)
 
