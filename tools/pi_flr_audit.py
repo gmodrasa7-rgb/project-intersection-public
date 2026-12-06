@@ -75,6 +75,9 @@ def check_ci_contract(text):
             "CI_IDENTITY_GUARD_NOT_EXECUTED")
     require("python3 tools/check_public_navigation.py --strict-all" in text,
             "CI_WHOLE_REPOSITORY_LINK_GUARD_NOT_EXECUTED")
+    require("python3 tools/check_workflow_action_pins.py" in text and
+            "test_workflow_action_pins.py" in text,
+            "CI_ACTION_PIN_AUDIT_NOT_EXECUTED")
     require("python3 -m unittest discover -s tests -p 'test_pi_flr_watch.py'" in text,
             "CI_WATCHER_REGRESSION_NOT_EXECUTED")
     return True
