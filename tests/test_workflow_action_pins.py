@@ -1,7 +1,10 @@
 import tempfile
 import unittest
 from pathlib import Path
+import sys
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 from check_workflow_action_pins import audit, audit_text
 
 
