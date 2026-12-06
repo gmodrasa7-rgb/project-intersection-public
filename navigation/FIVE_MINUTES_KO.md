@@ -27,7 +27,7 @@
 
 현재 최우선 작업은 **선행 원저자 논문·사례·반례 수집 → 출처 확인 → 중복 제거 → 비교·분석 → 미해결 질문 기록**이다. 문헌 수만으로 연구 포화를 선언하지 않고, 새로운 실험보다 기존 설명과 반대증거를 먼저 확인한다.
 
-[원저자 조사 우선 규칙](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [문헌 공백 기록](../PRIOR_ART_SATURATION_MAP_KO.md)
+[원저자 조사 우선 규칙](../research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [문헌 공백 기록](../PRIOR_ART_SATURATION_MAP_KO.md)
 
 ## 4. 확인 가능한 결과와 한계
 
