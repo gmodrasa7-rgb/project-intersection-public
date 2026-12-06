@@ -44,7 +44,7 @@
     },
     {
       "path": "README.md",
-      "git_blob_sha": "bdda5efef682582390f8e65af3c09a99c55cb727"
+      "git_blob_sha": "070c311ec065a4c14d6237b0f9f1071af31d36de"
     },
     {
       "path": "funding/README.md",
@@ -60,7 +60,7 @@
     },
     {
       "path": "knowledge/language-edition-register.json",
-      "git_blob_sha": "272a72702ad136c092cd46af8e86f5c96a43352a"
+      "git_blob_sha": "bd5effe86c0a1f673b99d3617ccbca315143013e"
     },
     {
       "path": "navigation/RESEARCH_VERSIONS_EN_KO.md",
