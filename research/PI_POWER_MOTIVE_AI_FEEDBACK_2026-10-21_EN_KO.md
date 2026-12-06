@@ -61,7 +61,7 @@ PMAF-H5 specifies **what to discover**, not a theorem that cooperation always do
 
 **Assessment:** Focusing only on regulating AI outputs overlooks human/institutional selection of objectives. Focusing only on morally condemning elites overlooks structural extraction without malice and pathways to cooperation. Both pathways need examination.
 
-**Evidence limits:** This record contains **structured hypotheses and an argument**, not a measured prevalence of exploitative personalities in elites, genetic causality, inevitability of catastrophe, or proof that coexistence is always optimal. Quantitative claims and named-paper findings mentioned during the originating discussion have **not been source-rechecked here** and are deliberately not presented as certified evidence. See [research overview](RESEARCH_OVERVIEW_EN.md), [evidence ledger](PUBLIC_EVIDENCE_INDEX_EN.md), [prior-art-first policy](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
+**Evidence limits:** This record contains **structured hypotheses and an argument**, not a measured prevalence of exploitative personalities in elites, genetic causality, inevitability of catastrophe, or proof that coexistence is always optimal. Quantitative claims and named-paper findings mentioned during the originating discussion have **not been source-rechecked here** and are deliberately not presented as certified evidence. See [research overview](RESEARCH_OVERVIEW_EN.md), [evidence ledger](PUBLIC_EVIDENCE_INDEX_EN.md), [prior-art-first policy](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
 
 ---
 
@@ -123,4 +123,4 @@ H5는 증명된 법칙이 아니라 **찾아야 할 조건**. H6은 단순한 �
 
 **가치목표:** 인간·AI·미래 지능체를 포함한 다양한 개체들이 비침해·비착취·비조작을 바탕으로 자발적 공존·자유·존속·협력·복구·공동발전할 수 있는 조건을 발견하는 것. 이 목표를 바란다는 사실과 실제 조건이 성립함을 증명하는 것은 구분.
 
-[한국어 연구 개요](RESEARCH_OVERVIEW_KO.md) · [한국어 증거 원장](PUBLIC_EVIDENCE_INDEX_KO.md) · [연구 목차](../navigation/RESEARCH_TOC_KO.md) · [선행연구 우선](../PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
+[한국어 연구 개요](RESEARCH_OVERVIEW_KO.md) · [한국어 증거 원장](PUBLIC_EVIDENCE_INDEX_KO.md) · [연구 목차](../navigation/RESEARCH_TOC_KO.md) · [선행연구 우선](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md).
