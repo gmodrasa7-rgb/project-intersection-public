@@ -174,6 +174,14 @@ class ReplayGateTests(unittest.TestCase):
             self.assertEqual(plan["unmapped_material_paths"],[])
         for path, expected in (
             (".github/workflows/pi-flr-integrity.yml", "RESEARCH_STATE"),
+            (".github/workflows/public-repository-audit.yml", "ACTION_PINS"),
+            (".github/workflows/contributor-continuity-audit.yml", "ACTION_PINS"),
+            (".github/workflows/e007-public-repro.yml", "ACTION_PINS"),
+            (".github/workflows/pi-flr-watch.yml", "ACTION_PINS"),
+            ("tools/check_workflow_action_pins.py", "ACTION_PINS"),
+            ("tests/test_workflow_action_pins.py", "ACTION_PINS"),
+            ("tools/pi_flr_audit.py", "FLR_META"),
+            ("tests/test_pi_flr_audit.py", "FLR_META"),
             ("FINAL_PURPOSE_EXECUTION_STATE.json", "RESEARCH_STATE"),
             ("research/RESEARCH_ROADMAP_v0_1_EN_KO.md", "RESEARCH_STATE"),
             ("research/PRIOR_ART_FIRST_RESEARCH_POLICY.md", "RESEARCH_STATE"),
