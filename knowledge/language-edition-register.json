@@ -922,12 +922,6 @@
       "content_equivalence": "NOT_REVIEWED"
     },
     {
-      "path": "PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md",
-      "filename_class": "COMBINED_NAMING_UNVERIFIED",
-      "counterpart_path": null,
-      "content_equivalence": "NOT_REVIEWED"
-    },
-    {
       "path": "PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md",
       "filename_class": "COMBINED_NAMING_UNVERIFIED",
       "counterpart_path": null,
@@ -1553,6 +1547,12 @@
     {
       "path": "reports/AI_FINAL_CONVERGENCE_RISK_TOP10_KO.md",
       "filename_class": "KO_SUFFIX_UNVERIFIED",
+      "counterpart_path": null,
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md",
+      "filename_class": "COMBINED_NAMING_UNVERIFIED",
       "counterpart_path": null,
       "content_equivalence": "NOT_REVIEWED"
     },
@@ -2867,6 +2867,14 @@
         "research/PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md"
       ],
       "scope": "Canonical full policy is in research/; root path is a compatibility pointer only; language meaning equivalence is not asserted."
+    },
+    {
+      "date": "2026-12-07",
+      "event": "PUBLIC_INTRODUCTION_MOVED_TO_REPORTS_DOMAIN",
+      "new_documents": [
+        "reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md"
+      ],
+      "scope": "Path organization only; original bilingual content retained without translation-equivalence certification."
     }
   ],
   "path_layout_policy": "Keep the project root entry-only; bilingual full research editions live in existing research/ and their original historical combined documents retain stable root URLs."
