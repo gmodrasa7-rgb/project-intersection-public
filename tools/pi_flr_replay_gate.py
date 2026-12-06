@@ -55,9 +55,8 @@ RULE_CHECKS={
 DIRECT_PATH_CHECKS = {
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
-    ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),
+    ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "ACTION_PINS", "FLR_ALL_TESTS"),
     ".github/workflows/pi-flr-integrity.yml": ("ACTION_PINS", "RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
-    ".github/workflows/public-repository-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
     ".github/workflows/contributor-continuity-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
     ".github/workflows/e007-public-repro.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
     ".github/workflows/pi-flr-watch.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
