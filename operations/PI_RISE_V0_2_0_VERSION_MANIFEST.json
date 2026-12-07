@@ -56,7 +56,7 @@
     },
     {
       "path": ".github/workflows/pi-rise-integrity.yml",
-      "git_blob_sha": "2f8b2ce914075ab79b723645bbdffc269656ed2c"
+      "git_blob_sha": "ed445a4003292238af1dbba92224f7a8db2a8d17"
     },
     {
       "path": "knowledge/language-edition-register.json",
