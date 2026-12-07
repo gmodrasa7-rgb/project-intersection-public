@@ -1,5 +1,5 @@
-# Project Intersection — Seven-Day Research, Audit and Repair Plan v0.1
-# Project Intersection — 7일 연구·감사·개선 계획 v0.1
+# Project Intersection — Seven-Day Research, Audit and Repair Plan v0.1 — Original 1 English
+# Project Intersection — 7일 연구·감사·개선 계획 v0.1 — 원본2 한국어
 
 **Checkpoint:** 2026-12-07 (KST)  
 **Baseline:** `main` = `73eafffdb1e7f9f0242ac8c3f359efc9dfcfa3a1`  
@@ -226,3 +226,18 @@ Every material claim or proposed repair must carry:
 - PI-RISE 매니페스트의 언어 레지스터 Git blob SHA만 동기화하고 출처 계보 메모를 추가했다. 재정·영수증·소유권·과학적 타당성 필드는 변경하지 않았다.
 - `AUTONOMOUS_RESEARCH_STATE.json`의 기준점은 실제 재조회한 마지막 main `73eafffdb1e7f9f0242ac8c3f359efc9dfcfa3a1`로 갱신하고 `2026-12-08T01:16:01+09:00`를 기록했다. 이는 병합되지 않은 PR을 main으로 간주하는 것이 아니다.
 - 이 추가기록 시점의 새 브랜치 HEAD는 `18a159aa21a7e2be135a41415f37d9d2635bca1b`였다. 후속 Actions는 대기/진행 상태로 관측했으므로 정확한 새 HEAD의 최종 결과를 다시 읽어야 한다. 병합 및 과학적 승격은 수행하지 않았다.
+
+
+## Execution addendum — exact-head follow-up (Original 1 English)
+
+- At head `18a159aa21a7e2be135a41415f37d9d2635bca1b`, the language inventory check passed, but the added-document guard rejected the combined file because its opening title did not explicitly label the English section as Original 1. The PI-FLR replay receipt also blocked promotion because the changed language registry had no direct executable-check mapping.
+- Corrected the combined document's edition labels to explicitly identify Original 1 English before Original 2 Korean. This is a structural routing correction only; no translation equivalence is asserted.
+- Added a narrow PI-FLR direct-path mapping for `knowledge/language-edition-register.json` to run the language inventory and PI-RISE manifest guards, plus a regression test requiring both checks and zero unmapped material paths.
+- These changes are pending exact-head Actions. The previous head's failures remain historical records; no pass is inferred from the code change itself.
+
+## 실행 추가기록 — 정확한 HEAD 후속 감사 (원본2 한국어)
+
+- `18a159aa21a7e2be135a41415f37d9d2635bca1b`에서 언어 인벤토리 검사는 통과했지만, 신규 문서 검사기가 첫 제목에 영어 원본1 표기가 없다는 이유로 결합 문서를 거부했다. PI-FLR 재생 영수증도 변경된 언어 레지스터에 실행 가능한 직접 검사 매핑이 없어 승격을 차단했다.
+- 결합 문서 제목에 원본1 영어를 먼저, 원본2 한국어를 뒤에 명시했다. 이는 문서 라우팅 구조 수정이며 번역 의미 동등성 인증이 아니다.
+- `knowledge/language-edition-register.json`의 직접 경로를 언어 인벤토리 및 PI-RISE 매니페스트 검사에 연결하고, 두 검사가 선택되며 미매핑 경로가 0개인지 확인하는 회귀시험을 추가했다.
+- 수정 후 정확한 HEAD의 Actions 결과는 아직 확인 전이다. 이전 HEAD의 실패 기록은 그대로 보존하며, 코드 변경만으로 통과를 선언하지 않는다.
