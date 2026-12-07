@@ -208,3 +208,21 @@ Every material claim or proposed repair must carry:
 | Project-v3 과학적 우월성 | `NOT ESTABLISHED`; 현재 합성자료는 잔차에 불리 |
 | 본 문서 | 초기 체크포인트이며 7일 프로그램 완료가 아님 |
 
+
+
+
+## Execution addendum — 2026-12-08 (Original 1 English)
+
+- Re-read the exact-head Actions failure for PR #391 at the prior head `12bcef54e3b6206d06b31f99e4e8b312a9847772`. The failing job was `language-entry-regression`; the precise failure was `NEW_MARKDOWN_NOT_REGISTERED:research/IVS0R_SEVEN_DAY_RESEARCH_AND_REPAIR_PLAN_2026-12-07_EN_KO.md`. Other completed workflows at that head (PI-FLR, PI-RISE, governance) passed; the language inventory gate failed because the newly added checkpoint was absent from the inventory.
+- Repaired the existing branch by registering the checkpoint as `COMBINED_NAMING_UNVERIFIED`, `content_equivalence=NOT_REVIEWED`; updated inventory count from 264 to 265 and the combined-naming count from 42 to 43. No translation-parity claim was added.
+- Synchronized the PI-RISE manifest's language-register Git blob SHA and appended a provenance note. The manifest's funding, receipt, ownership and scientific-validity fields were not changed.
+- Refreshed `AUTONOMOUS_RESEARCH_STATE.json` to point to the last read-back `main` baseline `73eafffdb1e7f9f0242ac8c3f359efc9dfcfa3a1`, timestamped `2026-12-08T01:16:01+09:00`. This is a baseline pointer, not a claim that the open PR is merged.
+- New branch head: `18a159aa21a7e2be135a41415f37d9d2635bca1b` at the time of this addendum. Follow-up Actions were observed queued/in progress; final completion must be read back from the exact new head. No merge or scientific promotion performed.
+
+## 실행 추가기록 — 2026-12-08 (원본2 한국어)
+
+- PR #391의 이전 HEAD `12bcef54e3b6206d06b31f99e4e8b312a9847772`에서 실패한 Actions 원로그를 확인했다. 실패 작업은 `language-entry-regression`이며 정확한 원인은 `NEW_MARKDOWN_NOT_REGISTERED:research/IVS0R_SEVEN_DAY_RESEARCH_AND_REPAIR_PLAN_2026-12-07_EN_KO.md`였다. 같은 HEAD의 PI-FLR, PI-RISE, 거버넌스 작업은 통과했으나 언어 인벤토리 검사가 신규 체크포인트 누락으로 실패했다.
+- 기존 브랜치에 체크포인트를 `COMBINED_NAMING_UNVERIFIED`, `content_equivalence=NOT_REVIEWED`로 등록했다. Markdown 수를 264→265, 결합형 파일명 분류를 42→43으로 갱신했다. 번역 의미 동등성 검증 주장은 추가하지 않았다.
+- PI-RISE 매니페스트의 언어 레지스터 Git blob SHA만 동기화하고 출처 계보 메모를 추가했다. 재정·영수증·소유권·과학적 타당성 필드는 변경하지 않았다.
+- `AUTONOMOUS_RESEARCH_STATE.json`의 기준점은 실제 재조회한 마지막 main `73eafffdb1e7f9f0242ac8c3f359efc9dfcfa3a1`로 갱신하고 `2026-12-08T01:16:01+09:00`를 기록했다. 이는 병합되지 않은 PR을 main으로 간주하는 것이 아니다.
+- 이 추가기록 시점의 새 브랜치 HEAD는 `18a159aa21a7e2be135a41415f37d9d2635bca1b`였다. 후속 Actions는 대기/진행 상태로 관측했으므로 정확한 새 HEAD의 최종 결과를 다시 읽어야 한다. 병합 및 과학적 승격은 수행하지 않았다.
