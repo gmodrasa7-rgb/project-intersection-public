@@ -52,10 +52,15 @@ Issue #344 documents a mismatch between the bilingual progressive README structu
 ### F-05 — PI-FLR case evidence must remain properly bounded
 Issue #364 documents a context-reversal example, but explicitly says the event is a summary of a private conversation, not a publicly independently verifiable transcript. Keep it as an attributed case report and synthetic regression target; do not claim model-weight retraining or proven recurrence reduction.
 
-### F-06 — Previously cited PR references require live resolution
-Earlier work referenced PR #369, #382 and #383. This initial connector search did not return those PRs by number. Their current state is therefore **UNRESOLVED IN THIS CHECKPOINT**. Resolve via direct PR endpoints, branch/head SHA and exact diff before reusing any old status statement.
+### F-06 — PR #369, #382 and #383 are open but not current-main rebased (OBSERVED)
+Direct issue/PR readbacks on 2026-12-07:
+- **#369** is open and draft. Its body records a November 2026 fix for unmapped material paths, successful CI at its historical head `9879e7f...`, while C1 identification and real-world recurrence reduction remain HOLD. Comparing that head with current main `73eafff...` reports `diverged`, 2 commits ahead / 1 behind, with shared base `e81e665...`. Its historical CI does not validate the current combined tree.
+- **#382** is open and non-draft. It changes exactly README and the PI-RISE v0.2 manifest; the body preserves the E009 adverse result, E008 no-result and E007 bounded result. Its historical head `29760f7...` is likewise `diverged`, 2 ahead / 1 behind current main, shared base `e81e665...`. Its body explicitly says current-head CI confirmation was pending. Retest after safe rebase/retarget is required.
+- **#383** is open and draft. Its body says E035/E036 definitions were not located, no executable benchmark/CI/independent replication/empirical result was claimed, and literature saturation was not verified. The associated branch `research/goal-integrity-self-modification-cycle01-20261127` exists; branch comparison against current main is recorded separately below when its commit graph is inspected.
 
-## 3. Seven-day work sequence
+**Disposition:** preserve all three; no merge. Rebase/retarget and retest must be a separate, exact-head operation with a fresh SHA and diff review.
+
+### F-07 — Concurrent PR lineage and E009 metric boundary\nThe current README/PR #382 retains the historical 42.35% adverse E009 summary, while current-main `RESULT.json` displays another set of regret values and `n=9648`. These may refer to different runs/versions. The merge-base/divergence evidence for #369/#382 shows why old passing checks cannot be treated as current-main verification. Do not close the discrepancy by copying a number from one artifact into another.\n\n## 3. Seven-day work sequence
 
 Each day ends with a saved checkpoint containing source SHAs, executed commands, exact outputs, failures, unknowns and next actions. No task is marked complete from an AI assertion alone.
 
