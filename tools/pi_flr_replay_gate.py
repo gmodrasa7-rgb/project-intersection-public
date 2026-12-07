@@ -57,6 +57,8 @@ DIRECT_PATH_CHECKS = {
     "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
     "tools/check_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
     "tests/test_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_ALL_TESTS"),
+    "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
+    "operations/PI_RISE_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
 }
 
 
