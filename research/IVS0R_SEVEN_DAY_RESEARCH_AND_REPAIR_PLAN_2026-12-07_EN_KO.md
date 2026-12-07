@@ -256,3 +256,131 @@ Every material claim or proposed repair must carry:
 - 기존 연구상태 검사기에 fail-closed 연속성 포인터 형식 검사를 추가했다. 스키마·상태, 소문자 40자리 커밋 SHA 형식, 시간대가 명시된 ISO 시각, 선언된 선행연구 정책 파일의 안전한 경로·존재를 검사한다. 이 로컬 검사는 최신 원격 main HEAD 검증을 수행하지 않는다고 결과에 명시한다.
 - 해당 상태 파일을 연구상태 검사기와 단위시험에 연결하고, 잘못된 SHA·시간대 없는 시각·안전하지 않거나 없는 정책 경로에 대한 양성/음성 시험을 추가했다.
 - 이는 메타데이터 무결성 개선일 뿐 최신 원격 main 포인터나 실제 연구 연속성의 증명이 아니다. 정확한 새 HEAD Actions를 최종 합격 조건으로 유지한다.
+
+
+## Evidence-based engineering addendum — 2026-12-08 (Original 1 English)
+
+### A. Merge safety and review gates
+GitHub's current protected-branch documentation supports requiring pull-request reviews, required status checks, conversation resolution, and disallowing bypass, force-pushes, or deletion. Required status checks are commit-specific; a green run on an earlier SHA does not validate a later combined tree. Therefore:
+- Keep #389 and #391 unmerged until the continuity-pointer checker changes are integrated into one branch and all required workflows pass on that exact combined HEAD.
+- The branch comparison of #389 head `e21e696fe6b2b4e8689a8e5078f47028da615d15` against #391 head `c402028d2aff981278865ecc7aced446824cb900` is divergent: the #391 branch is 6 commits ahead and 27 commits behind #389, with current main `73eafffdb1e7f9f0242ac8c3f359efc9dfcfa3a1` as merge base. This is not a clean fast-forward or an already integrated fix.
+- PR #391's exact HEAD currently has six successful workflows. PR #389's exact HEAD has twelve successful workflows. These are separate results, not combined validation.
+- Require a reviewer who did not author the change. Record reviewer identity/role, reviewed SHA, decision, unresolved comments, and any conflicts of interest. If no reviewer is available, keep `HOLD`; do not substitute model review or CI for independent review.
+- For AUREN-9, PR #60 exact HEAD is `a8b57bba8ef99df64d3bb87d6a117c793bdaf076` and its latest observed workflow run `47863049143` succeeded with 97 tests. PR #62 exact PR HEAD is `dae9f57c7622cbe118432d71727970c9e90061b9`; exact-head run `47863111235` succeeded with 153 tests. Its validator remains a structural/traceability validator, not proof of source truth or scientific validity.
+- Do not promote either AUREN PR until #60 and #62 have independent review, the stack/base relationship is read back again, and migration/restore rehearsal is completed on a disposable database copy.
+
+Primary source: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+Status-check semantics: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks
+
+### B. SQLite backup and recovery acceptance test
+SQLite's Online Backup API creates a consistent snapshot while limiting source lock duration. A production recovery acceptance test must still verify the actual artifact:
+1. Back up to a new, uniquely named file; never overwrite the only known-good backup.
+2. Record source and backup SHA-256, database schema migration version, SQLite `user_version`, backup timestamp, tool version, and exit status.
+3. Run `PRAGMA integrity_check` and require exactly `ok`.
+4. Run `PRAGMA foreign_key_check` and require zero rows.
+5. Restore into a separate disposable path; repeat both checks.
+6. Compare expected tables, row counts, migration ledger, and selected invariants before/after.
+7. Preserve logs and hashes; do not replace the original database until a human has reviewed the restore receipt.
+
+Official references:
+- https://www.sqlite.org/backup.html
+- https://www.sqlite.org/pragma.html
+
+No live user DB was available in this audit. This procedure is a required future rehearsal, not a claim that a restore has occurred.
+
+### C. Provenance and independent evidence
+Use W3C PROV-O's Entity / Activity / Agent pattern to connect source artifacts, research actions, generated claims, and responsible agents. At minimum, every evidence record should preserve source URI and retrieval time, content digest, search/query and scope, actor/tool version, transformation, generated claim IDs, and review status. A digest proves byte identity relative to a recorded value; it does not prove source authenticity or correctness.
+
+Reference: https://www.w3.org/TR/prov-o/
+
+NIST AI RMF describes Govern, Map, Measure, and Manage as continuous lifecycle functions and notes that independent review can improve testing effectiveness and mitigate internal bias/conflicts. Apply this as a governance cycle, not a one-time checklist:
+- GOVERN: owners, reviewer independence, risk acceptance and bypass controls.
+- MAP: intended use, affected actors, assumptions, unknowns and failure modes.
+- MEASURE: preregistered tests, uncertainty, baselines, counter-evidence and independent review.
+- MANAGE: HOLD/revise/rollback decisions, monitoring and residual-risk ownership.
+
+Reference: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+
+### D. CI reliability and flaky-test controls
+A 2026 IEEE Transactions on Software Engineering study reports undetected flaky failures accounting for 9.8%–16.3% of failed pipeline runs across its four studied industry projects, with environment-dependent variation. This is not a universal rate and must not be applied as a Project Intersection estimate. It supports recording rerun history and classifying failures rather than silently retrying until green:
+- Preserve first failure, raw log, exact SHA, runner/environment and retry count.
+- Label deterministic, flaky-suspected, infrastructure/offline, test-fixture, or unresolved only when supported by evidence.
+- Require a fresh environment rerun for flaky-suspected cases; keep both failure and rerun results.
+- Do not treat a retry pass as erasing the first failure or as evidence of production correctness.
+
+Reference: https://doi.org/10.1109/TSE.2026.3729363
+
+### E. Evidence boundary and current disposition
+- CI success establishes only that the configured checks completed successfully on the tested SHA.
+- Metadata validators establish only the properties they explicitly check.
+- Literature search coverage is not exhaustive merely because a consistency gate passes.
+- Synthetic reproduction is not external replication or field validation.
+- Independent review is not established by author self-review, an AI assistant, or automated checks.
+- E009's adverse result and all historical result variants remain preserved pending byte-exact and semantic run-to-result reconciliation.
+
+Current disposition: #391 exact-head CI = 6/6 success; #389 exact-head CI = 12/12 success; combined #389+#391 tree = NOT TESTED; independent review = NOT RECORDED; AUREN-9 production restore = NOT RUN; Drive off-device backup = BLOCKED.
+
+---
+
+## 근거 기반 엔지니어링 추가기록 — 2026-12-08 (원본2 한국어)
+
+### A. 병합 안전성과 독립 검토
+GitHub 공식 보호 브랜치 문서는 PR 승인 리뷰, 필수 상태검사, 대화 해결, 우회 금지, 강제 푸시·삭제 금지를 지원한다. 필수 상태검사는 커밋에 연결된다. 이전 SHA에서 녹색이었던 CI는 나중에 합쳐진 트리의 검증이 아니다.
+
+- #389와 #391은 연속성 포인터 검사 변경을 하나의 브랜치에 통합하고 그 정확한 결합 HEAD에서 모든 필수 워크플로가 통과하기 전까지 병합하지 않는다.
+- #389 HEAD `e21e696fe6b2b4e8689a8e5078f47028da615d15`와 #391 HEAD `c402028d2aff981278865ecc7aced446824cb900` 비교는 분기 상태다. #391은 6개 커밋 앞서고 27개 커밋 뒤처져 있으며, 공통 기준은 현재 main `73eafffdb1e7f9f0242ac8c3f359efc9dfcfa3a1`이다. 이미 통합됐거나 단순 fast-forward 가능한 상태가 아니다.
+- #391 정확한 HEAD는 워크플로 6개 성공, #389 정확한 HEAD는 12개 성공이다. 두 결과는 별개이며 결합 검증이 아니다.
+- 작성자가 아닌 독립 검토자를 요구한다. 검토자 역할, 검토 SHA, 판정, 미해결 의견, 이해상충을 기록한다. 독립 검토자가 없으면 `HOLD`를 유지한다. AI 검토나 CI로 대체하지 않는다.
+- AUREN-9 PR #60의 정확한 HEAD는 `a8b57bba8ef99df64d3bb87d6a117c793bdaf076`, 최신 관측 CI `47863049143`은 97개 테스트 성공이다. PR #62의 정확한 PR HEAD는 `dae9f57c7622cbe118432d71727970c9e90061b9`, 정확한 HEAD CI `47863111235`는 153개 테스트 성공이다. HRIF 검증기는 구조·추적성 검사기이며 출처 진실성이나 과학적 타당성을 증명하지 않는다.
+- AUREN PR은 독립 검토, 스택/기준 브랜치 재확인, 별도 임시 DB의 마이그레이션·복구 리허설 전까지 승격하지 않는다.
+
+### B. SQLite 백업·복구 합격시험
+SQLite Online Backup API는 일관된 스냅샷을 만들면서 원본 잠금 시간을 줄인다. 그러나 실제 복구 합격은 별도 산출물 검증을 요구한다.
+
+1. 고유한 새 파일로 백업하고 유일한 정상 백업을 덮어쓰지 않는다.
+2. 원본·백업 SHA-256, 스키마 마이그레이션 버전, SQLite `user_version`, 백업 시각, 도구 버전, 종료 상태를 기록한다.
+3. `PRAGMA integrity_check` 결과가 정확히 `ok`인지 확인한다.
+4. `PRAGMA foreign_key_check` 결과가 0행인지 확인한다.
+5. 별도 임시 경로에 복구하고 두 검사를 반복한다.
+6. 테이블·행 수·마이그레이션 원장·핵심 불변조건을 전후 비교한다.
+7. 로그와 해시를 보존하고 사람이 복구 영수증을 검토하기 전에는 원본 DB를 교체하지 않는다.
+
+공식 자료:
+- https://www.sqlite.org/backup.html
+- https://www.sqlite.org/pragma.html
+
+이번 감사에서는 실제 사용자 DB를 열지 않았다. 위 절차는 향후 리허설 요건이며 복구 완료 보고가 아니다.
+
+### C. 출처 계보와 독립 증거
+W3C PROV-O의 Entity / Activity / Agent 구조로 출처 자료, 조사 활동, 생성된 주장, 책임 주체를 연결한다. 최소한 출처 URI·검색 시각, 콘텐츠 해시, 검색 질의·범위, 행위자·도구 버전, 변환 과정, 생성 주장 ID, 검토 상태를 보존한다. 해시는 기록된 값과 바이트가 같은지 확인할 뿐 출처의 진위나 정확성을 증명하지 않는다.
+
+참고: https://www.w3.org/TR/prov-o/
+
+NIST AI RMF는 Govern, Map, Measure, Manage를 지속적인 생애주기 기능으로 설명하며, 독립 검토가 내부 편향과 이해상충을 줄이는 데 도움을 줄 수 있다고 설명한다. 일회성 체크리스트가 아니라 반복 운영 주기로 적용한다.
+- GOVERN: 책임자, 독립 검토, 위험 수용, 우회 통제
+- MAP: 사용 목적, 영향 주체, 가정, 미확인, 실패 유형
+- MEASURE: 사전등록 시험, 불확실성, 기준선, 반증, 독립 검토
+- MANAGE: HOLD·수정·롤백, 모니터링, 잔여 위험 책임
+
+참고: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+
+### D. CI 신뢰도와 간헐 실패
+2026년 IEEE Transactions on Software Engineering 연구는 조사한 4개 산업 프로젝트에서 실패 파이프라인의 9.8~16.3%가 탐지되지 않은 flaky 실패였다고 보고했다. 이는 4개 프로젝트에 한정된 결과이며 보편적 비율이나 Project Intersection의 추정치로 사용하면 안 된다. 다만 실패를 무조건 재시도해 녹색으로 만들지 말고 계보를 보존해야 한다는 근거다.
+
+- 최초 실패, 원로그, 정확한 SHA, 실행 환경, 재시도 횟수를 보존한다.
+- 결정적 실패, flaky 의심, 인프라/오프라인, 테스트 픽스처, 미해결로 분류하되 근거를 기록한다.
+- flaky 의심은 새 환경에서 재실행하고 최초 실패와 재실행 결과를 모두 남긴다.
+- 재시도 성공은 최초 실패를 삭제하지 않으며 운영 정확성의 증거도 아니다.
+
+참고: https://doi.org/10.1109/TSE.2026.3729363
+
+### E. 증거 경계와 현재 판정
+- CI 성공은 설정된 검사가 해당 SHA에서 성공적으로 끝났다는 뜻이다.
+- 메타데이터 검사기는 명시적으로 검사한 속성만 확인한다.
+- 상태 일관성 검사를 통과했다고 문헌조사가 포괄적이라는 뜻은 아니다.
+- 합성 재현은 외부 독립재현이나 현장 검증이 아니다.
+- 작성자 자기검토, AI 보조, 자동검사는 독립 검토가 아니다.
+- E009 부정 결과와 역사적 수치 변형은 바이트 단위·의미 단위 실행 계보 대조 전까지 모두 보존한다.
+
+현재 판정: #391 정확한 HEAD CI 6/6 성공, #389 정확한 HEAD CI 12/12 성공, #389+#391 결합 트리 미검증, 독립 검토 기록 없음, AUREN-9 실사용 DB 복구 미실행, Drive 외부 백업 차단.
+
