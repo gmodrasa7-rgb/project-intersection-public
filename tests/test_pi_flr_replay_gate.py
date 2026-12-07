@@ -24,12 +24,12 @@ class ReplayGateTests(unittest.TestCase):
     def test_readme_replays_real_language_l0_and_manifest_commands(self):
         plan=rg.planned_replay(self.data,["README.md"])
         self.assertEqual(plan["check_ids"],
-                         ["LANGUAGE","README_L0","RISE_MANIFEST"])
+                         ["LANGUAGE","README_L0","RESEARCH_STATE","RISE_MANIFEST"])
         self.assertEqual(plan["matched_paths"],["README.md"])
 
     def test_workflow_change_replays_flr_validation_and_mutations(self):
         plan=rg.planned_replay(self.data,[".github/workflows/pi-flr-integrity.yml"])
-        self.assertEqual(plan["check_ids"],["FLR_META","FLR_MUTANTS"])
+        self.assertEqual(plan["check_ids"],["FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
 
     def test_flr_tool_changes_replay_flr_controls(self):
         plan=rg.planned_replay(self.data,["tools/pi_flr_replay_gate.py"])
@@ -64,8 +64,8 @@ class ReplayGateTests(unittest.TestCase):
         outcome=rg.execute(plan,run=runner)
         self.assertEqual(outcome["status"],"BLOCKED_FAILED")
         self.assertEqual(outcome["failed_checks"],["README_L0"])
-        self.assertEqual(len(called),3)
-        self.assertEqual(len(outcome["executed"]),3)
+        self.assertEqual(len(called),4)
+        self.assertEqual(len(outcome["executed"]),4)
 
     def test_only_actual_subprocess_zero_counts_pass(self):
         plan=rg.planned_replay(self.data,["README.md"])
@@ -75,7 +75,7 @@ class ReplayGateTests(unittest.TestCase):
             return SimpleNamespace(returncode=0)
         out=rg.execute(plan,run=runner)
         self.assertEqual(out["status"],"SCOPED_REPLAY_PASS")
-        self.assertEqual(len(seen),3)
+        self.assertEqual(len(seen),4)
         self.assertTrue(all(not isinstance(c,str) for c in seen))
 
     def test_no_shell_interpolation_of_path_inputs(self):
@@ -137,6 +137,24 @@ class ReplayGateTests(unittest.TestCase):
             plan=rg.planned_replay(self.data,[path])
             self.assertIn(expected,plan["check_ids"])
             self.assertEqual(plan["unmapped_material_paths"],[])
+        for path, expected in (
+            (".github/workflows/pi-flr-integrity.yml", "RESEARCH_STATE"),
+            ("FINAL_PURPOSE_EXECUTION_STATE.json", "RESEARCH_STATE"),
+            ("research/RESEARCH_ROADMAP_v0_1_EN_KO.md", "RESEARCH_STATE"),
+            ("PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "RESEARCH_STATE"),
+            ("tools/check_research_state_consistency.py", "RESEARCH_STATE"),
+            ("tests/test_research_state_consistency.py", "RESEARCH_STATE"),
+        ):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn(expected,plan["check_ids"])
+            self.assertEqual(plan["unmapped_material_paths"],[])
+        for path in (
+            "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json",
+            "operations/PI_RISE_VERSION_MANIFEST.json",
+        ):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("RISE_MANIFEST",plan["check_ids"])
+            self.assertEqual(plan["unmapped_material_paths"],[])
         # No directory-wide exemption: an unknown Python edit remains blocked.
         gap=rg.planned_replay(self.data,["tools/unclassified_analysis.py"])
         self.assertEqual(gap["unmapped_material_paths"],["tools/unclassified_analysis.py"])
@@ -152,7 +170,7 @@ class ReplayGateTests(unittest.TestCase):
         plan=rg.planned_replay(self.data,["README.md","experiments/e009/NEW_RESULT.json"])
         result=rg.execute(plan,run=lambda *a,**k:SimpleNamespace(returncode=0))
         self.assertEqual(result["status"],"BLOCKED_UNMAPPED_MATERIAL")
-        self.assertEqual(len(result["executed"]),3)
+        self.assertEqual(len(result["executed"]),4)
         self.assertEqual(plan["unmapped_material_paths"],["experiments/e009/NEW_RESULT.json"])
 
     def test_unmapped_markdown_cannot_disappear_into_no_risk(self):

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "date": "2026-10-09",
+  "date": "2026-12-06",
   "status": "ACTIVE_PUBLIC_EXECUTION_STATE",
   "final_purpose": "SELF_INTERESTED_COEXISTENCE_WITH_ICM_INDEPENDENCE_EXIT_RECOVERY_AND_OPEN_ENDED_GENERATIVITY",
   "priority_order": [
@@ -13,9 +13,16 @@
   "hard_limits": {
     "independent_external_scientific_replication": "NOT_ESTABLISHED",
     "general_icm_real_world_validation": "NOT_ESTABLISHED",
-    "first_order_prior_art": "SATURATED_WITH_REOPEN_CONDITIONS",
+    "first_order_prior_art": "NOT_ESTABLISHED",
     "detector_version": "1.2",
-    "blind_field_validation": "PENDING"
+    "blind_field_validation": "PENDING",
+    "prior_art_scope": {
+      "status": "NOT_ESTABLISHED",
+      "scope": "PROJECT_WIDE",
+      "operational_saturation_rule": "Only topic-specific operational saturation may be recorded after two successive documented search rounds identify no new direct explanatory competitor within the declared scope.",
+      "unsearched_languages_databases_and_access_limits": "MUST_BE_RECORDED",
+      "reopen_on": "NEW_RELEVANT_SOURCE_OR_COUNTEREVIDENCE"
+    }
   },
   "stop_rules": [
     "NO_NEW_THEORY_WITHOUT_STRUCTURAL_DELTA",
@@ -45,5 +52,6 @@
     "NEW_MEASUREMENT",
     "DETECTOR_FALSE_POSITIVE_OR_FALSE_NEGATIVE",
     "EXTERNAL_REPLICATION_RESULT"
-  ]
+  ],
+  "priority_order_scope": "Strategic discriminating actions; this list does not override the PRIOR_ART_FIRST standing policy: the first activity of each research cycle is to retrieve prior search records, then search, collect, verify, deduplicate, critically record and persist relevant prior art."
 }
