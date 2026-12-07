@@ -384,3 +384,36 @@ NIST AI RMF는 Govern, Map, Measure, Manage를 지속적인 생애주기 기능�
 
 현재 판정: #391 정확한 HEAD CI 6/6 성공, #389 정확한 HEAD CI 12/12 성공, #389+#391 결합 트리 미검증, 독립 검토 기록 없음, AUREN-9 실사용 DB 복구 미실행, Drive 외부 백업 차단.
 
+
+
+## E009 metric-frame reconciliation — 2026-12-08 (Original 1 English)
+
+The apparent conflict between the historical “42.35% worse” summary and the current `RESULT.json` values is resolved by inspecting the frozen aggregation code. They are different aggregation frames inside the **same committed result**, not evidence of two incompatible current runs.
+
+1. In `benchmark.py`, `stress_primary` selects `variant == "stress"` and `sigma in (0.08, 0.15)`, then aggregates all three preregistered weight profiles. Its aggregate has `n=9600` per policy, or 3,200 per profile.
+2. The preregistered primary comparison uses `PROJECT_V3.mean_regret = 0.0900216876587376` and the best simple comparator `TWO_RULE_SIMPLE.mean_regret = 0.0632405119123326`. The code computes `(best_simple - project_v3) / best_simple`; the stored value `-0.42348132449545167` therefore means **42.348% higher regret** for Project-v3 on this synthetic stress-primary aggregate.
+3. `base_diagnostic` is a separate slice with `variant == "base"`. It reports `PROJECT_V3 = 0.10201619373138494` and `TWO_RULE_SIMPLE = 0.044823723717872924`, a derived **127.594% higher regret**. It is not the preregistered stress-primary comparison.
+4. `case_count=32` comprises 16 base and 16 stress cases. For each policy, base diagnostics aggregate 3,216 profile-weighted rows per profile (9,648 across three profiles); stress-primary aggregates 3,200 per profile (9,600 across three profiles). These are repeated policy/profile observations over researcher-designed cases, not independent real-world samples.
+5. The README's “3,200 distinct policy decisions” refers to the per-profile stress decision count. It does not conflict with the 9,600 aggregate rows across three profiles.
+
+The frozen `verify_result.py` reruns the benchmark, compares the full generated JSON with the committed result, checks the raw generated-result SHA-256 and semantic JSON SHA-256 against the receipt, and rejects promotion of a positive residual. The PR #390 exact-head audit reported 8/8 workflows successful, including E009 reproduction/strict-audit checks. This establishes project-local reproducibility and hash consistency only; it is not external replication.
+
+**Correction to preliminary F-02/F-07 wording:** do not describe 42.35%, 0.1020 and 0.0448 as necessarily different runs. They are different named slices/aggregations in the current result artifact. The remaining lineage task is to retain and verify the exact benchmark/spec/result/receipt SHA chain and historical versions, not to collapse these metrics into one number.
+
+**Disposition:** metric-frame ambiguity = RESOLVED from current code and result structure; independent validation = NOT_ESTABLISHED; scientific generalization = NOT_ESTABLISHED; E009 negative primary result = PRESERVE.
+
+## E009 지표 프레임 대조 — 2026-12-08 (원본2 한국어)
+
+기존의 “42.35% 악화” 설명과 현재 `RESULT.json`의 수치 차이는 동결된 집계 코드를 대조해 해소했다. 이는 서로 양립하지 않는 두 실행 결과라는 증거가 아니라, **동일한 커밋 결과 파일 안의 서로 다른 집계 프레임**이다.
+
+1. `benchmark.py`의 `stress_primary`는 `variant == "stress"` 및 `sigma in (0.08, 0.15)`만 선택하고 사전등록된 가중치 프로필 3종을 모두 집계한다. 정책별 총 `n=9600`, 프로필별 3,200이다.
+2. 사전등록 주 비교는 `PROJECT_V3.mean_regret = 0.0900216876587376`, 최선의 단순 비교군 `TWO_RULE_SIMPLE.mean_regret = 0.0632405119123326`이다. 코드의 계산식은 `(best_simple - project_v3) / best_simple`이며 저장값 `-0.42348132449545167`은 이 합성 스트레스 주 집계에서 Project-v3의 regret이 **42.348% 더 높다**는 뜻이다.
+3. `base_diagnostic`은 `variant == "base"`인 별도 구간이다. `PROJECT_V3 = 0.10201619373138494`, `TWO_RULE_SIMPLE = 0.044823723717872924`이며 계산상 **127.594% 더 높은 regret**이다. 사전등록된 stress-primary 비교와 혼동하면 안 된다.
+4. `case_count=32`는 base 16개와 stress 16개다. 정책별 base 진단은 프로필당 3,216행, 3개 프로필 합계 9,648행이다. stress-primary는 프로필당 3,200행, 합계 9,600행이다. 이는 연구자가 설계한 합성 사례에 정책·프로필을 반복 적용한 관측행이지 현실의 독립 표본이 아니다.
+5. README의 “고유 정책 결정 3,200개”는 stress 집계에서 프로필 하나당 결정 수를 뜻한다. 세 프로필을 합산한 9,600행과 모순되지 않는다.
+
+동결된 `verify_result.py`는 벤치마크를 재실행하고 생성 JSON 전체를 커밋된 결과와 비교하며, 원시 결과 SHA-256과 정규화 의미 JSON SHA-256을 영수증 값과 대조한다. 또한 긍정적 잔차로 결과가 승격되는 것을 차단한다. PR #390 정확한 HEAD의 E009 재현·엄격 감사 검사를 포함한 워크플로 8/8 성공 기록이 있다. 이는 프로젝트 내부 재현성과 해시 정합성만 확인하며 외부 독립재현은 아니다.
+
+**초기 F-02/F-07 표현 정정:** 42.35%, 0.1020, 0.0448을 반드시 서로 다른 실행이라고 표현하지 않는다. 현재 결과 파일 안에서 이름이 다른 집계 구간이다. 남은 계보 과제는 벤치마크·명세·결과·영수증의 정확한 SHA 연결과 역사적 버전을 보존·검증하는 것이지, 서로 다른 지표를 하나로 합치는 것이 아니다.
+
+**판정:** 지표 프레임 모호성 = 현재 코드·결과 구조로 해소; 독립 검증 = 미확립; 과학적 일반화 = 미확립; E009 부정적 주 결과 = 보존.
