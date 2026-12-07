@@ -148,6 +148,13 @@ class ReplayGateTests(unittest.TestCase):
             plan=rg.planned_replay(self.data,[path])
             self.assertIn(expected,plan["check_ids"])
             self.assertEqual(plan["unmapped_material_paths"],[])
+        for path in (
+            "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json",
+            "operations/PI_RISE_VERSION_MANIFEST.json",
+        ):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("RISE_MANIFEST",plan["check_ids"])
+            self.assertEqual(plan["unmapped_material_paths"],[])
         # No directory-wide exemption: an unknown Python edit remains blocked.
         gap=rg.planned_replay(self.data,["tools/unclassified_analysis.py"])
         self.assertEqual(gap["unmapped_material_paths"],["tools/unclassified_analysis.py"])
