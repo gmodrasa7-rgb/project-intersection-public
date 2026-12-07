@@ -7,7 +7,9 @@ import copy
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -29,7 +31,7 @@ class ReplayGateTests(unittest.TestCase):
 
     def test_workflow_change_replays_flr_validation_and_mutations(self):
         plan=rg.planned_replay(self.data,[".github/workflows/pi-flr-integrity.yml"])
-        self.assertEqual(plan["check_ids"],["FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
+        self.assertEqual(plan["check_ids"],["ACTION_PINS","FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
 
     def test_flr_tool_changes_replay_flr_controls(self):
         plan=rg.planned_replay(self.data,["tools/pi_flr_replay_gate.py"])
@@ -77,6 +79,26 @@ class ReplayGateTests(unittest.TestCase):
         self.assertEqual(out["status"],"SCOPED_REPLAY_PASS")
         self.assertEqual(len(seen),4)
         self.assertTrue(all(not isinstance(c,str) for c in seen))
+
+    def test_failed_receipt_contains_bounded_redacted_diagnostics(self):
+        plan=rg.planned_replay(self.data,["README.md"])
+        def runner(cmd,**kwargs):
+            return SimpleNamespace(returncode=1,stdout=("x"*2500)+" github_pat_"+"A"*30,
+                                   stderr="Authorization: Bearer "+"B"*32+" token=secretvalue")
+        out=rg.execute(plan,run=runner)
+        self.assertEqual(out["status"],"BLOCKED_FAILED")
+        first=out["executed"][0]
+        self.assertLessEqual(len(first["stdout_tail"]),2000)
+        self.assertLessEqual(len(first["stderr_tail"]),2000)
+        self.assertNotIn("secretvalue",first["stderr_tail"])
+        self.assertNotIn("B"*32,first["stderr_tail"])
+        self.assertNotIn("A"*30,first["stdout_tail"])
+        self.assertIn("[REDACTED]",first["stderr_tail"])
+        self.assertIn("[REDACTED_TOKEN]",first["stdout_tail"])
+
+    def test_workflow_invokes_replay_with_observed_baseline(self):
+        self.assertIn('python3 tools/pi_flr_replay_gate.py --baseline-commit "$BASE"',self.workflow)
+        self.assertTrue(rg.verify_contract(self.data,self.workflow))
 
     def test_no_shell_interpolation_of_path_inputs(self):
         plan=rg.planned_replay(self.data,["README.md; echo PWNED"])
@@ -128,6 +150,18 @@ class ReplayGateTests(unittest.TestCase):
         self.assertIn("NOT_FIELD_EFFECTIVENESS",out["scope"])
 
 
+    def test_receipt_records_future_recurrence_as_not_established(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output=Path(tmp)/"receipt.json"
+            result={"status":"SCOPED_REPLAY_PASS","executed":[],"failed_checks":[],
+                    "scope":"ACTUAL_ALLOWLISTED_SUBPROCESS_RESULTS_NOT_FIELD_EFFECTIVENESS"}
+            with patch.object(sys,"argv",["pi_flr_replay_gate.py","--path","README.md","--output",str(output)]):
+                with patch.object(rg,"execute",return_value=result):
+                    with patch.object(rg.subprocess,"run",return_value=SimpleNamespace(returncode=0,stdout="a"*40+"\\n")):
+                        rg.main()
+            receipt=json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(receipt["future_recurrence_proof"],"NOT_ESTABLISHED")
+
     def test_current_reader_guard_code_has_precise_executable_replay(self):
         for path, expected in (
             ("tools/audit_pi_access.py", "PI_ACCESS"),
@@ -139,26 +173,100 @@ class ReplayGateTests(unittest.TestCase):
             self.assertEqual(plan["unmapped_material_paths"],[])
         for path, expected in (
             (".github/workflows/pi-flr-integrity.yml", "RESEARCH_STATE"),
+            (".github/workflows/public-repository-audit.yml", "ACTION_PINS"),
+            (".github/workflows/contributor-continuity-audit.yml", "ACTION_PINS"),
+            (".github/workflows/e007-public-repro.yml", "ACTION_PINS"),
+            (".github/workflows/pi-flr-watch.yml", "ACTION_PINS"),
+            ("tools/check_workflow_action_pins.py", "ACTION_PINS"),
+            ("tests/test_workflow_action_pins.py", "ACTION_PINS"),
+            ("tools/pi_flr_audit.py", "FLR_META"),
+            ("tests/test_pi_flr_audit.py", "FLR_META"),
             ("FINAL_PURPOSE_EXECUTION_STATE.json", "RESEARCH_STATE"),
             ("research/RESEARCH_ROADMAP_v0_1_EN_KO.md", "RESEARCH_STATE"),
-            ("PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "RESEARCH_STATE"),
+            ("research/PRIOR_ART_FIRST_RESEARCH_POLICY.md", "RESEARCH_STATE"),
             ("tools/check_research_state_consistency.py", "RESEARCH_STATE"),
             ("tests/test_research_state_consistency.py", "RESEARCH_STATE"),
         ):
             plan=rg.planned_replay(self.data,[path])
             self.assertIn(expected,plan["check_ids"])
             self.assertEqual(plan["unmapped_material_paths"],[])
-        for path in (
-            "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json",
-            "operations/PI_RISE_VERSION_MANIFEST.json",
-        ):
-            plan=rg.planned_replay(self.data,[path])
-            self.assertIn("RISE_MANIFEST",plan["check_ids"])
-            self.assertEqual(plan["unmapped_material_paths"],[])
         # No directory-wide exemption: an unknown Python edit remains blocked.
         gap=rg.planned_replay(self.data,["tools/unclassified_analysis.py"])
         self.assertEqual(gap["unmapped_material_paths"],["tools/unclassified_analysis.py"])
 
+
+    def test_all_workflow_files_with_external_actions_replay_pin_audit(self):
+        paths = (
+            ".github/workflows/capability-lab-regression.yml",
+            ".github/workflows/ccph-epistemic-observability.yml",
+            ".github/workflows/claim-impact-guard.yml",
+            ".github/workflows/coalition-externality-probe.yml",
+            ".github/workflows/context-routing-coverage-audit.yml",
+            ".github/workflows/context-source-readback-audit.yml",
+            ".github/workflows/e008-prereg-audit.yml",
+            ".github/workflows/e009-prereg-audit.yml",
+            ".github/workflows/e010-analytic-audit.yml",
+            ".github/workflows/five-axes-terminology-regression.yml",
+            ".github/workflows/handoff-protocol-audit.yml",
+            ".github/workflows/ishpp-blind-boundary.yml",
+            ".github/workflows/knowledge-graph-audit.yml",
+            ".github/workflows/language-separation.yml",
+            ".github/workflows/library-context-continuity-audit.yml",
+            ".github/workflows/mer-ei-soft-hard-bounds.yml",
+            ".github/workflows/pacd-mia-dra.yml",
+            ".github/workflows/pacd-mia-integrity.yml",
+            ".github/workflows/pacd-prs-gate.yml",
+            ".github/workflows/pi-48h-evidence-boundary.yml",
+            ".github/workflows/pi-access-integrity.yml",
+            ".github/workflows/pi-motive-bound.yml",
+            ".github/workflows/pi-ramp-receipt.yml",
+            ".github/workflows/pi-rise-integrity.yml",
+            ".github/workflows/picb-v1.yml",
+            ".github/workflows/public-sponsorship-integrity.yml",
+            ".github/workflows/readme-language-order.yml",
+            ".github/workflows/research-version-drift.yml",
+            ".github/workflows/rvd-cycle04-logic.yml",
+            ".github/workflows/rvd-cycle05-method-regression.yml",
+            ".github/workflows/rvd-cycle06-evidence-gate.yml",
+            ".github/workflows/rvd-cycle07-effective-refusal.yml",
+            ".github/workflows/selective-truth-gate.yml",
+            ".github/workflows/semantic-fidelity-probe.yml",
+        )
+        for path in paths:
+            with self.subTest(path=path):
+                plan = rg.planned_replay(self.data, [path])
+                self.assertIn("ACTION_PINS", plan["check_ids"])
+                self.assertEqual(plan["unmapped_material_paths"], [])
+
+    def test_prior_art_policy_migration_replays_all_affected_registries(self):
+        cases = (
+            ("PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "LANGUAGE_REGISTER"),
+            ("research/PRIOR_ART_FIRST_RESEARCH_POLICY.md", "RESEARCH_STATE"),
+            ("AUTONOMOUS_RESEARCH_LOOP.md", "NAV_LINKS"),
+            ("PRIOR_ART_SATURATION_MAP_KO.md", "NAV_LINKS"),
+            ("knowledge/README.md", "LANGUAGE_REGISTER"),
+            ("navigation/FIVE_MINUTES_EN.md", "NAV_LINKS"),
+            ("navigation/FIVE_MINUTES_KO.md", "NAV_LINKS"),
+            ("navigation/RESEARCH_PROGRAM_EN.md", "LANGUAGE"),
+            ("navigation/RESEARCH_PROGRAM_KO.md", "LANGUAGE"),
+            ("navigation/START_HERE_EN.md", "NAV_LINKS"),
+            ("navigation/START_HERE_KO.md", "NAV_LINKS"),
+            ("research/PI_ROADMAP_OPERATIONAL_GATES_V0_2_3_EN_KO.md", "ROADMAP"),
+            ("AUTONOMOUS_RESEARCH_STATE.json", "ROADMAP"),
+            ("knowledge/language-edition-register.json", "LANGUAGE_REGISTER"),
+            ("research/RESEARCH_VERSION_REGISTRY.json", "VERSION_REGISTRY"),
+            ("reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md", "LANGUAGE_REGISTER"),
+            ("reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md", "SPONSORSHIP"),
+            ("tools/check_public_sponsorship.py", "SPONSORSHIP"),
+            ("PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md", "NAV_LINKS"),
+            ("START_HERE_KO.md", "NAV_LINKS"),
+            ("tools/check_roadmap_bilingual_gate.py", "ROADMAP"),
+        )
+        for path, expected in cases:
+            with self.subTest(path=path):
+                plan=rg.planned_replay(self.data,[path])
+                self.assertIn(expected,plan["check_ids"])
+                self.assertEqual(plan["unmapped_material_paths"],[])
 
     def test_unmapped_python_change_blocks_scoped_success(self):
         plan=rg.planned_replay(self.data,["tools/unclassified_analysis.py"])
@@ -177,6 +285,19 @@ class ReplayGateTests(unittest.TestCase):
         plan=rg.planned_replay(self.data,["funding/NEW_RESEARCH_CLAIM.md"])
         self.assertEqual(rg.execute(plan,run=lambda *a,**k:self.fail("no run"))["status"],
                          "BLOCKED_UNMAPPED_MATERIAL")
+
+    def test_autonomous_research_state_change_replays_continuity_checks(self):
+        p=rg.planned_replay(self.data,["AUTONOMOUS_RESEARCH_STATE.json"])
+        self.assertIn("RESEARCH_STATE",p["check_ids"])
+        self.assertIn("RESEARCH_STATE_TESTS",p["check_ids"])
+        self.assertEqual(p["unmapped_material_paths"],[])
+
+    def test_language_edition_register_change_replays_inventory_and_manifest(self):
+        p=rg.planned_replay(self.data,["knowledge/language-edition-register.json"])
+        self.assertIn("LANGUAGE",p["check_ids"])
+        self.assertIn("LANGUAGE_REGISTER",p["check_ids"])
+        self.assertIn("RISE_MANIFEST",p["check_ids"])
+        self.assertEqual(p["unmapped_material_paths"],[])
 
     def test_flr_registry_json_change_has_full_flr_test_selection(self):
         p=rg.planned_replay(self.data,["knowledge/PI_FLR_CASES_V0_1_0.json"])

@@ -22,6 +22,11 @@ RECEIPT="pi_flr_replay_receipt.json"
 COMMANDS={
     "README_L0":["python3","tools/check_readme_l0.py"],
     "LANGUAGE":["python3","tools/check_language_separation.py","--self-test"],
+    "ACTION_PINS":["python3","tools/check_workflow_action_pins.py"],
+    "LANGUAGE_REGISTER":["python3","tools/audit_bilingual_navigation.py","--self-test"],
+    "ROADMAP":["python3","tools/check_roadmap_bilingual_gate.py"],
+    "VERSION_REGISTRY":["python3","tools/check_research_version_registry.py"],
+    "SPONSORSHIP":["python3","tools/check_public_sponsorship.py"],
     "RISE_MANIFEST":["python3","tools/pi_rise_manifest_guard.py"],
     "E010_LINEAGE":["python3","tools/pi_flr_experiment_identity.py"],
     "NAV_LINKS":["python3","tools/check_public_navigation.py","--strict-all"],
@@ -50,15 +55,73 @@ RULE_CHECKS={
 DIRECT_PATH_CHECKS = {
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
-    ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),
-    ".github/workflows/pi-flr-integrity.yml": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-flr-integrity.yml": ("ACTION_PINS", "RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    ".github/workflows/contributor-continuity-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/e007-public-repro.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-flr-watch.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    "tools/check_workflow_action_pins.py": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    "tests/test_workflow_action_pins.py": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    "tools/pi_flr_audit.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "tests/test_pi_flr_audit.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    ".github/workflows/capability-lab-regression.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/ccph-epistemic-observability.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/claim-impact-guard.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/coalition-externality-probe.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/context-routing-coverage-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/context-source-readback-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/e008-prereg-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/e009-prereg-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/e010-analytic-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/five-axes-terminology-regression.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/handoff-protocol-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/ishpp-blind-boundary.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/knowledge-graph-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/language-separation.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/library-context-continuity-audit.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/mer-ei-soft-hard-bounds.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pacd-mia-dra.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pacd-mia-integrity.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pacd-prs-gate.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-48h-evidence-boundary.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-access-integrity.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-motive-bound.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-ramp-receipt.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-rise-integrity.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/picb-v1.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/public-sponsorship-integrity.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/readme-language-order.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/research-version-drift.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/rvd-cycle04-logic.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/rvd-cycle05-method-regression.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/rvd-cycle06-evidence-gate.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/rvd-cycle07-effective-refusal.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/selective-truth-gate.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
+    ".github/workflows/semantic-fidelity-probe.yml": ("ACTION_PINS", "FLR_ALL_TESTS"),
     "FINAL_PURPOSE_EXECUTION_STATE.json": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
     "research/RESEARCH_ROADMAP_v0_1_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
-    "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
+    "research/PRIOR_ART_FIRST_RESEARCH_POLICY.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "ROADMAP", "NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "AUTONOMOUS_RESEARCH_LOOP.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "PRIOR_ART_SATURATION_MAP_KO.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "knowledge/README.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "navigation/FIVE_MINUTES_EN.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "navigation/FIVE_MINUTES_KO.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "navigation/RESEARCH_PROGRAM_EN.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "navigation/RESEARCH_PROGRAM_KO.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "navigation/START_HERE_EN.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "navigation/START_HERE_KO.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "research/PI_ROADMAP_OPERATIONAL_GATES_V0_2_3_EN_KO.md": ("ROADMAP", "NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER"),
+    "AUTONOMOUS_RESEARCH_STATE.json": ("ROADMAP", "RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_ALL_TESTS"),
+    "knowledge/language-edition-register.json": ("LANGUAGE", "LANGUAGE_REGISTER", "RISE_MANIFEST", "FLR_ALL_TESTS"),
+    "research/RESEARCH_VERSION_REGISTRY.json": ("VERSION_REGISTRY", "FLR_ALL_TESTS"),
+    "reports/PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER", "SPONSORSHIP"),
+    "PUBLIC_LINKEDIN_INTRODUCTION_2026-10-13_EN_KO.md": ("NAV_LINKS", "LANGUAGE_REGISTER", "SPONSORSHIP"),
+    "START_HERE_KO.md": ("NAV_LINKS", "LANGUAGE", "LANGUAGE_REGISTER", "SPONSORSHIP"),
+    "tools/check_roadmap_bilingual_gate.py": ("ROADMAP", "FLR_ALL_TESTS"),
+    "tools/check_public_sponsorship.py": ("SPONSORSHIP", "FLR_ALL_TESTS"),
     "tools/check_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
     "tests/test_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_ALL_TESTS"),
-    "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
-    "operations/PI_RISE_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
 }
 
 
@@ -147,15 +210,38 @@ def planned_replay(data, paths):
             "coverage":"MATERIAL_UNMAPPED_BLOCKS_SCOPE_PASS"}
 
 
+def _safe_output_tail(value, limit=2000):
+    """Keep bounded diagnostic tails while masking common credential forms."""
+    if not isinstance(value, str):
+        return ""
+    value = re.sub(r"(?i)(authorization\s*:\s*bearer\s+)[^\s]+", r"\1[REDACTED]", value)
+    value = re.sub(
+        r"(?i)\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
+        r"sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16})\b",
+        "[REDACTED_TOKEN]", value)
+    value = re.sub(
+        r"(?i)\b(password|passwd|token|secret|api[_-]?key)\s*[:=]\s*([^\s,;]+)",
+        r"\1=[REDACTED]", value)
+    return value[-limit:]
+
+
 def execute(plan, root=ROOT, run=subprocess.run):
     receipts=[]
     for label in plan["check_ids"]:
         require(label in COMMANDS,"UNALLOWLISTED_CHECK:"+str(label))
         cmd=COMMANDS[label]
         result=run(cmd,cwd=root,capture_output=True,text=True,check=False)
-        receipts.append({"check_id":label,
-                         "status":"PASS" if result.returncode==0 else "FAIL",
-                         "exit_code":int(result.returncode)})
+        item={"check_id":label,
+              "status":"PASS" if result.returncode==0 else "FAIL",
+              "exit_code":int(result.returncode)}
+        if result.returncode != 0:
+            stdout=_safe_output_tail(getattr(result,"stdout",""))
+            stderr=_safe_output_tail(getattr(result,"stderr",""))
+            if stdout:
+                item["stdout_tail"]=stdout
+            if stderr:
+                item["stderr_tail"]=stderr
+        receipts.append(item)
     fail=[x["check_id"] for x in receipts if x["status"]!="PASS"]
     status=("BLOCKED_FAILED" if fail else
             "BLOCKED_UNMAPPED_MATERIAL" if plan.get("unmapped_material_paths") else
@@ -203,7 +289,7 @@ def main():
                  head.returncode==0 else "UNKNOWN",
                  "baseline_commit":args.baseline_commit or "EXPLICIT_PATH_SMOKE",
                  "status":result["status"],
-                 "no_future_recurrence_proof":True}
+                 "future_recurrence_proof":"NOT_ESTABLISHED"}
         exit_bad=result["status"] in {"BLOCKED_FAILED","BLOCKED_UNMAPPED_MATERIAL"}
     except (OSError,ValueError,TypeError,KeyError,PriorArtError) as e:
         # Keep a receipt even for a malformed baseline or policy failure.

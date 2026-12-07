@@ -16,6 +16,30 @@ class ResearchStateConsistencyTests(unittest.TestCase):
         cls.roadmap=(ROOT/check.ROADMAP).read_text(encoding="utf-8")
         cls.policy=(ROOT/check.POLICY).read_text(encoding="utf-8")
 
+    def test_autonomous_continuity_pointer_shape_and_policy_target(self):
+        state=json.loads((ROOT/check.AUTONOMOUS_STATE).read_text(encoding="utf-8"))
+        out=check.audit_continuity(state)
+        self.assertEqual(out["status"],"CONTINUITY_POINTER_SHAPE_PASS")
+        self.assertFalse(out["latest_remote_head_verified"])
+
+    def test_invalid_continuity_head_is_rejected(self):
+        state=json.loads((ROOT/check.AUTONOMOUS_STATE).read_text(encoding="utf-8"))
+        state["current_public_head"]="NOT_A_COMMIT"
+        with self.assertRaisesRegex(check.StateConsistencyError,"CONTINUITY_PUBLIC_HEAD_INVALID"):
+            check.audit_continuity(state)
+
+    def test_naive_continuity_timestamp_is_rejected(self):
+        state=json.loads((ROOT/check.AUTONOMOUS_STATE).read_text(encoding="utf-8"))
+        state["updated_at"]="2026-12-08T01:16:01"
+        with self.assertRaisesRegex(check.StateConsistencyError,"TIMEZONE_AWARE"):
+            check.audit_continuity(state)
+
+    def test_missing_continuity_policy_target_is_rejected(self):
+        state=json.loads((ROOT/check.AUTONOMOUS_STATE).read_text(encoding="utf-8"))
+        state["execution_policy"]["research_work_policy"]="../outside.md"
+        with self.assertRaisesRegex(check.StateConsistencyError,"POLICY_TARGET_MISSING"):
+            check.audit_continuity(state)
+
     def test_current_public_state_keeps_global_saturation_open(self):
         out=check.audit(self.state,self.readme,self.roadmap,self.policy)
         self.assertEqual(out["global_prior_art_saturation"],"NOT_ESTABLISHED")
