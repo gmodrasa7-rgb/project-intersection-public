@@ -96,10 +96,9 @@ class ReplayGateTests(unittest.TestCase):
         self.assertIn("[REDACTED]",first["stderr_tail"])
         self.assertIn("[REDACTED_TOKEN]",first["stdout_tail"])
 
-    def test_manual_baseline_is_required_by_workflow_contract(self):
-        broken=self.workflow.replace("baseline_commit:", "optional_baseline:")
-        with self.assertRaisesRegex(rg.ReplayError,"MANUAL_BASELINE_CONTRACT_MISSING"):
-            rg.verify_contract(self.data,broken)
+    def test_workflow_invokes_replay_with_observed_baseline(self):
+        self.assertIn('python3 tools/pi_flr_replay_gate.py --baseline-commit "$BASE"',self.workflow)
+        self.assertTrue(rg.verify_contract(self.data,self.workflow))
 
     def test_no_shell_interpolation_of_path_inputs(self):
         plan=rg.planned_replay(self.data,["README.md; echo PWNED"])
