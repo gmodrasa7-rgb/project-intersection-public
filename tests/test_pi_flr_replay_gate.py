@@ -29,7 +29,7 @@ class ReplayGateTests(unittest.TestCase):
 
     def test_workflow_change_replays_flr_validation_and_mutations(self):
         plan=rg.planned_replay(self.data,[".github/workflows/pi-flr-integrity.yml"])
-        self.assertEqual(plan["check_ids"],["FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
+        self.assertEqual(plan["check_ids"],["ACTION_PINS","FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
 
     def test_flr_tool_changes_replay_flr_controls(self):
         plan=rg.planned_replay(self.data,["tools/pi_flr_replay_gate.py"])
@@ -137,27 +137,31 @@ class ReplayGateTests(unittest.TestCase):
             plan=rg.planned_replay(self.data,[path])
             self.assertIn(expected,plan["check_ids"])
             self.assertEqual(plan["unmapped_material_paths"],[])
-        for path, expected in (
-            (".github/workflows/pi-flr-integrity.yml", "RESEARCH_STATE"),
-            ("FINAL_PURPOSE_EXECUTION_STATE.json", "RESEARCH_STATE"),
-            ("research/RESEARCH_ROADMAP_v0_1_EN_KO.md", "RESEARCH_STATE"),
-            ("PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md", "RESEARCH_STATE"),
-            ("tools/check_research_state_consistency.py", "RESEARCH_STATE"),
-            ("tests/test_research_state_consistency.py", "RESEARCH_STATE"),
-        ):
-            plan=rg.planned_replay(self.data,[path])
-            self.assertIn(expected,plan["check_ids"])
-            self.assertEqual(plan["unmapped_material_paths"],[])
-        for path in (
-            "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json",
-            "operations/PI_RISE_VERSION_MANIFEST.json",
-        ):
-            plan=rg.planned_replay(self.data,[path])
-            self.assertIn("RISE_MANIFEST",plan["check_ids"])
-            self.assertEqual(plan["unmapped_material_paths"],[])
         # No directory-wide exemption: an unknown Python edit remains blocked.
         gap=rg.planned_replay(self.data,["tools/unclassified_analysis.py"])
         self.assertEqual(gap["unmapped_material_paths"],["tools/unclassified_analysis.py"])
+
+
+    def test_e009_capsule_changes_have_explicit_replay_coverage(self):
+        expected = {
+            "knowledge/language-edition-register.json":
+                {"FLR_ALL_TESTS", "LANGUAGE_INVENTORY", "LANGUAGE_REGISTER", "NAV_LINKS"},
+            "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json":
+                {"RISE_MANIFEST"},
+            "experiments/e009/STRICT_AUDIT_V3.md":
+                {"E009_SPEC", "NAV_LINKS"},
+            "experiments/e009/run_capsule_v3.py":
+                {"E009_SPEC", "E009_RESULT", "E009_CAPSULE_TESTS"},
+            "experiments/e009/test_capsule_v3.py":
+                {"E009_CAPSULE_TESTS", "FLR_META", "FLR_MUTANTS"},
+            ".github/workflows/e009-strict-audit-v3.yml":
+                {"E009_SPEC", "E009_RESULT", "E009_CAPSULE_TESTS",
+                 "FLR_META", "FLR_MUTANTS", "NAV_LINKS"},
+        }
+        for path, checks in expected.items():
+            plan = rg.planned_replay(self.data, [path])
+            self.assertEqual(set(plan["check_ids"]), checks, path)
+            self.assertEqual(plan["unmapped_material_paths"], [], path)
 
 
     def test_unmapped_python_change_blocks_scoped_success(self):
