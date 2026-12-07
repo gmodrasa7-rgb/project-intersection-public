@@ -241,3 +241,18 @@ Every material claim or proposed repair must carry:
 - 결합 문서 제목에 원본1 영어를 먼저, 원본2 한국어를 뒤에 명시했다. 이는 문서 라우팅 구조 수정이며 번역 의미 동등성 인증이 아니다.
 - `knowledge/language-edition-register.json`의 직접 경로를 언어 인벤토리 및 PI-RISE 매니페스트 검사에 연결하고, 두 검사가 선택되며 미매핑 경로가 0개인지 확인하는 회귀시험을 추가했다.
 - 수정 후 정확한 HEAD의 Actions 결과는 아직 확인 전이다. 이전 HEAD의 실패 기록은 그대로 보존하며, 코드 변경만으로 통과를 선언하지 않는다.
+
+
+## Execution addendum — continuity-pointer replay gap (Original 1 English)
+
+- The exact-head PI-FLR receipt at `443c0112ede68a2021413f3dcd478de58306501a` showed all selected commands passing, but correctly blocked the scope because `AUTONOMOUS_RESEARCH_STATE.json` was still an unmapped material path.
+- Added a fail-closed continuity-pointer shape check to the existing research-state checker: schema/status, 40-character lowercase commit SHA format, timezone-aware ISO timestamp, and safe existence of the declared prior-art policy path. It explicitly reports that newest-remote-head verification is not performed by this local check.
+- Mapped the state file to the research-state checker and its unit tests, and added positive and negative tests for malformed SHA, naive timestamp and unsafe/missing policy path.
+- This improves metadata integrity only. It does not prove the pointer is the latest remote main commit or that research continuity was operationally achieved. Exact-head Actions remain the acceptance test.
+
+## 실행 추가기록 — 연속성 포인터 재생검사 누락 (원본2 한국어)
+
+- 정확한 HEAD `443c0112ede68a2021413f3dcd478de58306501a`의 PI-FLR 영수증은 선택된 검사 명령은 모두 통과했지만 `AUTONOMOUS_RESEARCH_STATE.json`이 미매핑 중요 경로라서 전체 범위 통과를 차단했다.
+- 기존 연구상태 검사기에 fail-closed 연속성 포인터 형식 검사를 추가했다. 스키마·상태, 소문자 40자리 커밋 SHA 형식, 시간대가 명시된 ISO 시각, 선언된 선행연구 정책 파일의 안전한 경로·존재를 검사한다. 이 로컬 검사는 최신 원격 main HEAD 검증을 수행하지 않는다고 결과에 명시한다.
+- 해당 상태 파일을 연구상태 검사기와 단위시험에 연결하고, 잘못된 SHA·시간대 없는 시각·안전하지 않거나 없는 정책 경로에 대한 양성/음성 시험을 추가했다.
+- 이는 메타데이터 무결성 개선일 뿐 최신 원격 main 포인터나 실제 연구 연속성의 증명이 아니다. 정확한 새 HEAD Actions를 최종 합격 조건으로 유지한다.

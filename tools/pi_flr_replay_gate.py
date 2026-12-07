@@ -60,6 +60,7 @@ DIRECT_PATH_CHECKS = {
     "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
     "operations/PI_RISE_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
     "knowledge/language-edition-register.json": ("LANGUAGE", "RISE_MANIFEST"),
+    "AUTONOMOUS_RESEARCH_STATE.json": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
 }
 
 
