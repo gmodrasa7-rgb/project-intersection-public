@@ -35,7 +35,7 @@ SOURCES = [
     "PRIOR_ART_RIGHTS_AND_DERIVATION_EN_KO.md",
     "RESEARCH_RIGHTS_SCOPE_EN_KO.md",
 ]
-POLICY = "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md"
+POLICY = "research/PRIOR_ART_FIRST_RESEARCH_POLICY.md"
 STATE = ROOT / "AUTONOMOUS_RESEARCH_STATE.json"
 
 
@@ -77,7 +77,8 @@ def audit_work_order(state: dict, raw: str, root: Path = ROOT) -> list[str]:
     for lang, start, end, insufficient, paused in editions:
         chapter = raw.split(start, 1)[-1].split(end, 1)[0]
         stage = chapter.split("<!-- ROADMAP_ID:R23-05 -->", 1)[-1].split("<!-- ROADMAP_ID:R23-06 -->", 1)[0]
-        if any(token not in stage for token in (POLICY, insufficient, paused, "SEARCH_ACTIVE / UNKNOWN")):
+        if (not any(token in stage for token in (POLICY.rsplit("/", 1)[-1], "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md")) or
+                any(token not in stage for token in (insufficient, paused, "SEARCH_ACTIVE / UNKNOWN"))):
             errors.append("SATURATION_BOUNDARY_MISSING:" + lang)
         s3 = next((line for line in stage.splitlines() if line.startswith("| **S3 ")), "")
         criteria = ("citation chains", "contrary searches", "material novelty", "residual unknowns") if lang == "EN" else ("인용 추적", "반대 검색", "실질 신규 정보", "잔여 미관측")
