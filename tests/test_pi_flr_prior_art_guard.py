@@ -118,7 +118,7 @@ class PriorArtTests(unittest.TestCase):
             "limitation":"No subsequent real-world recurrence monitoring available."})
         with self.assertRaisesRegex(p.PriorArtError,"UNVERSIONED_PRIOR_ART_CHANGE"):
             p.compare_history(d,self.data)
-        d["version"]="0.3.1"
+        d["version"]="0.3.2"
         self.assertTrue(p.compare_history(d,self.data))
         self.check(d)
 
