@@ -8,7 +8,7 @@
 
 ---
 
-## EN — 1. Purpose and scope
+## EN — Original 1 — 1. Purpose and scope
 
 This document isolates a residual question already present in C05 and C15. It does **not** claim that preference stability, goal-content integrity, corrigibility, or other-regarding concern is a new discovery.
 
@@ -210,7 +210,7 @@ Stop and report `UNRESOLVED` if the B identity key is missing, authority provena
 
 ---
 
-## KO — 1. 목적과 범위
+## KO — Original 2 — 1. 목적과 범위
 
 이 문서는 C05와 C15에 이미 존재하는 연구 공백을 분리해 다룬다. 선호 안정성, 목표 내용 무결성(goal-content integrity), 교정 가능성(corrigibility), 타자 배려를 새롭게 발견했다고 주장하지 않는다.
 
