@@ -138,6 +138,7 @@ class ReplayGateTests(unittest.TestCase):
             self.assertIn(expected,plan["check_ids"])
             self.assertEqual(plan["unmapped_material_paths"],[])
         for path, expected in (
+            ("AUTONOMOUS_RESEARCH_STATE.json", "RESEARCH_STATE"),
             (".github/workflows/pi-flr-integrity.yml", "RESEARCH_STATE"),
             ("FINAL_PURPOSE_EXECUTION_STATE.json", "RESEARCH_STATE"),
             ("research/RESEARCH_ROADMAP_v0_1_EN_KO.md", "RESEARCH_STATE"),
@@ -177,6 +178,16 @@ class ReplayGateTests(unittest.TestCase):
         plan=rg.planned_replay(self.data,["funding/NEW_RESEARCH_CLAIM.md"])
         self.assertEqual(rg.execute(plan,run=lambda *a,**k:self.fail("no run"))["status"],
                          "BLOCKED_UNMAPPED_MATERIAL")
+
+    def test_autonomous_research_state_change_replays_continuity_checks(self):
+        p=rg.planned_replay(self.data,["AUTONOMOUS_RESEARCH_STATE.json"])
+        self.assertEqual(p["check_ids"],["RESEARCH_STATE","RESEARCH_STATE_TESTS"])
+        self.assertEqual(p["unmapped_material_paths"],[])
+
+    def test_language_edition_register_change_replays_inventory_and_manifest(self):
+        p=rg.planned_replay(self.data,["knowledge/language-edition-register.json"])
+        self.assertEqual(p["check_ids"],["LANGUAGE","RISE_MANIFEST"])
+        self.assertEqual(p["unmapped_material_paths"],[])
 
     def test_flr_registry_json_change_has_full_flr_test_selection(self):
         p=rg.planned_replay(self.data,["knowledge/PI_FLR_CASES_V0_1_0.json"])
