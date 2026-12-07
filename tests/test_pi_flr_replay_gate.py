@@ -160,6 +160,11 @@ class ReplayGateTests(unittest.TestCase):
         self.assertEqual(rg.execute(plan,run=lambda *a,**k:self.fail("no run"))["status"],
                          "BLOCKED_UNMAPPED_MATERIAL")
 
+    def test_language_inventory_change_runs_language_and_rise_manifest_checks(self):
+        p=rg.planned_replay(self.data,["knowledge/language-edition-register.json"])
+        self.assertEqual(p["check_ids"],["LANGUAGE","RISE_MANIFEST"])
+        self.assertFalse(p["unmapped_material_paths"])
+
     def test_flr_registry_json_change_has_full_flr_test_selection(self):
         p=rg.planned_replay(self.data,["knowledge/PI_FLR_CASES_V0_1_0.json"])
         self.assertEqual(p["check_ids"],["FLR_ALL_TESTS","FLR_META"])
