@@ -10,6 +10,7 @@ E011 asks when a weak actor's formal right to refuse or exit becomes practically
 1. [Preregistration EN/KO](PREREGISTRATION_EN_KO.md) — hypotheses, four policy arms, constructs, outcomes, falsifiers, freeze contract and provisional IVS-0R gates.
 2. [Prior-art competing hypotheses EN/KO](PRIOR_ART_COMPETING_HYPOTHESES_EN_KO.md) — established mechanisms, competitors, counterevidence and initial search limits.
 3. [E009 frozen negative result](../e009/RESULT.md) — preserved comparator evidence; E011 is not an E009 rerun.
+4. [E009 post-hoc complexity / paired-noise / severe-harm audit](../../E009_RANDOMNESS_COMPLEXITY_POSTHOC_AUDIT_2026-10-11_KO.md) — existing diagnostic; it finds that paired observation noise alone does not explain the V3 gap, complexity penalty is consequential but not the whole explanation, and all 53 original severe-harm events occurred under MONITOR in three synthetic families.
 
 ## Current restrictions
 
