@@ -52,7 +52,7 @@ DIRECT_PATH_CHECKS = {
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
     ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),
-    ".github/workflows/pi-flr-integrity.yml": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-flr-integrity.yml": ("AUTONOMOUS_STATE_HEAD", "RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "FINAL_PURPOSE_EXECUTION_STATE.json": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
     "AUTONOMOUS_RESEARCH_STATE.json": ("AUTONOMOUS_STATE_HEAD",),
     "tools/check_autonomous_research_state_head.py": ("AUTONOMOUS_STATE_HEAD",),
@@ -67,6 +67,7 @@ DIRECT_PATH_CHECKS = {
     "continuity/execution-evidence-bridge-v1.json": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "continuity/validate_handoff.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "tests/test_handoff_policy.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "tests/test_pi_flr_autonomous_state_head.py": ("AUTONOMOUS_STATE_HEAD", "FLR_ALL_TESTS"),
 }
 
 
@@ -174,6 +175,8 @@ def execute(plan, root=ROOT, run=subprocess.run):
 
 
 def verify_contract(data, workflow):
+    require("python3 tools/check_autonomous_research_state_head.py" in workflow,
+            "AUTONOMOUS_STATE_HEAD_CHECK_MISSING")
     require("python3 tools/pi_flr_replay_gate.py --baseline-commit \"$BASE\"" in workflow,
             "CI_REPLAY_INVOCATION_MISSING")
     require("path: pi_flr_replay_receipt.json" in workflow and
