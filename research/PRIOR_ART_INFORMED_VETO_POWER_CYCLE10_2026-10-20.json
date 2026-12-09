@@ -10,7 +10,7 @@
     "peer_reviewed_published": 16,
     "doi_count": 16,
     "prior_cycle_1_to_9_keys": 191,
-    "provisional_union_if_no_collision": 204,
+    "provisional_union_if_no_collision": 207,
     "independent_2025_N_Mol": 1512,
     "independent_2025_N_Rules": 14034
   },
@@ -359,6 +359,10 @@
     {
       "id": "C10-14_to_C10-16",
       "reason": "Added three primary-source records after checking original Wiley, PLOS ONE and Royal Society/PMC full-text or publisher pages and PubMed metadata. Exact DOI-key duplicate check passed within Cycle-10 JSON. Global repository-wide first-discovery remains unverified; literature saturation remains unverified."
+    },
+    {
+      "id": "C10-COUNT-2026-12-09",
+      "reason": "Corrected stale provisional_union_if_no_collision from 204 to 207: 191 prior-cycle keys + 16 current Cycle-10 records. This is arithmetic only; cross-cycle DOI collision audit remains unverified, so 207 is not asserted as a deduplicated global total."
     }
   ]
 }
