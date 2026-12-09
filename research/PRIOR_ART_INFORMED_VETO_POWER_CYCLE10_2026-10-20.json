@@ -6,9 +6,9 @@
   "status": "SEARCH_ACTIVE__SATURATION_NOT_VERIFIED",
   "literature_priority": "ORIGINAL_SCHOLARLY_WORKS_BEFORE_PI_THEORY_OR_SIMULATION",
   "counts": {
-    "source_papers": 13,
-    "peer_reviewed_published": 13,
-    "doi_count": 13,
+    "source_papers": 16,
+    "peer_reviewed_published": 16,
+    "doi_count": 16,
     "prior_cycle_1_to_9_keys": 191,
     "provisional_union_if_no_collision": 204,
     "independent_2025_N_Mol": 1512,
@@ -29,7 +29,10 @@
       "endogenously democratically authorized vs imposed identical public goods rule",
       "repeated authority allocator others' resources increased over time",
       "2023 moral monotonic reference framed give/take at same material payoffs",
-      "volunteer costly asymmetry vs game theoretical prediction"
+      "volunteer costly asymmetry vs game theoretical prediction",
+      "partner control market effects replacement search rates victim exploiter Johnstone Bshary 2008",
+      "asymmetric strategic power partner replacement extortion human experiment Hilbe Hagel Milinski 2016",
+      "exit rights evolutionary game network topology reputation exit payoff Shen Jusup Shi 2021"
     ],
     "screened_total": "UNKNOWN, purposive focused queries; NOT an exhaustive denominator",
     "cross_repo_exact_key_check": "Required before merging; never assume global first-discovery even if crosswalk does not mention",
@@ -43,7 +46,10 @@
     "Democratic authorization can increase cooperation when selection controlled; electoral leader accountability preserves the ability to replace corrupt leaders, unlike a once-and-for-all merger.",
     "An actor can pay to impose HER own justice conception despite knowing beneficiaries disagree (Chen and Schøyen). Costly behavior can support domination rather than freedom.",
     "Unconditional costly rule compliance is human behavior observed under no audience harm; still cannot identify intrinsic regard for each target's freedom.",
-    "Extended give/take options plus asymmetric information change group outcomes; no justified claim of a universally stable own-other preservation utility."
+    "Extended give/take options plus asymmetric information change group outcomes; no justified claim of a universally stable own-other preservation utility.",
+    "Exit threats can reduce exploitation by changing replacement/search costs, but this is conditional partner leverage rather than intrinsic preservation.",
+    "Asymmetric replacement power can coexist with extortion; aggregate cooperation is not a sufficient measure of fair distribution or independent agency.",
+    "Exit effects are topology-, reputation-, iteration- and payoff-dependent; no universal exit-to-cooperation inference is justified."
   ],
   "falsification_gap": "No included publication jointly measures autonomous target B with verified independent continuance, A's actual revocable domination, B's accessible exit and stable identity, positive all-in exploit benefit for A, no third-party retaliation or future instrumental dependence, and unchanged protection across role-reversal and self-modification.",
   "project_method_only": "No experiments/simulations conducted. Proposed mechanism matrix and future ethical reversible test conditions stored separately; not scientifically validated.",
@@ -281,6 +287,60 @@
       "canonical_key": "doi:10.1038/s41562-025-02196-4",
       "read_scope": "Original publisher/author HTML where available; otherwise original abstract/index. NOT all publisher PDFs fully read.",
       "global_repo_first_discovery": "UNVERIFIED"
+    },
+    {
+      "year": 2008,
+      "authors": "R. A. Johnstone; R. Bshary",
+      "title": "Mutualism, market effects and partner control",
+      "doi": "10.1111/j.1420-9101.2008.01505.x",
+      "primary": "https://onlinelibrary.wiley.com/doi/full/10.1111/j.1420-9101.2008.01505.x",
+      "metadata": "https://pubmed.ncbi.nlm.nih.gov/18312320/",
+      "design": "Evolutionary/game-theoretic model of asymmetric exploiter-victim encounters; partner control over interaction duration; replacement search rates vary with relative market abundance.",
+      "result": "Exit threats can constrain exploitation when the vulnerable partner controls interaction duration; the effect depends on replacement opportunities. Scarcity of victims raises exploiter replacement/search costs and can reduce equilibrium exploitation; below a threshold exploitation may not pay.",
+      "counter": "Conditional exit leverage changes exploiter incentives; it does not establish intrinsic protection when exploitation remains profitable after removing exit, retaliation, monitoring and future dependence. Model is not a human experiment.",
+      "mechanism": "CREDIBLE_EXIT_AND_REPLACEMENT_MARKET_COST",
+      "strength": "THEORETICAL_CONDITIONAL_POSITIVE",
+      "full_text": "Original Wiley publisher full text/abstract; PubMed metadata cross-check",
+      "id": "C10-14",
+      "canonical_key": "doi:10.1111/j.1420-9101.2008.01505.x",
+      "read_scope": "Original publisher full text and PubMed record inspected; model assumptions and abstract checked. No independent replication claimed.",
+      "global_repo_first_discovery": "UNVERIFIED"
+    },
+    {
+      "year": 2016,
+      "authors": "Christian Hilbe; Kristin Hagel; Manfred Milinski",
+      "title": "Asymmetric Power Boosts Extortion in an Economic Experiment",
+      "doi": "10.1371/journal.pone.0163867",
+      "primary": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0163867",
+      "metadata": "https://pubmed.ncbi.nlm.nih.gov/27701427/",
+      "design": "Peer-reviewed human economic experiment on repeated social dilemmas with asymmetric strategic power and partner replacement options.",
+      "result": "Asymmetric power can make extortionate strategies more prominent; replacement options do not guarantee fair payoff distribution or eliminate exploitation.",
+      "counter": "Aggregate cooperation and the availability of partner replacement are insufficient proxies for the weaker actor's independent agency, payoff share, or protection. Human laboratory result is not evidence about future AI systems.",
+      "mechanism": "ASYMMETRIC_REPLACEMENT_POWER_AND_EXTORTION",
+      "strength": "DIRECT_HUMAN_EXPERIMENT_NEGATIVE",
+      "full_text": "Original PLOS ONE open-access article and PubMed record inspected",
+      "id": "C10-15",
+      "canonical_key": "doi:10.1371/journal.pone.0163867",
+      "read_scope": "Original publisher full text and PubMed bibliographic record inspected; no independent replication claimed.",
+      "global_repo_first_discovery": "UNVERIFIED"
+    },
+    {
+      "year": 2021,
+      "authors": "Chen Shen; Marko Jusup; Lei Shi; Zhen Wang; Matjaž Perc; Petter Holme",
+      "title": "Exit rights open complex pathways to cooperation",
+      "doi": "10.1098/rsif.2020.0777",
+      "primary": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879764/",
+      "metadata": "https://pubmed.ncbi.nlm.nih.gov/33435841/",
+      "design": "Evolutionary game-theoretic model of cooperators, defectors and exiters; compares well-mixed and networked populations with iteration, reputation and varying exit payoff.",
+      "result": "Exit can support cooperation in well-mixed populations when iteration or reputation is added; in networked populations outcomes vary and can include cyclic coexistence, oscillations, exiter extinction and defector dominance.",
+      "counter": "Exit rights are not universally cooperation-promoting; topology, payoff and interaction dynamics matter. Model does not establish intrinsic protection by a dominant actor.",
+      "mechanism": "TOPOLOGY_AND_REPUTATION_DEPENDENT_EXIT_DYNAMICS",
+      "strength": "THEORETICAL_MIXED_CONDITIONAL",
+      "full_text": "Original Royal Society open full text via PMC; PubMed record cross-check",
+      "id": "C10-16",
+      "canonical_key": "doi:10.1098/rsif.2020.0777",
+      "read_scope": "Original open full text and PubMed metadata inspected; no independent replication claimed.",
+      "global_repo_first_discovery": "UNVERIFIED"
     }
   ],
   "source_verification_errata": [
@@ -295,6 +355,10 @@
     {
       "id": "C10-08",
       "reason": "Constrain inference to experimental elicitation of group support rather than claim all affected receivers had an independent veto"
+    },
+    {
+      "id": "C10-14_to_C10-16",
+      "reason": "Added three primary-source records after checking original Wiley, PLOS ONE and Royal Society/PMC full-text or publisher pages and PubMed metadata. Exact DOI-key duplicate check passed within Cycle-10 JSON. Global repository-wide first-discovery remains unverified; literature saturation remains unverified."
     }
   ]
 }
