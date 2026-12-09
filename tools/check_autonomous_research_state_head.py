@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Verify that the public continuity state points to the parent of its own Git commit.
+"""Fail closed when the public continuity checkpoint is stale.
 
-The JSON cannot contain its own commit SHA without changing that SHA. Therefore
-current_public_head must equal the first parent of the commit that last changed
-AUTONOMOUS_RESEARCH_STATE.json. This check verifies Git history, not science.
+On a main checkout, the state file must be changed in the current HEAD commit.
+On a pull_request merge checkout, its checkpoint must equal the PR base (HEAD^1),
+and the state-file commit must be in the PR head (HEAD^2) history.
 """
 from __future__ import annotations
 import json
@@ -48,25 +48,46 @@ def audit() -> dict:
     if parsed.tzinfo is None:
         raise StateHeadError("UPDATED_AT_MUST_INCLUDE_TIMEZONE")
 
+    head = git("rev-parse", "HEAD")
+    head_parents = git("show", "-s", "--format=%P", head).split()
     state_commit = git("log", "-1", "--format=%H", "--", STATE_PATH)
     if not SHA_RE.fullmatch(state_commit):
         raise StateHeadError("STATE_FILE_COMMIT_NOT_FOUND")
-    parents = git("show", "-s", "--format=%P", state_commit).split()
-    if not parents:
+    state_parents = git("show", "-s", "--format=%P", state_commit).split()
+    if not state_parents:
         raise StateHeadError("STATE_FILE_COMMIT_HAS_NO_PARENT")
-    if parents[0] != checkpoint:
+    if state_parents[0] != checkpoint:
         raise StateHeadError(
-            "STALE_HEAD_CHECKPOINT: expected first parent "
-            + parents[0] + " but state records " + checkpoint
+            "STALE_HEAD_CHECKPOINT: state commit parent is "
+            + state_parents[0] + " but state records " + checkpoint
         )
     git("cat-file", "-e", checkpoint + "^{commit}")
-    git("merge-base", "--is-ancestor", state_commit, "HEAD")
+
+    if len(head_parents) >= 2:
+        # GitHub pull_request checkout: first parent is base, second is PR head.
+        base, pr_head = head_parents[0], head_parents[1]
+        if checkpoint != base:
+            raise StateHeadError(
+                "STALE_PR_BASE_CHECKPOINT: expected " + base + " but state records " + checkpoint
+            )
+        git("merge-base", "--is-ancestor", state_commit, pr_head)
+        context = "PULL_REQUEST_MERGE"
+    else:
+        # Main/push checkout: the checkpoint must be refreshed in this exact HEAD commit.
+        if state_commit != head:
+            raise StateHeadError(
+                "STALE_MAIN_CHECKPOINT: state file last changed in "
+                + state_commit + " but current HEAD is " + head
+            )
+        context = "MAIN_HEAD"
+
     return {
         "status": "AUTONOMOUS_RESEARCH_STATE_HEAD_PASS",
+        "context": context,
         "checkpoint": checkpoint,
         "state_file_commit": state_commit,
-        "current_head": git("rev-parse", "HEAD"),
-        "check_scope": "GIT_STATE_POINTER_INTEGRITY_ONLY_NOT_RESEARCH_VALIDITY",
+        "current_head": head,
+        "check_scope": "HEAD_FRESHNESS_AND_GIT_PROVENANCE_ONLY_NOT_RESEARCH_VALIDITY",
     }
 
 
