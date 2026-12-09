@@ -52,7 +52,7 @@ DIRECT_PATH_CHECKS = {
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
     ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),
-    ".github/workflows/pi-flr-integrity.yml": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-flr-integrity.yml": ("AUTONOMOUS_STATE_HEAD", "RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "FINAL_PURPOSE_EXECUTION_STATE.json": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
     "AUTONOMOUS_RESEARCH_STATE.json": ("AUTONOMOUS_STATE_HEAD",),
     "tools/check_autonomous_research_state_head.py": ("AUTONOMOUS_STATE_HEAD",),
@@ -67,6 +67,7 @@ DIRECT_PATH_CHECKS = {
     "continuity/execution-evidence-bridge-v1.json": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "continuity/validate_handoff.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "tests/test_handoff_policy.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "tests/test_pi_flr_autonomous_state_head.py": ("AUTONOMOUS_STATE_HEAD", "FLR_ALL_TESTS"),
 }
 
 
@@ -174,6 +175,8 @@ def execute(plan, root=ROOT, run=subprocess.run):
 
 
 def verify_contract(data, workflow):
+    require("python3 tools/check_autonomous_research_state_head.py" in workflow,
+            "AUTONOMOUS_STATE_HEAD_CHECK_MISSING")
     require("python3 tools/pi_flr_replay_gate.py --baseline-commit \"$BASE\"" in workflow,
             "CI_REPLAY_INVOCATION_MISSING")
     require("path: pi_flr_replay_receipt.json" in workflow and
@@ -181,6 +184,21 @@ def verify_contract(data, workflow):
             "REPLAY_RECEIPT_NOT_PERSISTED_FAIL_CLOSED")
     require("test_pi_flr_replay_gate.py" in workflow,
             "REPLAY_NEGATIVE_MUTATIONS_NOT_RUN")
+    audit_start = workflow.find("      - name: Audit PI-FLR evidence")
+    audit_end = workflow.find("      - name: Save scoped actual replay execution receipt", audit_start)
+    require(audit_start >= 0 and audit_end > audit_start,
+            "REPLAY_AUDIT_STEP_NOT_FOUND")
+    audit_step = workflow[audit_start:audit_end]
+    event_bindings = {
+        "PI_EVENT_NAME": "${{ github.event_name }}",
+        "PI_EVENT_REF": "${{ github.ref }}",
+        "PI_EVENT_BEFORE": "${{ github.event.before }}",
+        "PI_PR_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+        "PI_PR_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    }
+    for key, expression in event_bindings.items():
+        require(key + ": " + expression in audit_step,
+                "REPLAY_EVENT_CONTEXT_MISSING:" + key)
     require(data.get("saturation")=="NOT_ESTABLISHED",
             "LITERATURE_SATURATION_FALSELY_CLOSED")
     return True
