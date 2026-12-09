@@ -155,6 +155,19 @@ class ReplayGateTests(unittest.TestCase):
             plan=rg.planned_replay(self.data,[path])
             self.assertIn("RISE_MANIFEST",plan["check_ids"])
             self.assertEqual(plan["unmapped_material_paths"],[])
+        # Cross-system execution bridge files receive explicit FLR replay; no blanket continuity exemption.
+        for path in (
+            ".github/workflows/execution-evidence-bridge.yml",
+            "continuity/GITHUB_LOCAL_HANDOFF_PROTOCOL.md",
+            "continuity/execution-evidence-bridge-v1.json",
+            "continuity/validate_handoff.py",
+            "tests/test_handoff_policy.py",
+        ):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("FLR_META",plan["check_ids"])
+            self.assertIn("FLR_MUTANTS",plan["check_ids"])
+            self.assertIn("FLR_ALL_TESTS",plan["check_ids"])
+            self.assertEqual(plan["unmapped_material_paths"],[])
         # No directory-wide exemption: an unknown Python edit remains blocked.
         gap=rg.planned_replay(self.data,["tools/unclassified_analysis.py"])
         self.assertEqual(gap["unmapped_material_paths"],["tools/unclassified_analysis.py"])
