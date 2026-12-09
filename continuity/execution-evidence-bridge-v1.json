@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "role": "cross-system-state-mapping_only_not_a_third_canonical_store",
+  "canonical_authority": {
+    "project_intersection": "public research claims, experiment artifacts, negative results, and public evidence history",
+    "local_continuity": "private source material, local receipts, and user-controlled state",
+    "external_execution_ledger": "task lifecycle and execution receipts only; not scientific truth"
+  },
+  "execution_to_handoff_state": {
+    "PROPOSED": "DRAFT_LOCAL",
+    "INVESTIGATED": "STAGED",
+    "DESIGNED": "STAGED",
+    "IMPLEMENTED": "STAGED",
+    "TESTED": "VALIDATED",
+    "VERIFIED": "VALIDATED",
+    "COMMITTED": "PUSHED",
+    "PERSISTED": "READ_BACK_VERIFIED"
+  },
+  "additional_pi_completion_requirement": "COMMITTED_TO_LOCAL_STATE",
+  "guards": {
+    "external_persisted_equals_pi_local_commit": false,
+    "execution_receipt_is_scientific_validation": false,
+    "execution_status_promotes_research_claim": false,
+    "private_execution_receipts_public_by_default": false,
+    "unknown_or_missing_evidence_is_pass": false,
+    "pi_research_claims_changed_by_workflow_state": false,
+    "previous_canonical_unchanged_on_failure": true,
+    "conflicts_quarantined_not_overwritten": true,
+    "public_readback_required_before_public_success": true,
+    "local_readback_required_before_local_commit": true
+  },
+  "verification_requirements": {
+    "independent_verifier_id_differs_from_implementer_id": true,
+    "criterion_level_pass_evidence_required": true,
+    "fresh_target_readback_required": true,
+    "expected_and_observed_sha256_must_match": true,
+    "local_structural_audit_without_external_authentication_verdict": "INDETERMINATE"
+  },
+  "publication_policy": {
+    "default": "DO_NOT_PUBLISH_PRIVATE_EXECUTION_RECORDS",
+    "allowed_public_distillation": "PUBLIC_READY_AFTER_SENSITIVITY_LICENSE_AND_ATTRIBUTION_REVIEW",
+    "never_publish": [
+      "credentials",
+      "private_chat_content",
+      "health_or_family_records",
+      "financial_records",
+      "private_local_paths",
+      "unreviewed raw execution receipts"
+    ]
+  },
+  "failure_policy": {
+    "preserve_failed_attempts": true,
+    "preserve_negative_results": true,
+    "quarantine_unresolved_conflicts": true,
+    "rollback_only_to_verified_prior_state": true,
+    "failure_is_not_success": true
+  }
+}
