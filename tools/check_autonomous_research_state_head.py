@@ -56,11 +56,6 @@ def audit() -> dict:
     state_parents = git("show", "-s", "--format=%P", state_commit).split()
     if not state_parents:
         raise StateHeadError("STATE_FILE_COMMIT_HAS_NO_PARENT")
-    if state_parents[0] != checkpoint:
-        raise StateHeadError(
-            "STALE_HEAD_CHECKPOINT: state commit parent is "
-            + state_parents[0] + " but state records " + checkpoint
-        )
     git("cat-file", "-e", checkpoint + "^{commit}")
 
     if len(head_parents) >= 2:
@@ -70,6 +65,7 @@ def audit() -> dict:
             raise StateHeadError(
                 "STALE_PR_BASE_CHECKPOINT: expected " + base + " but state records " + checkpoint
             )
+        git("merge-base", "--is-ancestor", checkpoint, state_commit)
         git("merge-base", "--is-ancestor", state_commit, pr_head)
         context = "PULL_REQUEST_MERGE"
     else:
@@ -78,6 +74,11 @@ def audit() -> dict:
             raise StateHeadError(
                 "STALE_MAIN_CHECKPOINT: state file last changed in "
                 + state_commit + " but current HEAD is " + head
+            )
+        if state_parents[0] != checkpoint:
+            raise StateHeadError(
+                "STALE_MAIN_BASE_CHECKPOINT: expected first parent "
+                + state_parents[0] + " but state records " + checkpoint
             )
         context = "MAIN_HEAD"
 
