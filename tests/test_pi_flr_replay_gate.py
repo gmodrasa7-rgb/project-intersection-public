@@ -245,6 +245,21 @@ class ReplayGateTests(unittest.TestCase):
                          "BLOCKED_UNMAPPED_MATERIAL")
 
 
+    def test_state_head_replay_receives_complete_event_context(self):
+        rg.verify_contract(self.data, self.workflow)
+        start = self.workflow.find("      - name: Audit PI-FLR evidence")
+        end = self.workflow.find("      - name: Save scoped actual replay execution receipt", start)
+        self.assertGreaterEqual(start, 0)
+        self.assertGreater(end, start)
+        audit_step = self.workflow[start:end]
+        mutant = audit_step.replace(
+            "          PI_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}\n", "", 1
+        )
+        broken = self.workflow[:start] + mutant + self.workflow[end:]
+        with self.assertRaisesRegex(rg.ReplayError, "REPLAY_EVENT_CONTEXT_MISSING:PI_PR_BASE_SHA"):
+            rg.verify_contract(self.data, broken)
+
+
 
 if __name__=="__main__":
     unittest.main()
