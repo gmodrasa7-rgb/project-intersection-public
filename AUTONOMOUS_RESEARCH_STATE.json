@@ -4,8 +4,8 @@
   "public_repository": "gmodrasa7-rgb/project-intersection-public",
   "canonical_boundary": "Public continuation pointer only; source artifacts and commit history outrank this state file.",
   "recovery_entrypoint": "AUTONOMOUS_RESEARCH_LOOP.md",
-  "current_public_head": "4f87438490288b9b9ab9bb13e0f9cad624d2e01c",
-  "updated_at": "2026-12-09T02:07:54Z",
+  "current_public_head": "dcd87932b947b54fa0ee8d21c1cd2a78662a6cc2",
+  "updated_at": "2026-12-09T02:11:34Z",
   "execution_policy": {
     "atomic_material_delta_per_run": 1,
     "require_prior_art_gate": true,
@@ -311,7 +311,7 @@
     "note": "Negative E009 result reproduced after merge. Project-v3 incremental residual remains reduced/rejected for this synthetic benchmark; no generation or independent-evidence promotion."
   },
   "next_checkpoint": "Apply PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md before choosing new research work: collect, cross-check, deduplicate, critically compare, save and read back the relevant source record. The following retained frontier targets describe evidence needs, not permission to skip that checkpoint. F004: freeze simplification after the negative E009 result. Use TWO_RULE_SIMPLE and MINIMAL_4VAR as active baselines in a blinded or lineage-separated holdout; do not retune Project-v3 in place. F001 external lineage remains the highest evidence upgrade. F003 and F005 remain separate frontiers.",
-  "current_public_head_semantics": "Head observed immediately before this state-file write. The commit containing this file is expected to be a child of current_public_head; resolve that containing commit from Git history. On the next run, verify the current main head and its ancestry rather than expecting this field to equal the state-file commit.",
+  "current_public_head_semantics": "Head observed immediately before this state-file write. On a main checkout this must be the parent of the commit containing this file. In a pull-request merge checkout it must equal the first parent (current main base) of the synthetic merge commit; the state-file commit must descend from this base.",
   "resolved_process_findings": [
     {
       "id": "P001_STATE_SELF_REFERENCE",
