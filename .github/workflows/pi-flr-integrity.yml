@@ -42,7 +42,10 @@ jobs:
       - name: Audit PI-FLR evidence, immutable history and recursive CI coverage
         env:
           PI_EVENT_NAME: ${{ github.event_name }}
+          PI_EVENT_REF: ${{ github.ref }}
           PI_EVENT_BEFORE: ${{ github.event.before }}
+          PI_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PI_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           BASE=""
