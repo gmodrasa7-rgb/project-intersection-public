@@ -29,7 +29,7 @@ class ReplayGateTests(unittest.TestCase):
 
     def test_workflow_change_replays_flr_validation_and_mutations(self):
         plan=rg.planned_replay(self.data,[".github/workflows/pi-flr-integrity.yml"])
-        self.assertEqual(plan["check_ids"],["FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
+        self.assertEqual(plan["check_ids"],["AUTONOMOUS_STATE_HEAD","FLR_ALL_TESTS","FLR_META","FLR_MUTANTS","RESEARCH_STATE","RESEARCH_STATE_TESTS"])
 
     def test_flr_tool_changes_replay_flr_controls(self):
         plan=rg.planned_replay(self.data,["tools/pi_flr_replay_gate.py"])
@@ -203,6 +203,12 @@ class ReplayGateTests(unittest.TestCase):
     def test_flr_test_file_change_is_mapped(self):
         p=rg.planned_replay(self.data,["tests/test_pi_flr_replay_gate.py"])
         self.assertEqual(p["check_ids"],["FLR_ALL_TESTS","FLR_META"])
+
+    def test_workflow_requires_current_autonomous_state_head_check(self):
+        self.assertIn("python3 tools/check_autonomous_research_state_head.py",self.workflow)
+        broken=self.workflow.replace("python3 tools/check_autonomous_research_state_head.py","python3 -c \"print(1)\"")
+        with self.assertRaisesRegex(rg.ReplayError,"AUTONOMOUS_STATE_HEAD_CHECK_MISSING"):
+            rg.verify_contract(self.data,broken)
 
     def test_delete_and_rename_both_ends_observed(self):
         transcript="D\0README.md\0R100\0research/old.md\0research/new.md\0"
