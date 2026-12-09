@@ -129,6 +129,10 @@ class ReplayGateTests(unittest.TestCase):
 
 
     def test_current_reader_guard_code_has_precise_executable_replay(self):
+        for path in ("AUTONOMOUS_RESEARCH_STATE.json", "tools/check_autonomous_research_state_head.py"):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertEqual(plan["check_ids"],["AUTONOMOUS_STATE_HEAD"])
+            self.assertEqual(plan["unmapped_material_paths"],[])
         for path, expected in (
             ("tools/audit_pi_access.py", "PI_ACCESS"),
             ("tools/check_readme_l0.py", "README_L0"),
