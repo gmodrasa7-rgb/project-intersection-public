@@ -1,0 +1,42 @@
+name: Execution evidence bridge integrity
+
+on:
+  pull_request:
+    paths:
+      - "continuity/GITHUB_LOCAL_HANDOFF_PROTOCOL.md"
+      - "continuity/handoff-policy.json"
+      - "continuity/handoff-receipt-schema-v1.json"
+      - "continuity/execution-evidence-bridge-v1.json"
+      - "continuity/validate_handoff.py"
+      - "tests/test_handoff_policy.py"
+      - ".github/workflows/execution-evidence-bridge.yml"
+  push:
+    branches: [main]
+    paths:
+      - "continuity/GITHUB_LOCAL_HANDOFF_PROTOCOL.md"
+      - "continuity/handoff-policy.json"
+      - "continuity/handoff-receipt-schema-v1.json"
+      - "continuity/execution-evidence-bridge-v1.json"
+      - "continuity/validate_handoff.py"
+      - "tests/test_handoff_policy.py"
+      - ".github/workflows/execution-evidence-bridge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pi-execution-evidence-bridge-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Validate handoff and execution bridge policy
+        run: python continuity/validate_handoff.py
+      - name: Run bridge regression test
+        run: python -m unittest discover -s tests -p 'test_handoff_policy.py' -v
