@@ -40,6 +40,19 @@ def validate(path: Path) -> list[str]:
                 f"counts.{key}: stored={counts.get(key)!r}, expected={value!r}"
             )
 
+    refs = data.get("cross_cycle_references", [])
+    ref_ids = [r.get("id") for r in refs]
+    if len(ref_ids) != len(set(ref_ids)):
+        errors.append("duplicate cross-cycle reference id")
+    record_id_set = set(ids)
+    for ref in refs:
+        if not ref.get("id") or not ref.get("duplicate_of") or not ref.get("doi"):
+            errors.append("incomplete cross-cycle reference")
+        if ref.get("status") != "CROSS_CYCLE_DUPLICATE_NOT_COUNTED":
+            errors.append("cross-cycle duplicate counted or status unverified")
+        if ref.get("id") in record_id_set:
+            errors.append("cross-cycle duplicate also counted as current source record")
+
     # Global first-discovery must remain explicitly unverified unless a
     # repository-wide exact-key audit has actually been recorded.
     if data.get("status") == "SEARCH_ACTIVE__SATURATION_NOT_VERIFIED":
