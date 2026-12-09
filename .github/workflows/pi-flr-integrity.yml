@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      - name: Verify autonomous research state is current for this base/HEAD
+        run: python3 tools/check_autonomous_research_state_head.py
       - name: Execute original failure replays and registry mutation tests
         run: python3 -m unittest discover -s tests -p 'test_pi_flr_audit.py' -v
       - name: Conversation failure ledger negative mutants (bounded evidence only)
