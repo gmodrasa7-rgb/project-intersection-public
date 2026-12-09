@@ -6,11 +6,11 @@
   "status": "SEARCH_ACTIVE__SATURATION_NOT_VERIFIED",
   "literature_priority": "ORIGINAL_SCHOLARLY_WORKS_BEFORE_PI_THEORY_OR_SIMULATION",
   "counts": {
-    "source_papers": 16,
-    "peer_reviewed_published": 16,
-    "doi_count": 16,
+    "source_papers": 15,
+    "peer_reviewed_published": 15,
+    "doi_count": 15,
     "prior_cycle_1_to_9_keys": 191,
-    "provisional_union_if_no_collision": 207,
+    "provisional_union_if_no_collision": 206,
     "independent_2025_N_Mol": 1512,
     "independent_2025_N_Rules": 14034
   },
@@ -307,24 +307,6 @@
       "global_repo_first_discovery": "UNVERIFIED"
     },
     {
-      "year": 2016,
-      "authors": "Christian Hilbe; Kristin Hagel; Manfred Milinski",
-      "title": "Asymmetric Power Boosts Extortion in an Economic Experiment",
-      "doi": "10.1371/journal.pone.0163867",
-      "primary": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0163867",
-      "metadata": "https://pubmed.ncbi.nlm.nih.gov/27701427/",
-      "design": "Human economic experiment with 167 first-year biology students in Kiel and Hamburg. Repeated Prisoner's Dilemma over 60 rounds; in the replacement treatment one strategically advantaged double player could replace one of three single players every ten rounds.",
-      "result": "Asymmetric replacement power increased cooperation overall but also skewed payoffs toward the advantaged player. In the replacement treatment, 13 of 29 double players met the study's extortioner classification; extortioners earned a net advantage and their co-players received lower payoffs. The authors report that 45% of double players used the unilateral replacement opportunity.",
-      "counter": "The experiment shows that cooperation rates can rise while payoff inequality and extortion also rise. It is a bounded human laboratory study with student participants and a specific repeated-game design; it does not establish behavior of AI systems or all asymmetric institutions.",
-      "mechanism": "ASYMMETRIC_REPLACEMENT_POWER_AND_EXTORTION",
-      "strength": "DIRECT_HUMAN_EXPERIMENT_NEGATIVE",
-      "full_text": "Original PLOS ONE open-access article and PubMed record inspected",
-      "id": "C10-15",
-      "canonical_key": "doi:10.1371/journal.pone.0163867",
-      "read_scope": "Original PLOS ONE full text inspected, including abstract, experimental design, results, participant count, extortion classification, payoff outcomes and limitations. No independent replication claimed.",
-      "global_repo_first_discovery": "UNVERIFIED"
-    },
-    {
       "year": 2021,
       "authors": "Chen Shen; Marko Jusup; Lei Shi; Zhen Wang; Matjaž Perc; Petter Holme",
       "title": "Exit rights open complex pathways to cooperation",
@@ -371,6 +353,21 @@
     {
       "id": "C10-15-DESIGN-DETAILS",
       "reason": "Expanded the source record with the exact participant count (167), repeated-game/replacement schedule, 13/29 extortioner classification, and reported 45% unilateral replacement-use rate from the original PLOS ONE full text."
+    },
+    {
+      "id": "C10-15-CROSS-CYCLE-DUPLICATE",
+      "reason": "Exact DOI and title search across all 12 Cycle-01–12 source files found that C10-15 duplicates EI-C01-18. Removed the duplicate publication from Cycle-10 counted records, preserved a provenance cross-reference, and expanded the canonical Cycle-01 record with the newly checked experimental details. No evidence record was discarded."
+    }
+  ],
+  "cross_cycle_references": [
+    {
+      "id": "C10-15",
+      "duplicate_of": "EI-C01-18",
+      "doi": "10.1371/journal.pone.0163867",
+      "status": "CROSS_CYCLE_DUPLICATE_NOT_COUNTED",
+      "reason": "Exact DOI and exact title match to the pre-existing Cycle-01 source record. Expanded experimental design/results/limitations are now stored in EI-C01-18; preserve this Cycle-10 cross-reference for provenance without counting the same publication twice.",
+      "original_source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0163867",
+      "metadata_source": "https://pubmed.ncbi.nlm.nih.gov/27701427/"
     }
   ]
 }
