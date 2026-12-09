@@ -184,6 +184,21 @@ def verify_contract(data, workflow):
             "REPLAY_RECEIPT_NOT_PERSISTED_FAIL_CLOSED")
     require("test_pi_flr_replay_gate.py" in workflow,
             "REPLAY_NEGATIVE_MUTATIONS_NOT_RUN")
+    audit_start = workflow.find("      - name: Audit PI-FLR evidence")
+    audit_end = workflow.find("      - name: Save scoped actual replay execution receipt", audit_start)
+    require(audit_start >= 0 and audit_end > audit_start,
+            "REPLAY_AUDIT_STEP_NOT_FOUND")
+    audit_step = workflow[audit_start:audit_end]
+    event_bindings = {
+        "PI_EVENT_NAME": "${{ github.event_name }}",
+        "PI_EVENT_REF": "${{ github.ref }}",
+        "PI_EVENT_BEFORE": "${{ github.event.before }}",
+        "PI_PR_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+        "PI_PR_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    }
+    for key, expression in event_bindings.items():
+        require(key + ": " + expression in audit_step,
+                "REPLAY_EVENT_CONTEXT_MISSING:" + key)
     require(data.get("saturation")=="NOT_ESTABLISHED",
             "LITERATURE_SATURATION_FALSELY_CLOSED")
     return True
