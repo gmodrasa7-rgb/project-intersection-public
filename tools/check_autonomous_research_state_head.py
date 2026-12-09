@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Fail closed when the public continuity checkpoint is stale.
+"""Verify the public continuity checkpoint using the actual GitHub event context.
 
-On a main checkout, the state file must be changed in the current HEAD commit.
-On a pull_request merge checkout, its checkpoint must equal the PR base (HEAD^1),
-and the state-file commit must be in the PR head (HEAD^2) history.
+The checkpoint is the main/base SHA observed before the state update. PR events
+use the current PR base/head SHAs; main push events use the webhook's before SHA.
+This verifies Git provenance only, not scientific validity.
 """
 from __future__ import annotations
+
 import json
+import os
 import re
 import subprocess
 from datetime import datetime
@@ -26,8 +28,24 @@ def git(*args: str) -> str:
         ["git", *args], cwd=ROOT, capture_output=True, text=True, check=False
     )
     if result.returncode != 0:
-        raise StateHeadError("GIT_COMMAND_FAILED:" + " ".join(args) + ":" + result.stderr.strip())
+        raise StateHeadError(
+            "GIT_COMMAND_FAILED:" + " ".join(args) + ":" + result.stderr.strip()
+        )
     return result.stdout.strip()
+
+
+def require_sha(value: str | None, label: str) -> str:
+    if not isinstance(value, str) or not SHA_RE.fullmatch(value):
+        raise StateHeadError(label + "_INVALID_OR_MISSING")
+    git("cat-file", "-e", value + "^{commit}")
+    return value
+
+
+def require_ancestor(ancestor: str, descendant: str, label: str) -> None:
+    try:
+        git("merge-base", "--is-ancestor", ancestor, descendant)
+    except StateHeadError:
+        raise StateHeadError(label) from None
 
 
 def audit() -> dict:
@@ -49,38 +67,56 @@ def audit() -> dict:
         raise StateHeadError("UPDATED_AT_MUST_INCLUDE_TIMEZONE")
 
     head = git("rev-parse", "HEAD")
-    head_parents = git("show", "-s", "--format=%P", head).split()
-    state_commit = git("log", "-1", "--format=%H", "--", STATE_PATH)
-    if not SHA_RE.fullmatch(state_commit):
-        raise StateHeadError("STATE_FILE_COMMIT_NOT_FOUND")
-    state_parents = git("show", "-s", "--format=%P", state_commit).split()
-    if not state_parents:
-        raise StateHeadError("STATE_FILE_COMMIT_HAS_NO_PARENT")
-    git("cat-file", "-e", checkpoint + "^{commit}")
+    event_name = os.environ.get("PI_EVENT_NAME", "")
+    event_ref = os.environ.get("PI_EVENT_REF", "")
 
-    if len(head_parents) >= 2:
-        # GitHub pull_request checkout: first parent is base, second is PR head.
-        base, pr_head = head_parents[0], head_parents[1]
+    if event_name == "pull_request":
+        base = require_sha(os.environ.get("PI_PR_BASE_SHA"), "PR_BASE_SHA")
+        pr_head = require_sha(os.environ.get("PI_PR_HEAD_SHA"), "PR_HEAD_SHA")
         if checkpoint != base:
             raise StateHeadError(
                 "STALE_PR_BASE_CHECKPOINT: expected " + base + " but state records " + checkpoint
             )
-        git("merge-base", "--is-ancestor", checkpoint, state_commit)
-        git("merge-base", "--is-ancestor", state_commit, pr_head)
-        context = "PULL_REQUEST_MERGE"
+        state_commit = git("log", "-1", "--format=%H", pr_head, "--", STATE_PATH)
+        require_sha(state_commit, "PR_STATE_FILE_COMMIT")
+        require_ancestor(base, state_commit, "PR_STATE_COMMIT_NOT_DESCENDED_FROM_BASE")
+        require_ancestor(state_commit, pr_head, "PR_STATE_COMMIT_NOT_IN_HEAD_HISTORY")
+        context = "PULL_REQUEST_EVENT"
+
+    elif event_name == "push" and event_ref == "refs/heads/main":
+        before = require_sha(os.environ.get("PI_EVENT_BEFORE"), "PUSH_BEFORE_SHA")
+        if checkpoint != before:
+            raise StateHeadError(
+                "STALE_PUSH_BASE_CHECKPOINT: expected " + before + " but state records " + checkpoint
+            )
+        state_commit = git("log", "-1", "--format=%H", head, "--", STATE_PATH)
+        changed_in_push = git(
+            "log", "-1", "--format=%H", before + ".." + head, "--", STATE_PATH
+        )
+        if not state_commit or changed_in_push != state_commit:
+            raise StateHeadError("STATE_FILE_NOT_REFRESHED_IN_PUSH_RANGE")
+        require_ancestor(before, state_commit, "PUSH_STATE_COMMIT_NOT_DESCENDED_FROM_BEFORE")
+        require_ancestor(state_commit, head, "PUSH_STATE_COMMIT_NOT_IN_HEAD_HISTORY")
+        context = "MAIN_PUSH_EVENT"
+
     else:
-        # Main/push checkout: the checkpoint must be refreshed in this exact HEAD commit.
-        if state_commit != head:
-            raise StateHeadError(
-                "STALE_MAIN_CHECKPOINT: state file last changed in "
-                + state_commit + " but current HEAD is " + head
-            )
-        if state_parents[0] != checkpoint:
-            raise StateHeadError(
-                "STALE_MAIN_BASE_CHECKPOINT: expected first parent "
-                + state_parents[0] + " but state records " + checkpoint
-            )
-        context = "MAIN_HEAD"
+        # Manual runs lack the webhook's before/base fields. Keep a bounded
+        # structural fallback, but do not pretend it is equivalent to event proof.
+        head_parents = git("show", "-s", "--format=%P", head).split()
+        state_commit = git("log", "-1", "--format=%H", head, "--", STATE_PATH)
+        require_sha(state_commit, "STATE_FILE_COMMIT")
+        if len(head_parents) >= 2:
+            base, side_head = head_parents[0], head_parents[1]
+            if checkpoint != base:
+                raise StateHeadError("STALE_MANUAL_MERGE_BASE_CHECKPOINT")
+            require_ancestor(base, state_commit, "STATE_COMMIT_NOT_DESCENDED_FROM_BASE")
+            require_ancestor(state_commit, side_head, "STATE_COMMIT_NOT_IN_SECOND_PARENT_HISTORY")
+            context = "MANUAL_MERGE_STRUCTURAL_ONLY"
+        else:
+            if state_commit != head:
+                raise StateHeadError("STALE_MANUAL_SINGLE_PARENT_CHECKPOINT")
+            require_ancestor(checkpoint, head, "MANUAL_CHECKPOINT_NOT_ANCESTOR_OF_HEAD")
+            context = "MANUAL_SINGLE_PARENT_STRUCTURAL_ONLY"
 
     return {
         "status": "AUTONOMOUS_RESEARCH_STATE_HEAD_PASS",
@@ -88,7 +124,7 @@ def audit() -> dict:
         "checkpoint": checkpoint,
         "state_file_commit": state_commit,
         "current_head": head,
-        "check_scope": "HEAD_FRESHNESS_AND_GIT_PROVENANCE_ONLY_NOT_RESEARCH_VALIDITY",
+        "check_scope": "GITHUB_EVENT_AND_GIT_PROVENANCE_ONLY_NOT_RESEARCH_VALIDITY",
     }
 
 
