@@ -143,7 +143,7 @@ class RealGitEventContextTests(unittest.TestCase):
             PI_EVENT_BEFORE=self.base
         )
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("STATE_FILE_NOT_REFRESHED_IN_PUSH_RANGE", result.stderr)
+        self.assertIn("STALE_PUSH_BASE_CHECKPOINT", result.stderr)
 
     def test_pull_request_rejects_stale_base_checkpoint(self):
         (self.repo / "code.txt").write_text("base\nmain advance\n", encoding="utf-8")
