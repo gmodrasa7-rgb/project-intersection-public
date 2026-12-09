@@ -46,6 +46,7 @@ class AutonomousStateHeadTests(unittest.TestCase):
             if args == ("log", "-1", "--format=%H", "--", guard.STATE_PATH): return S
             if args == ("show", "-s", "--format=%P", S): return B
             if args == ("cat-file", "-e", B + "^{commit}"): return ""
+            if args == ("merge-base", "--is-ancestor", B, S): return ""
             if args == ("merge-base", "--is-ancestor", S, T): return ""
             raise AssertionError(args)
         with patch.object(guard, "git", side_effect=fake):
