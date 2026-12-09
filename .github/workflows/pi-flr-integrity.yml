@@ -16,7 +16,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: Verify autonomous research state is current for this base/HEAD
+      - name: Verify autonomous research state against the GitHub event
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main')
+        env:
+          PI_EVENT_NAME: ${{ github.event_name }}
+          PI_EVENT_REF: ${{ github.ref }}
+          PI_EVENT_BEFORE: ${{ github.event.before }}
+          PI_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PI_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python3 tools/check_autonomous_research_state_head.py
       - name: Execute original failure replays and registry mutation tests
         run: python3 -m unittest discover -s tests -p 'test_pi_flr_audit.py' -v
