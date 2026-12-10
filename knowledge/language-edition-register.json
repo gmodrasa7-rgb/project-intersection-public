@@ -627,7 +627,7 @@
       "original_1_english": "experiments/e011/README_EN.md",
       "original_2_korean": "experiments/e011/README_KO.md",
       "source_legacy_path": "experiments/e011/e011.py",
-      "source_blob_sha_at_split": "4401975789124997a6d678aba57171242a3a6357",
+      "source_blob_sha_at_split": "acb67860bc04ae64f3b9805fd5a560e5137362b3",
       "kind": "new_bilingual_reader_editions_for_deterministic_synthetic_mechanism_audit",
       "structural_pair_present": true,
       "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED",
@@ -2890,6 +2890,16 @@
         "experiments/e011/README_KO.md"
       ],
       "scope": "Pair and inventory registration only; no independent semantic review, scientific validation, or translation certification.",
+      "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    {
+      "date": "2026-12-10",
+      "event": "E011_EXECUTABLE_RESULT_PARITY_GUARD_ADDED",
+      "new_documents": [
+        "experiments/e011/e011.py",
+        "experiments/e011/RESULT.json"
+      ],
+      "scope": "The E011 verifier now compares the checked-in result with the exact executable output; source hash re-pinned. Synthetic-only evidence class unchanged.",
       "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED"
     }
   ],
