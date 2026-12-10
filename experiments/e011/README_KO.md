@@ -1,3 +1,7 @@
+<!-- PI-LANGUAGE: ko -->
+<!-- PI-MIRROR: experiments/e011/README_EN.md -->
+<!-- PI-SOURCE: experiments/e011/e011.py -->
+
 # E011 — 비지배 협력기제의 조건부 작동·포획 반례 감사
 
 **증거 상태:** DETERMINISTIC SYNTHETIC / AUTHOR-RUN / POST-HOC / NOT PREREGISTERED / NOT EMPIRICAL / NOT INDEPENDENT REPLICATION
