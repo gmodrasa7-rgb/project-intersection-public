@@ -1,4 +1,6 @@
 # 연구 전체 목차 — 원본2: 한국어
+**E011 비지배 협력기제의 조건부 작동·포획 반례 감사 (2026-12-10):** [한국어 프로토콜·정확 유리수 균형 계산·11개 불변조건·4개 단위검사](../experiments/e011/README_KO.md) · [실행 코드](../experiments/e011/e011.py) · [고정 결과](../experiments/e011/RESULT.json). 반복·평판·중재·계약의 조건부 유인 효과와 제3자 외부효과·중재 포획을 분리한다. **자체 합성 사후 분석; 실증·사전등록·독립 재현 아님.**
+
 
 **WIL-ATLAS v0.2.0 (2026-10-22) — 공식 프로젝트 전수목록·분배 통계의 인과 비식별성:** [원전 기술노트 감사·한국 자료 정의·이탈권/권력반전 반례·독립 실증 비교](../research/WIL_IDENTIFIABILITY_POWER_EXIT_2026-10-22_KO.md) · [영어 원본1](../research/WIL_IDENTIFIABILITY_POWER_EXIT_2026-10-22_EN.md) · [WIL 공식 프로젝트 27개 CSV](../research/WIL_OFFICIAL_PROJECTS_27_2026-10-22.csv) · [연도·분모·추정대상 10개 감사 CSV](../research/WIL_STATISTICAL_CLAIMS_AUDIT_2026-10-22.csv). **27개는 현재 공식 프로젝트 페이지 가시 항목 수이며 WIL 전체 논문 건수 아님.**
 
