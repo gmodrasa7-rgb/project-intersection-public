@@ -23,6 +23,8 @@ COMMANDS={
     "README_L0":["python3","tools/check_readme_l0.py"],
     "LANGUAGE":["python3","tools/check_language_separation.py","--self-test"],
     "RISE_MANIFEST":["python3","tools/pi_rise_manifest_guard.py"],
+    "C01_C12_IDENTITY":["python3","tools/audit_prior_art_c01_c12_identity.py","--self-test"],
+    "CYCLE10_REGISTER":["python3","scripts/validate_cycle10_prior_art.py"],
     "E010_LINEAGE":["python3","tools/pi_flr_experiment_identity.py"],
     "NAV_LINKS":["python3","tools/check_public_navigation.py","--strict-all"],
     "PI_ACCESS":["python3","tools/audit_pi_access.py","--self-test"],
@@ -49,6 +51,12 @@ RULE_CHECKS={
 # Precise, reviewed checks for existing material paths not represented in the
 # historical failure taxonomy. Unlisted material changes still block promotion.
 DIRECT_PATH_CHECKS = {
+    "tools/pi_flr_replay_gate.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "evaluation/pi_ramp/PRIOR_ART_C01_C12_IDENTITY_AUDIT_20261020.json": ("C01_C12_IDENTITY",),
+    "research/PRIOR_ART_EI_EXTREME_ASYMMETRY_CYCLE01_2026-10-20.json": ("C01_C12_IDENTITY",),
+    "research/PRIOR_ART_INFORMED_VETO_POWER_CYCLE10_2026-10-20.json": ("C01_C12_IDENTITY", "CYCLE10_REGISTER"),
+    "scripts/validate_cycle10_prior_art.py": ("CYCLE10_REGISTER",),
+    "tools/audit_prior_art_c01_c12_identity.py": ("C01_C12_IDENTITY",),
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
     ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),

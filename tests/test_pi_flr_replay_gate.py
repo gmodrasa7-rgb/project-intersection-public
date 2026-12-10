@@ -195,6 +195,20 @@ class ReplayGateTests(unittest.TestCase):
         self.assertEqual(rg.execute(plan,run=lambda *a,**k:self.fail("no run"))["status"],
                          "BLOCKED_UNMAPPED_MATERIAL")
 
+    def test_cycle10_prior_art_material_changes_have_executable_checks(self):
+        cases = {
+            "evaluation/pi_ramp/PRIOR_ART_C01_C12_IDENTITY_AUDIT_20261020.json": {"C01_C12_IDENTITY"},
+            "research/PRIOR_ART_EI_EXTREME_ASYMMETRY_CYCLE01_2026-10-20.json": {"C01_C12_IDENTITY"},
+            "research/PRIOR_ART_INFORMED_VETO_POWER_CYCLE10_2026-10-20.json": {"C01_C12_IDENTITY", "CYCLE10_REGISTER"},
+            "scripts/validate_cycle10_prior_art.py": {"CYCLE10_REGISTER"},
+            "tools/audit_prior_art_c01_c12_identity.py": {"C01_C12_IDENTITY"},
+        }
+        for path, expected in cases.items():
+            with self.subTest(path=path):
+                plan=rg.planned_replay(self.data,[path])
+                self.assertTrue(expected.issubset(set(plan["check_ids"])))
+                self.assertEqual(plan["unmapped_material_paths"],[])
+
     def test_flr_registry_json_change_has_full_flr_test_selection(self):
         p=rg.planned_replay(self.data,["knowledge/PI_FLR_CASES_V0_1_0.json"])
         self.assertEqual(p["check_ids"],["FLR_ALL_TESTS","FLR_META"])
