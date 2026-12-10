@@ -4,6 +4,9 @@
 <!-- PI-MIRROR: research/PUBLIC_EVIDENCE_INDEX_EN.md -->
 <!-- PI-SOURCE: PUBLIC_EVIDENCE_INDEX.md -->
 
+**E011 비지배 협력기제 감사 (2026-12-10):** [한국어 프로토콜](../experiments/e011/README_KO.md) · [영어 대응본](../experiments/e011/README_EN.md) · [실행 코드](../experiments/e011/e011.py) · [결과](../experiments/e011/RESULT.json). 반복은 착취균형을 남길 수 있고, 평판은 단독 착취·비참여자 피해를 남길 수 있으며, 계약은 제3자 외부효과를 자동 제거하지 않는다. 중재 포획은 보존균형을 무너뜨릴 수 있다. **자체 합성 모형이며 실증·사전등록·독립 재현이 아니다.**
+
+
 **2026-10-22 최근 48시간 통합 측정감사(새 실증 아님):** [9축 관측·미관측 증거원장](PI_48H_OBSERVATION_EVIDENCE_V0_1_0.json)은 선별된 공개 자료 9건을 선택기회·상위동의·행위존중·잔존 지배권·실효 이탈·독립회복·원개체 존속·제3자 영향·동기 식별 가능성으로 분리. 9건은 신규 원저논문 수가 아님. 측정되지 않은 항목은 `NOT_MEASURED`, 가상모형은 `TOY_ASSUMED`. [검사기](../tools/pi_48h_observation_guard.py) 및 [부정검사](../tests/test_pi_48h_observation_guard.py)는 파일·범위·과장방지의 정적 검증이며, 연구의 현실 효과·내면동기·외부 재현을 승인하지 않음.
 
 **상태:** 공개 주장·증거·출처·허용되지 않는 추론을 구별한 연구 실사 색인. [영어 원본1](PUBLIC_EVIDENCE_INDEX_EN.md) · [기존 통합 증거 원장](../PUBLIC_EVIDENCE_INDEX.md) · [한국어 연구 목차](../navigation/RESEARCH_TOC_KO.md).
