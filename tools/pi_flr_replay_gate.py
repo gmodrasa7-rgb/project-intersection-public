@@ -70,7 +70,8 @@ DIRECT_PATH_CHECKS = {
     "tests/test_handoff_policy.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "tests/test_pi_flr_autonomous_state_head.py": ("AUTONOMOUS_STATE_HEAD", "FLR_ALL_TESTS"),
     "knowledge/language-edition-register.json": ("NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
-    "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_EN_KO.md": ("NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_EN.md": ("NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_KO.md": ("NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "tools/pi_flr_replay_gate.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
 }
 
