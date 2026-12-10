@@ -1,4 +1,6 @@
 # Research Contents — Original 1: English
+**E011 non-domination mechanism audit (2026-12-10):** [Korean protocol](../experiments/e011/README_KO.md) · [English edition](../experiments/e011/README_EN.md) · [exact-rational executable](../experiments/e011/e011.py) · [machine-readable result](../experiments/e011/RESULT.json). The bounded synthetic model separates repetition, reputation, mediation, contracts, third-party externalities and mediator capture. **Author-run model only; not empirical evidence or independent replication.**
+
 
 **WIL-ATLAS v0.2.0 (2026-10-22) — official project inventory and limits of distribution-only identification:** [Technical source audit, Korean conventions, power/exit falsifiers and competing original studies](../research/WIL_IDENTIFIABILITY_POWER_EXIT_2026-10-22_EN.md) · [Korean counterpart](../research/WIL_IDENTIFIABILITY_POWER_EXIT_2026-10-22_KO.md) · [27 official WIL project entries CSV](../research/WIL_OFFICIAL_PROJECTS_27_2026-10-22.csv) · [10-row observation-year/estimand evidence ledger](../research/WIL_STATISTICAL_CLAIMS_AUDIT_2026-10-22.csv). **27 currently listed projects is not the number of all WIL publications.**
 
