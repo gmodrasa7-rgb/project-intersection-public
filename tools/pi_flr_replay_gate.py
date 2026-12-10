@@ -62,6 +62,7 @@ DIRECT_PATH_CHECKS = {
     "tests/test_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_ALL_TESTS"),
     "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
     "operations/PI_RISE_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
+    "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
     ".github/workflows/execution-evidence-bridge.yml": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "continuity/GITHUB_LOCAL_HANDOFF_PROTOCOL.md": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "continuity/execution-evidence-bridge-v1.json": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
