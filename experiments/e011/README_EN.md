@@ -44,7 +44,7 @@ python e011.py --write-result RESULT.json
 \`\`\`
 
 ## Results
-Eleven invariants and four unit tests pass.
+Twelve invariants, including exact stored-result parity, and four unit tests pass.
 
 | Mechanism | Pure Nash equilibria | C loss | Separate gate |
 |---|---|---:|---|
