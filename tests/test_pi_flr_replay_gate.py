@@ -204,6 +204,21 @@ class ReplayGateTests(unittest.TestCase):
         p=rg.planned_replay(self.data,["tests/test_pi_flr_replay_gate.py"])
         self.assertEqual(p["check_ids"],["FLR_ALL_TESTS","FLR_META"])
 
+    def test_e011_material_paths_have_explicit_executable_replay(self):
+        expected = {
+            "experiments/e011/e011.py": {"E011_INVARIANTS", "E011_UNIT_TESTS", "NAV_LINKS", "LANGUAGE", "RISE_MANIFEST", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"},
+            "experiments/e011/test_e011.py": {"E011_INVARIANTS", "E011_UNIT_TESTS", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"},
+            "experiments/e011/RESULT.json": {"E011_INVARIANTS", "E011_UNIT_TESTS", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"},
+            "experiments/e011/README_EN.md": {"LANGUAGE", "NAV_LINKS", "RISE_MANIFEST", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"},
+            "experiments/e011/README_KO.md": {"LANGUAGE", "NAV_LINKS", "RISE_MANIFEST", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"},
+            "knowledge/language-edition-register.json": {"LANGUAGE", "RISE_MANIFEST", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"},
+            "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json": {"RISE_MANIFEST"},
+        }
+        for path, required in expected.items():
+            with self.subTest(path=path):
+                plan = rg.planned_replay(self.data, [path])
+                self.assertTrue(required <= set(plan["check_ids"]))
+                self.assertEqual(plan["unmapped_material_paths"], [])
     def test_workflow_requires_current_autonomous_state_head_check(self):
         self.assertIn("python3 tools/check_autonomous_research_state_head.py",self.workflow)
         broken=self.workflow.replace("python3 tools/check_autonomous_research_state_head.py","python3 -c \"print(1)\"")

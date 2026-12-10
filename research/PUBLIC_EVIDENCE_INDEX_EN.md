@@ -4,6 +4,9 @@
 <!-- PI-MIRROR: research/PUBLIC_EVIDENCE_INDEX_KO.md -->
 <!-- PI-SOURCE: PUBLIC_EVIDENCE_INDEX.md -->
 
+**E011 non-domination mechanism audit (2026-12-10):** [Protocol](../experiments/e011/README_EN.md) · [Korean counterpart](../experiments/e011/README_KO.md) · [executable](../experiments/e011/e011.py) · [result](../experiments/e011/RESULT.json). The author-run deterministic toy game shows that repetition may retain extraction equilibria, reputation can leave unilateral extraction and nonmember harm, contracts do not automatically remove third-party externalities, and captured mediation can lose its preservation equilibrium. **Not empirical, preregistered, or independently replicated.**
+
+
 **2026-10-22 retrospective 48-hour measurement audit (no new empirical study):** The [nine-axis evidence/unknowns ledger](PI_48H_OBSERVATION_EVIDENCE_V0_1_0.json) maps nine *selected public records*, not nine new original papers, to opportunity, B's meta-consent, A's respect, residual arbitrary power, effective exit, recovered independence, original-B continuity, third-party costs and motive identifiability. Unmeasured axes remain `NOT_MEASURED`; toy assumptions remain `TOY_ASSUMED`. The [source-boundary checker](../tools/pi_48h_observation_guard.py) and [negative mutation checks](../tests/test_pi_48h_observation_guard.py) test only structural integrity and claim boundaries; they certify no real-world effects, motives or independent reproduction.
 
 **Status:** Public due-diligence index of bounded claims, results, sources and invalid inferences. [Korean Original 2](PUBLIC_EVIDENCE_INDEX_KO.md) · [Original historical combined record](../PUBLIC_EVIDENCE_INDEX.md) · [English research contents](../navigation/RESEARCH_TOC_EN.md).

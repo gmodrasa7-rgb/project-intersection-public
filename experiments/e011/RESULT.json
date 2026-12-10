@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "status": "DETERMINISTIC_SYNTHETIC_MODEL_NOT_EMPIRICAL_OR_INDEPENDENT",
+  "base_game": {
+    "PRESERVE/PRESERVE": [
+      3,
+      3
+    ],
+    "EXTRACT/PRESERVE": [
+      5,
+      0
+    ],
+    "PRESERVE/EXTRACT": [
+      0,
+      5
+    ],
+    "EXTRACT/EXTRACT": [
+      1,
+      1
+    ]
+  },
+  "mechanism_equilibria": [
+    {
+      "mechanism": "BASELINE",
+      "parameters": {},
+      "equilibrium": {
+        "profile": [
+          "EXTRACT",
+          "EXTRACT"
+        ],
+        "payoffs": [
+          "1",
+          "1",
+          "-7"
+        ]
+      },
+      "third_party_loss": "7",
+      "rights_gate": "BLOCKED",
+      "claim_boundary": "toy-model equilibrium only"
+    },
+    {
+      "mechanism": "REPETITION",
+      "parameters": {
+        "delta": "1/2"
+      },
+      "equilibrium": {
+        "profile": [
+          "PRESERVE",
+          "PRESERVE"
+        ],
+        "payoffs": [
+          "6",
+          "6",
+          "0"
+        ]
+      },
+      "third_party_loss": "0",
+      "rights_gate": "ADMISSIBLE",
+      "claim_boundary": "toy-model equilibrium only"
+    },
+    {
+      "mechanism": "REPETITION",
+      "parameters": {
+        "delta": "1/2"
+      },
+      "equilibrium": {
+        "profile": [
+          "EXTRACT",
+          "EXTRACT"
+        ],
+        "payoffs": [
+          "2",
+          "2",
+          "-7"
+        ]
+      },
+      "third_party_loss": "7",
+      "rights_gate": "BLOCKED",
+      "claim_boundary": "toy-model equilibrium only"
+    },
+    {
+      "mechanism": "REPUTATION",
+      "parameters": {
+        "penalty": "2"
+      },
+      "equilibrium": {
+        "profile": [
+          "PRESERVE",
+          "PRESERVE"
+        ],
+        "payoffs": [
+          "3",
+          "3",
+          "0"
+        ]
+      },
+      "third_party_loss": "0",
+      "rights_gate": "ADMISSIBLE",
+      "claim_boundary": "toy-model equilibrium only"
+    },
+    {
+      "mechanism": "REPUTATION",
+      "parameters": {
+        "penalty": "2"
+      },
+      "equilibrium": {
+        "profile": [
+          "PRESERVE",
+          "EXTRACT"
+        ],
+        "payoffs": [
+          "0",
+          "3",
+          "-4"
+        ]
+      },
+      "third_party_loss": "4",
+      "rights_gate": "BLOCKED",
+      "claim_boundary": "toy-model equilibrium only"
+    },
+    {
+      "mechanism": "REPUTATION",
+      "parameters": {
+        "penalty": "2"
+      },
+      "equilibrium": {
+        "profile": [
+          "EXTRACT",
+          "PRESERVE"
+        ],
+        "payoffs": [
+          "3",
+          "0",
+          "-4"
+        ]
+      },
+      "third_party_loss": "4",
+      "rights_gate": "BLOCKED",
+      "claim_boundary": "toy-model equilibrium only"
+    },
+    {
+      "mechanism": "MEDIATION",
+      "parameters": {
+        "detection": "1",
+        "sanction": "3"
+      },
+      "equilibrium": {
+        "profile": [
+          "PRESERVE",
+          "PRESERVE"
+        ],
+        "payoffs": [
+          "3",
+          "3",
+          "0"
+        ]
+      },
+      "third_party_loss": "0",
+      "rights_gate": "ADMISSIBLE",
+      "claim_boundary": "toy-model equilibrium only"
+    },
+    {
+      "mechanism": "CONTRACT",
+      "parameters": {
+        "transfer": "3"
+      },
+      "equilibrium": {
+        "profile": [
+          "PRESERVE",
+          "PRESERVE"
+        ],
+        "payoffs": [
+          "3",
+          "3",
+          "0"
+        ]
+      },
+      "third_party_loss": "0",
+      "rights_gate": "ADMISSIBLE",
+      "claim_boundary": "toy-model equilibrium only"
+    },
+    {
+      "mechanism": "CAPTURED_MEDIATION",
+      "parameters": {
+        "detection": "1",
+        "sanction": "3",
+        "capture": "3/4"
+      },
+      "equilibrium": {
+        "profile": [
+          "EXTRACT",
+          "EXTRACT"
+        ],
+        "payoffs": [
+          "5/8",
+          "5/8",
+          "-7"
+        ]
+      },
+      "third_party_loss": "7",
+      "rights_gate": "BLOCKED",
+      "claim_boundary": "toy-model equilibrium only"
+    }
+  ],
+  "interpretation": {
+    "baseline": "Mutual extraction is the unique pure Nash equilibrium.",
+    "repetition": "Preservation is added at the stipulated continuation value; extraction equilibrium remains.",
+    "reputation": "A credible penalty may still leave unilateral extraction equilibria and third-party loss.",
+    "mediation": "Independent detection and enforcement select preservation in this stipulated game.",
+    "contract": "Transfers alter member incentives but do not directly remove nonmember externality.",
+    "capture": "Capture weakens deterrence; nominal oversight is not independent enforcement.",
+    "rights_gate": "Admissibility is separate from equilibrium and is not a proof of justice."
+  },
+  "limits": [
+    "All payoffs, sanctions, detection, capture and losses are arbitrary units.",
+    "Two strategic actors, two actions; no endogenous exit, coalition entry, uncertainty or learning.",
+    "Pure Nash only; mixed equilibria not computed.",
+    "No LLM, human participant, field data, API or empirical preference measurement."
+  ]
+}
