@@ -32,6 +32,8 @@ COMMANDS={
     "RESEARCH_STATE_TESTS":["python3","-m","unittest","discover","-s","tests","-p","test_research_state_consistency.py"],
     "FLR_MUTANTS":["python3","-m","unittest","discover","-s","tests","-p","test_pi_flr_replay_gate.py"],
     "FLR_ALL_TESTS":["python3","-m","unittest","discover","-s","tests","-p","test_pi_flr_*.py"],
+    "E011_INVARIANTS":["python3","experiments/e011/e011.py","--verify"],
+    "E011_UNIT_TESTS":["python3","-m","unittest","discover","-s","experiments/e011","-p","test_e011.py"],
 }
 # Match rule identifiers declared in the versioned data. These checks do real work.
 RULE_CHECKS={
@@ -68,6 +70,18 @@ DIRECT_PATH_CHECKS = {
     "continuity/validate_handoff.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "tests/test_handoff_policy.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "tests/test_pi_flr_autonomous_state_head.py": ("AUTONOMOUS_STATE_HEAD", "FLR_ALL_TESTS"),
+    "experiments/e011/e011.py": ("E011_INVARIANTS", "E011_UNIT_TESTS", "NAV_LINKS", "LANGUAGE", "RISE_MANIFEST", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "experiments/e011/test_e011.py": ("E011_INVARIANTS", "E011_UNIT_TESTS", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "experiments/e011/RESULT.json": ("E011_INVARIANTS", "E011_UNIT_TESTS", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "experiments/e011/README_EN.md": ("LANGUAGE", "NAV_LINKS", "RISE_MANIFEST", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "experiments/e011/README_KO.md": ("LANGUAGE", "NAV_LINKS", "RISE_MANIFEST", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "knowledge/language-edition-register.json": ("LANGUAGE", "RISE_MANIFEST", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
+    "navigation/RESEARCH_TOC_EN.md": ("LANGUAGE", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "navigation/RESEARCH_TOC_KO.md": ("LANGUAGE", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "research/PUBLIC_EVIDENCE_INDEX_EN.md": ("LANGUAGE", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "research/PUBLIC_EVIDENCE_INDEX_KO.md": ("LANGUAGE", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "PUBLIC_EVIDENCE_INDEX.md": ("LANGUAGE", "NAV_LINKS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
 }
 
 
