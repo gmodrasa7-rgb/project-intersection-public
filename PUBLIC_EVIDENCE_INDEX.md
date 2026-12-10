@@ -1,4 +1,6 @@
 # Public Evidence Index
+**E011 non-domination mechanism audit (2026-12-10):** [Korean protocol](experiments/e011/README_KO.md) · [exact-rational executable](experiments/e011/e011.py) · [machine-readable result](experiments/e011/RESULT.json). 11 deterministic invariants and 4 unit tests pass locally. It illustrates that repeated interaction can retain an extraction equilibrium, reputation can leave unilateral extraction/externality, contracts can alter member incentives without removing nonmember harm, and captured mediation can lose its preservation equilibrium. **Author-run synthetic model only; not empirical evidence, preregistration, or independent replication.**
+
 ## Project Intersection 공개 증거 색인
 
 Last full evidence review recorded / 마지막 전반적 증거 검토 기록: **2026-10-06**. Navigation/identity correction / 탐색·식별자 정정: **2026-10-13** (not a new full scientific review / 새로운 전면 과학 검증 아님).
