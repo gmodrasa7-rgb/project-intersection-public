@@ -43,7 +43,7 @@ python e011.py --write-result RESULT.json
 \`\`\`
 
 ## 결과
-11개 불변조건 및 4개 unittest 통과.
+12개 불변조건(고정 결과 JSON과 실행 출력 일치 포함) 및 4개 unittest 통과.
 
 | 메커니즘 | 순수 내시균형 | C 손실 | 별도 게이트 |
 |---|---|---:|---|
