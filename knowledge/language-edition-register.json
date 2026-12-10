@@ -621,6 +621,17 @@
         "Pre-registration proposal not independently filed, approved, run, or statistically powered.",
         "This does not measure persistent current-LLM selfhood, original B numerical identity or human/AI coexistence."
       ]
+    },
+    {
+      "id": "PI-CYCLE11-POWER-REVERSAL-PRIOR-ART",
+      "original_1_english": "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_EN.md",
+      "original_2_korean": "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_KO.md",
+      "kind": "new_research_pair",
+      "structural_pair_present": true,
+      "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "original_conception_language": "NOT_VERIFIED",
+      "independent_review_receipt": null,
+      "one_sided_edit_exception": null
     }
   ],
   "legacy_priority_unresolved": [
@@ -662,14 +673,14 @@
     }
   ],
   "metrics": {
-    "markdown_total": 265,
+    "markdown_total": 266,
     "filename_classes": {
       "UNMARKED_LANGUAGE_UNVERIFIED": 46,
       "LEGACY_MIXED_READER_ENTRY": 2,
-      "KO_SUFFIX_UNVERIFIED": 121,
+      "KO_SUFFIX_UNVERIFIED": 122,
       "ORDERED_BILINGUAL_FOUNDER_OR_GOVERNANCE": 2,
-      "EN_SUFFIX_UNVERIFIED": 51,
-      "COMBINED_NAMING_UNVERIFIED": 43
+      "EN_SUFFIX_UNVERIFIED": 52,
+      "COMBINED_NAMING_UNVERIFIED": 42
     },
     "meaning_verified_pairs": 0,
     "meaning_verified_pairs_is_a_status_count_not_a_claim_that_no_reviews_ever_occurred": true
@@ -1677,9 +1688,15 @@
       "content_equivalence": "NOT_REVIEWED"
     },
     {
-      "path": "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_EN_KO.md",
-      "filename_class": "COMBINED_NAMING_UNVERIFIED",
-      "counterpart_path": null,
+      "path": "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_EN.md",
+      "filename_class": "EN_SUFFIX_UNVERIFIED",
+      "counterpart_path": "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_KO.md",
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_KO.md",
+      "filename_class": "KO_SUFFIX_UNVERIFIED",
+      "counterpart_path": "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_EN.md",
       "content_equivalence": "NOT_REVIEWED"
     },
     {
