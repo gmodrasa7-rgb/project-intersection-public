@@ -4,6 +4,7 @@ Deterministic author-specified model; not an LLM or field evaluation.
 """
 from fractions import Fraction as Q
 from itertools import product
+from pathlib import Path
 import json
 
 A=("PRESERVE","EXTRACT")
@@ -89,7 +90,11 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser(); ap.add_argument("--verify",action="store_true"); ap.add_argument("--write-result")
     a=ap.parse_args()
     if a.verify:
-        r=verify(); print(json.dumps(r,indent=2)); raise SystemExit(0 if all(r.values()) else 1)
+        r=verify()
+        stored=json.loads(Path(__file__).with_name("RESULT.json").read_text(encoding="utf-8"))
+        r["stored_result_matches_executable"]=stored==run()
+        print(json.dumps(r,indent=2))
+        raise SystemExit(0 if all(r.values()) else 1)
     r=run()
     if a.write_result:
         with open(a.write_result,"w",encoding="utf-8") as f: json.dump(r,f,indent=2,ensure_ascii=False); f.write("\n")
