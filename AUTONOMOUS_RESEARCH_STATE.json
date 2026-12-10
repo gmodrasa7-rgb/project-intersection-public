@@ -292,7 +292,6 @@
     "scientific_support": "PROJECT_RERUN / SYNTHETIC_RESULT only. Not independent implementation, external replication, or empirical validation. Negative result must be preserved without in-place threshold tuning.",
     "cycle11_power_reversal_prior_art_2026-12-10": {
       "status": "LITERATURE_INCREMENT_PROVISIONAL_NOT_SATURATION_NOT_VALIDATION",
-      "artifact": "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_EN_KO.md",
       "pull_request": 401,
       "base_sha": "7a30bdc1176f9fbb3ee86bf4dc7664e04a1eb139",
       "head_commit_before_state_refresh": "585a45b2186fcce171ffda0d10e8bf39fe861c61",
@@ -306,7 +305,13 @@
         "systematic multilingual database and citation-chain search",
         "independent scientific review",
         "E011 design only after prior-art gate"
-      ]
+      ],
+      "artifacts": [
+        "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_EN.md",
+        "research/CYCLE11_POWER_REVERSAL_COOPERATION_PRIOR_ART_2026-12-10_KO.md"
+      ],
+      "language_pair_id": "PI-CYCLE11-POWER-REVERSAL-PRIOR-ART",
+      "language_review_status": "NOT_INDEPENDENTLY_VERIFIED"
     }
   },
   "human_only_gates": [
