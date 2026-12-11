@@ -44,7 +44,7 @@
     },
     {
       "path": "README.md",
-      "git_blob_sha": "1b17caefeffad5457e3779e7ebebc193e4841157"
+      "git_blob_sha": "27c3efa112267c01cf3c0401e05e6b5936ffc97f"
     },
     {
       "path": "funding/README.md",
@@ -102,7 +102,8 @@
     "2026-10-22: Source-critical MER/EI paired-choice conditional bounds EN/KO added to concurrently edited main language inventory, and only associated publication SHA updated; finance evidence and receipts unchanged.",
     "2026-10-22: Added independent-language MER/EI meta-choice/non-domination prior research; synchronized only publisher-integrity language inventory SHA. No grant funds, budget, bank receipts, financial ownership or operational permissions changed.",
     "2026-10-22 independent audit: synchronize README publication blob after founding two-question preface; source text, cash status, grant approval and research findings are unchanged.",
-    "2026-10-22 independent reader audit: README now has a compact nine-line English evidence boundary and foldable verbatim English/Korean founding questions; publication SHA synchronized, no science/cash promotion."
+    "2026-10-22 independent reader audit: README now has a compact nine-line English evidence boundary and foldable verbatim English/Korean founding questions; publication SHA synchronized, no science/cash promotion.",
+    "2026-12-08 PR #382 synchronization: preserve its three-line README evidence-first clarification on current main; retain all current-main manifest artifact pointers and synchronize only the README blob SHA. No scientific or financial status promoted."
   ],
   "next_gate": [
     "PRIVATE_AUTHORIZED_RECEIPT_RECONCILIATION_BEFORE_FINANCIAL_CLAIMS",
