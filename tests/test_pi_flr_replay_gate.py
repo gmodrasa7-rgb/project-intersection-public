@@ -261,5 +261,10 @@ class ReplayGateTests(unittest.TestCase):
 
 
 
+    def test_language_inventory_change_runs_language_and_rise_manifest_checks(self):
+        p=rg.planned_replay(self.data,["knowledge/language-edition-register.json"])
+        self.assertEqual(p["check_ids"],["LANGUAGE","RISE_MANIFEST"])
+        self.assertFalse(p["unmapped_material_paths"])
+
 if __name__=="__main__":
     unittest.main()

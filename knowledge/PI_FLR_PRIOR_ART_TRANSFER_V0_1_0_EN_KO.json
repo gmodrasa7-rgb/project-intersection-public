@@ -1,8 +1,8 @@
 {
   "id": "PI-FLR-PRIOR-ART-TRANSFER",
   "schema_version": "0.1.0",
-  "version": "0.3.0",
-  "as_of": "2026-10-22",
+  "version": "0.3.1",
+  "as_of": "2026-12-08",
   "scope": "PRIOR_ART_SYNTHESIS_AND_OPERATIONAL_CONTROL_NOT_EMPIRICAL_AI_SELF_IMPROVEMENT",
   "language_order": [
     "English primary",
@@ -551,6 +551,24 @@
         "Test modifications re-run the FLR audit and mutation test suite",
         "Failure injection actually changes expected outcome",
         "No false-green changed-file coverage"
+      ]
+    },
+    {
+      "id": "R09",
+      "match": "knowledge/language-edition-register.json",
+      "cases": [
+        "FLR-0001",
+        "FLR-0002"
+      ],
+      "controls": [
+        "FLR-C01",
+        "FLR-C02"
+      ],
+      "checkpoints": [
+        "new Markdown path is registered exactly once and inventory remains sorted",
+        "filename class and Markdown totals match the inventory",
+        "PI-RISE manifest Git blob SHA matches the current inventory blob",
+        "language-entry and PI-RISE manifest checks both execute and pass"
       ]
     }
   ],
