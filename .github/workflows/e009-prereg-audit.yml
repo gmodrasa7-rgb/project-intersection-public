@@ -29,6 +29,9 @@ jobs:
             python experiments/e009/benchmark.py --validate-only
           fi
 
+      - name: Check E009 penalty and global sensitivity (posthoc)
+        run: cd experiments/e009 && python -B -m unittest test_penalty_sensitivity test_global_sensitivity
+
       - name: Audit original E009 decision-level denominator, complete family roster and LOFO influence (posthoc)
         run: |
           if [ -f experiments/e009/RESULT.json ]; then

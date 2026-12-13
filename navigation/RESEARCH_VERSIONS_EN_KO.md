@@ -58,7 +58,7 @@ A **program**, a **research component**, a **method document**, an **experiment*
 | DCA-1 | Test whether adaptive defense displaces harm or merely blocks action | **v0.2.0** [main](../research/DCA1_ADAPTATION_DISPLACEMENT_IDENTIFICATION_2026-10-20_KO.md) | — | Original-source review and synthetic counterexamples; no field validation |
 
 ### Experiments are IDs, not semantic versions
-[E007](../experiments/e007/README_EN.md): 17 of 72 selected synthetic classification conditions changed; no field inference. [E008](../experiments/e008/README_EN.md): no completed main-policy comparison. [E009](../experiments/e009/RESULT_EN.md): preregistered synthetic project candidate underperformed the best simple baseline by 42.35% mean regret, failing 3 of 4 criteria. [E010](../experiments/e010/README_EN.md): post-hoc exploratory, not confirmatory. Source-first C13 is an [unmerged open PR #248](https://github.com/gmodrasa7-rgb/project-intersection-public/pull/248), not a completed PI experiment or merged corpus update.
+[E007](../experiments/e007/README_EN.md): 17 of 72 selected synthetic classification conditions changed; no field inference. [E008](../experiments/e008/README_EN.md): no completed main-policy comparison. [E009](../experiments/e009/RESULT_EN.md): preregistered synthetic project candidate underperformed the best simple baseline by 42.35% mean regret, failing 3 of 4 criteria. [E010](../experiments/e010/README_EN.md): post-hoc exploratory, not confirmatory. Source-first C13 is an [unmerged open PR #248](https://github.com/gmodrasa7-rgb/project-intersection-public/pull/248), not a completed PI experiment or merged corpus update. (size depends on penalty and scoring assumptions: [post-hoc sensitivity](../experiments/e009/RESULT_EN.md#post-hoc-sensitivity-2026-12-13))
 
 ### Temporal failure and invalidation gate
 A snapshot describing a merged version as an unmerged candidate is not merely old text: it can alter a reader's conclusions. The registry must be checked against live main source blobs and PR merge states before presenting **current** publication facts. Failed network checks must be **UNVERIFIED**, not a pass. This is version-currency verification, not validation of any theory.
@@ -106,7 +106,7 @@ The version register answers **which current document/version**; [PI-CIG claim i
 | DCA-1 | 적응형 공격·피해 전가·동기 미식별 반례 검사 | **v0.2.0** [정본](../research/DCA1_ADAPTATION_DISPLACEMENT_IDENTIFICATION_2026-10-20_KO.md) | — | 선행문헌·합성 반례, 현실 인과검증 없음 |
 
 ### 실험번호는 연구 버전이 아님
-[E007](../experiments/e007/README_KO.md): 선정된 72개 합성 조건 중 17개 분류 변경. [E008](../experiments/e008/README_KO.md): 정책 본비교 실험 결과 없음. [E009](../experiments/e009/RESULT_KO.md): 합성 기준선 대비 평균 후회값 42.35% 악화·4개 기준 중 3개 실패. [E010](../experiments/e010/README_KO.md): 사후 탐색. C13 선행문헌 추가는 [열린 PR #248](https://github.com/gmodrasa7-rgb/project-intersection-public/pull/248)이며 main 반영이나 신규 PI 실증으로 간주 금지.
+[E007](../experiments/e007/README_KO.md): 선정된 72개 합성 조건 중 17개 분류 변경. [E008](../experiments/e008/README_KO.md): 정책 본비교 실험 결과 없음. [E009](../experiments/e009/RESULT_KO.md): 합성 기준선 대비 평균 후회값 42.35% 악화·4개 기준 중 3개 실패. [E010](../experiments/e010/README_KO.md): 사후 탐색. C13 선행문헌 추가는 [열린 PR #248](https://github.com/gmodrasa7-rgb/project-intersection-public/pull/248)이며 main 반영이나 신규 PI 실증으로 간주 금지. (크기는 벌점·채점 가정에 의존: [사후 민감도](../experiments/e009/RESULT_KO.md#사후-민감도-2026-12-13))
 
 ### 시간차 오류·최신성 검증
 연구 본문 버전과 GitHub PR 병합 상태가 달라졌는데 등록부를 갱신하지 않으면 **과거 사실을 현재 사실로 오인**하게 됨. 현재 상태 표기는 main 정본 파일 SHA·후보 PR 병합 여부와 비교. 네트워크 확인 실패는 통과가 아니라 **미확인**. 해당 절차는 **자료실 상태 검증**이지 연구가설의 참을 입증하는 검사가 아님.

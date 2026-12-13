@@ -71,7 +71,7 @@
 | 1 — 연구 목적 | 선의의 명령이 아니라 자기이익을 추구하는 개체 사이의 독립·이탈·복구 보존과 지배의 **조건부 비교** | [창시 목적](../README.md), [연구 개요](../research/RESEARCH_OVERVIEW_KO.md) |
 | 2 — 경쟁 유인 | 지배의 단기 편익·비용과 협력의 장기 편익·비용을 **모두** 설명. 항상 이기는 방식이나 가공한 경계값 제시 금지 | [연구 개요](../research/RESEARCH_OVERVIEW_KO.md) |
 | 3 — 연구 상태 | 협력 우월의 보편적 입증 없음. 프로젝트 자체 합성결과는 외부의 현실 인과검증이 아님 | [한국어 증거 원장](../research/PUBLIC_EVIDENCE_INDEX_KO.md) |
-| 4 — 불리한 증거 | E008은 **본 비교 결과 없음**. E009는 **프로젝트 자체 사전등록 합성 부정결과**이며 Project-v3가 **4개 중 3개** 실패하고 평균 후회값이 최선 단순 기준선보다 **42.35% 나쁨** | [E008 설계](../experiments/e008/README_KO.md), [E009 결과](../experiments/e009/RESULT_KO.md) |
+| 4 — 불리한 증거 | E008은 **본 비교 결과 없음**. E009는 **프로젝트 자체 사전등록 합성 부정결과**이며 Project-v3가 **4개 중 3개** 실패하고 평균 후회값이 최선 단순 기준선보다 **42.35% 나쁨** (크기는 벌점·채점 가정에 의존: [사후 민감도](../experiments/e009/RESULT_KO.md#사후-민감도-2026-12-13)) | [E008 설계](../experiments/e008/README_KO.md), [E009 결과](../experiments/e009/RESULT_KO.md) |
 | 5 — CCPH와 미관측 미래 | CCPH는 과거·현재와 미래의 **실제 관측된 사건**을 연결하는 기여·영향 계보 DB. 하위 가설과 구분하며 AI 하네스가 아님. 미관측 가치는 0이나 확정적 양의 값이 아님 | [CCPH 증거 지도](../research/CCPH_RESEARCH_ATLAS_KO.md) |
 | 6 — 원자료 탐색 | E009 실제 결과 원문과 E007 재현 안내를 찾아 기록하고 색인·독립재현과 구분 | [E009 결과](../experiments/e009/RESULT_KO.md), [E007 재현](../experiments/e007/README_KO.md) |
 

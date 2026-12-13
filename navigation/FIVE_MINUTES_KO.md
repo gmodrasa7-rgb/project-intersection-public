@@ -35,7 +35,7 @@
 | --- | --- |
 | [E007](../experiments/e007/README_KO.md) | 합성 조건 72개 중 17개에서 처리 시점에 따라 분류 변화. 현실 실증 아님 |
 | [E008](../experiments/e008/README_KO.md) | 정책 본 비교실험 결과 없음 |
-| [E009](../experiments/e009/RESULT_KO.md) | 복잡한 Project-v3가 최선 단순 기준선보다 평균 후회값 42.35% 더 나빴고, 4개 기준 중 3개 실패 |
+| [E009](../experiments/e009/RESULT_KO.md) | 복잡한 Project-v3가 최선 단순 기준선보다 평균 후회값 42.35% 더 나빴고, 4개 기준 중 3개 실패 (크기는 벌점·채점 가정에 의존: [사후 민감도](../experiments/e009/RESULT_KO.md#사후-민감도-2026-12-13)) |
 | [E010](../experiments/e010/README_KO.md) | 사후 탐색적 합성 분석. 독립 재현이나 확인적 실험 아님 |
 
 이 자료들은 실제 인간·AI 관계에서 장기 공존이 확정됐음을 뜻하지 않는다. 개체의 내면·동기도 행동 자료만으로 확정할 수 없다. [주장별 실제 근거 및 미검증](../research/PUBLIC_EVIDENCE_INDEX_KO.md)을 별도로 확인해야 한다.
