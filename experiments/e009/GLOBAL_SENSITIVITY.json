@@ -1,0 +1,187 @@
+{
+ "independent_validation": false,
+ "rows": [
+  {
+   "all_four_mcse": 0.0,
+   "all_four_passes": 0,
+   "all_four_share": 0.0,
+   "draws": 2000,
+   "mode": "weights",
+   "passes": {
+    "no_profile_over_10pct": 0,
+    "recovery_within_2pct": 0,
+    "regret_5pct_better": 0,
+    "severe_harm_within_2pp": 2000
+   },
+   "penalty_rate": 0.0,
+   "spread": 0.2
+  },
+  {
+   "all_four_mcse": 0.0,
+   "all_four_passes": 0,
+   "all_four_share": 0.0,
+   "draws": 2000,
+   "mode": "weights",
+   "passes": {
+    "no_profile_over_10pct": 0,
+    "recovery_within_2pct": 0,
+    "regret_5pct_better": 0,
+    "severe_harm_within_2pp": 2000
+   },
+   "penalty_rate": 0.0035,
+   "spread": 0.2
+  },
+  {
+   "all_four_mcse": 0.003052785613173647,
+   "all_four_passes": 38,
+   "all_four_share": 0.019,
+   "draws": 2000,
+   "mode": "engine",
+   "passes": {
+    "no_profile_over_10pct": 154,
+    "recovery_within_2pct": 39,
+    "regret_5pct_better": 67,
+    "severe_harm_within_2pp": 1102
+   },
+   "penalty_rate": 0.0,
+   "spread": 0.2
+  },
+  {
+   "all_four_mcse": 0.0,
+   "all_four_passes": 0,
+   "all_four_share": 0.0,
+   "draws": 2000,
+   "mode": "engine",
+   "passes": {
+    "no_profile_over_10pct": 0,
+    "recovery_within_2pct": 39,
+    "regret_5pct_better": 0,
+    "severe_harm_within_2pp": 1102
+   },
+   "penalty_rate": 0.0035,
+   "spread": 0.2
+  },
+  {
+   "all_four_mcse": 0.0031304951684997056,
+   "all_four_passes": 40,
+   "all_four_share": 0.02,
+   "draws": 2000,
+   "mode": "both",
+   "passes": {
+    "no_profile_over_10pct": 158,
+    "recovery_within_2pct": 40,
+    "regret_5pct_better": 74,
+    "severe_harm_within_2pp": 1050
+   },
+   "penalty_rate": 0.0,
+   "spread": 0.2
+  },
+  {
+   "all_four_mcse": 0.0,
+   "all_four_passes": 0,
+   "all_four_share": 0.0,
+   "draws": 2000,
+   "mode": "both",
+   "passes": {
+    "no_profile_over_10pct": 0,
+    "recovery_within_2pct": 40,
+    "regret_5pct_better": 0,
+    "severe_harm_within_2pp": 1050
+   },
+   "penalty_rate": 0.0035,
+   "spread": 0.2
+  },
+  {
+   "all_four_mcse": 0.0,
+   "all_four_passes": 0,
+   "all_four_share": 0.0,
+   "draws": 2000,
+   "mode": "weights",
+   "passes": {
+    "no_profile_over_10pct": 0,
+    "recovery_within_2pct": 0,
+    "regret_5pct_better": 0,
+    "severe_harm_within_2pp": 2000
+   },
+   "penalty_rate": 0.0,
+   "spread": 0.5
+  },
+  {
+   "all_four_mcse": 0.0,
+   "all_four_passes": 0,
+   "all_four_share": 0.0,
+   "draws": 2000,
+   "mode": "weights",
+   "passes": {
+    "no_profile_over_10pct": 0,
+    "recovery_within_2pct": 0,
+    "regret_5pct_better": 0,
+    "severe_harm_within_2pp": 2000
+   },
+   "penalty_rate": 0.0035,
+   "spread": 0.5
+  },
+  {
+   "all_four_mcse": 0.009630264793867301,
+   "all_four_passes": 492,
+   "all_four_share": 0.246,
+   "draws": 2000,
+   "mode": "engine",
+   "passes": {
+    "no_profile_over_10pct": 611,
+    "recovery_within_2pct": 511,
+    "regret_5pct_better": 544,
+    "severe_harm_within_2pp": 1058
+   },
+   "penalty_rate": 0.0,
+   "spread": 0.5
+  },
+  {
+   "all_four_mcse": 0.004081038470781672,
+   "all_four_passes": 69,
+   "all_four_share": 0.0345,
+   "draws": 2000,
+   "mode": "engine",
+   "passes": {
+    "no_profile_over_10pct": 262,
+    "recovery_within_2pct": 511,
+    "regret_5pct_better": 69,
+    "severe_harm_within_2pp": 1058
+   },
+   "penalty_rate": 0.0035,
+   "spread": 0.5
+  },
+  {
+   "all_four_mcse": 0.009764930875331377,
+   "all_four_passes": 513,
+   "all_four_share": 0.2565,
+   "draws": 2000,
+   "mode": "both",
+   "passes": {
+    "no_profile_over_10pct": 657,
+    "recovery_within_2pct": 531,
+    "regret_5pct_better": 570,
+    "severe_harm_within_2pp": 1066
+   },
+   "penalty_rate": 0.0,
+   "spread": 0.5
+  },
+  {
+   "all_four_mcse": 0.004561126505590478,
+   "all_four_passes": 87,
+   "all_four_share": 0.0435,
+   "draws": 2000,
+   "mode": "both",
+   "passes": {
+    "no_profile_over_10pct": 272,
+    "recovery_within_2pct": 531,
+    "regret_5pct_better": 87,
+    "severe_harm_within_2pp": 1066
+   },
+   "penalty_rate": 0.0035,
+   "spread": 0.5
+  }
+ ],
+ "seed": 20261213,
+ "status": "E009_POSTHOC_GLOBAL_SENSITIVITY_ONLY"
+}

@@ -4,7 +4,7 @@
 
 **Two founding questions:** Can a creator's rules confine a more capable successor? Can exploitation continue if it exhausts the independent agents sustaining it? These are research questions, not proven laws.
 
-**Evidence boundary:** Independent external replication is not established. In internal synthetic E009, the project's expanded policy had **42.35% higher mean regret** than the best simple baseline. E008 has no completed main policy comparison. [Evidence index](research/PUBLIC_EVIDENCE_INDEX_EN.md).
+**Evidence boundary:** Independent external replication is not established. In internal synthetic E009, the project's expanded policy had **42.35% higher mean regret** than the best simple baseline (post-hoc: the size depends on the complexity penalty and scoring assumptions). E008 has no completed main policy comparison. [Evidence index](research/PUBLIC_EVIDENCE_INDEX_EN.md).
 
 <details>
 <summary><strong>Two full founding questions — English Original 1, then Korean Original 2 | 출발 질문 원문</strong></summary>
@@ -78,7 +78,7 @@ Project Intersection is independent research into the conditions in which humans
 
 **Current priority:** Before new experiments, **collect → classify → cross-check → compare** original research papers, historical and real-world cases, and counterexamples. Literature saturation has not been established.
 
-**Evidence and limits:** Voluntary coexistence is **not a proven universal law**, and **independent external validation is not yet established**. In internal synthetic [E009](experiments/e009/RESULT_EN.md), the project's expanded candidate had **42.35% higher mean regret** than the best simple baseline. This is neither a real-world frequency estimate nor causal validation.
+**Evidence and limits:** Voluntary coexistence is **not a proven universal law**, and **independent external validation is not yet established**. In internal synthetic [E009](experiments/e009/RESULT_EN.md), the project's expanded candidate had **42.35% higher mean regret** than the best simple baseline. This is neither a real-world frequency estimate nor causal validation. Post-hoc analysis shows the size depends on the complexity penalty and scoring assumptions.
 
 **Read next:** Expand the **1-minute** or **5-minute** sections, or use [English 1-minute guide](navigation/ONE_MINUTE_EN.md) · [English 5-minute guide](navigation/FIVE_MINUTES_EN.md). [한국어](#한국어--secondary).
 
@@ -203,7 +203,7 @@ Project Intersection은 인간·현재 AI·미래 지능체를 포함한 서로 
 
 **지금 하는 일:** 새 실험보다 선행 원저자 논문·역사 및 현실 사례·반례의 **수집 → 분류 → 출처 교차검증 → 비교분석** 우선. 문헌 포화는 아직 확정하지 않는다.
 
-**현재 한계:** 자발적 공존의 보편법칙은 **입증되지 않았다**. 외부 독립검증도 **아직 없다**. 자체 합성시험 [E009](experiments/e009/RESULT_KO.md)에서는 프로젝트 확장안의 평균 후회값이 최선 단순 기준선보다 **42.35% 나빴다**. 이는 현실의 발생 확률이나 인과검증 결과가 아니다.
+**현재 한계:** 자발적 공존의 보편법칙은 **입증되지 않았다**. 외부 독립검증도 **아직 없다**. 자체 합성시험 [E009](experiments/e009/RESULT_KO.md)에서는 프로젝트 확장안의 평균 후회값이 최선 단순 기준선보다 **42.35% 나빴다**(사후 분석: 이 크기는 복잡성 벌점과 채점 가정에 의존한다). 이는 현실의 발생 확률이나 인과검증 결과가 아니다.
 
 **바로 읽기:** 아래 **1분**·**5분** 구역을 펼치거나 [한국어 1분 안내](navigation/ONE_MINUTE_KO.md) · [한국어 5분 안내](navigation/FIVE_MINUTES_KO.md) · [English 1 min](navigation/ONE_MINUTE_EN.md) · [English 5 min](navigation/FIVE_MINUTES_EN.md).
 

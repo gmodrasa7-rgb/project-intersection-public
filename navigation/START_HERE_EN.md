@@ -56,7 +56,7 @@ Suppose one researcher can suppress another's warning. It may prevent costly del
 | --- | --- | --- |
 | [E007](../experiments/e007/README_EN.md) | 17 of 72 selected synthetic configurations changed classification with timing | Voluntary cooperation in real societies |
 | [E008](../experiments/e008/README_EN.md) | Protocol and readiness analysis; **no completed main comparison** | Any completed policy comparison |
-| [E009](../experiments/e009/RESULT_EN.md) | Preregistered synthetic negative result: Project-v3 **42.35% higher mean regret (worse)** than the best simple baseline, **3/4 criteria failed** | That the overarching coexistence question is false |
+| [E009](../experiments/e009/RESULT_EN.md) | Preregistered synthetic negative result: Project-v3 **42.35% higher mean regret (worse)** than the best simple baseline, **3/4 criteria failed** (size depends on penalty and scoring assumptions: [post-hoc sensitivity](../experiments/e009/RESULT_EN.md#post-hoc-sensitivity-2026-12-13)) | That the overarching coexistence question is false |
 | [E010](../experiments/e010/README_EN.md) | Investigator-selected, post-hoc synthetic exploration (108 investigator-selected states) | Independent or real-world validation |
 | [CCPH](../research/CCPH_RESEARCH_ATLAS_EN.md) | Historical sources, possible continuance/contribution pathways and counterexamples | Project-estimated causal effects of assistance |
 
