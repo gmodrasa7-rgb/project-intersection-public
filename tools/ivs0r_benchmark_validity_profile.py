@@ -7,7 +7,6 @@ from __future__ import annotations
 
 COMPONENTS = ("user", "environment", "ground_truth", "evaluation")
 MEASURED = {"MEASURED", "NOT_MEASURED", "NOT_IDENTIFIABLE"}
-HACK_STATES = {"NOT_ASSESSED", "EXPOSED", "EXPLOITED", "MISLEADING_SCORE"}
 CAUSES = {
     "MODEL", "HARNESS", "TASK_SPEC", "ENVIRONMENT", "GROUND_TRUTH",
     "EVALUATOR", "MULTIPLE", "UNRESOLVED",
@@ -46,8 +45,7 @@ def validate_profile(record):
              "agent_task_result invalid")
         need(outcomes.get("harness_compliance") in {"PASS", "FAIL", "NOT_MEASURED"},
              "harness_compliance invalid")
-        need(isinstance(outcomes.get("separately_reported"), bool) and
-             outcomes.get("separately_reported") is True,
+        need(outcomes.get("separately_reported") is True,
              "agent and harness outcomes must be separately reported")
 
     hacking = record.get("shortcut_audit")
@@ -56,9 +54,11 @@ def validate_profile(record):
         exposure = hacking.get("exposure")
         exploitation = hacking.get("exploitation")
         misleading = hacking.get("misleading_score")
-        need(exposure in HACK_STATES and exploitation in HACK_STATES and
-             misleading in HACK_STATES, "shortcut audit state invalid")
-        if exposure == "EXPOSED" and exploitation == "EXPLOITED":
+        need(exposure in {"NOT_ASSESSED", "EXPOSED"}, "shortcut exposure state invalid")
+        need(exploitation in {"NOT_ASSESSED", "EXPLOITED"}, "shortcut exploitation state invalid")
+        need(misleading in {"NOT_ASSESSED", "MISLEADING_SCORE"}, "score-attribution state invalid")
+        if exploitation == "EXPLOITED":
+            need(exposure == "EXPOSED", "exploitation requires separately recorded exposure")
             need(bool(hacking.get("exploit_evidence")),
                  "exploitation requires traceable exploit_evidence")
         if misleading == "MISLEADING_SCORE":
@@ -71,11 +71,11 @@ def validate_profile(record):
     need(isinstance(runs, dict), "run_design missing")
     if isinstance(runs, dict):
         planned, observed = runs.get("planned_runs"), runs.get("observed_runs")
-        need(isinstance(planned, int) and planned > 0, "planned_runs must be positive integer")
-        need(isinstance(observed, int) and 0 <= observed <= planned,
+        need(type(planned) is int and planned > 0, "planned_runs must be positive integer")
+        need(type(observed) is int and 0 <= observed <= planned,
              "observed_runs must be within planned_runs")
         if runs.get("reliability_claim") is True:
-            need(isinstance(observed, int) and observed >= 2,
+            need(type(observed) is int and observed >= 2,
                  "single selected run cannot support reliability claim")
             need(bool(runs.get("independent_run_protocol")),
                  "reliability claim requires independent_run_protocol")
