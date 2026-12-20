@@ -1,6 +1,6 @@
 # ICM-0: Non-Domination Continuance Guarantee
 
-**Language:** English (Original 1) · [한국어 (Original 2)](ICM0_NON_DOMINATION_CONTINUANCE_KO.md)
+**Language:** English (Original 1) · [Korean edition (Original 2)](ICM0_NON_DOMINATION_CONTINUANCE_KO.md)
 
 **Status:** Research proposal recorded 2026-12-20. This is a normative design
 proposal and a set of falsification tests, not an established law, not
