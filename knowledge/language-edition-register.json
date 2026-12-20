@@ -637,34 +637,6 @@
         "UNESCO and Australian National AI Centre citations unverified pending primary-source confirmation.",
         "IVS-0R tests T1-T8 are NOT_RUN for any real system; no empirical result is claimed."
       ]
-    },
-    {
-      "id": "PI-PRIOR-ART-C18-20261116",
-      "original_1_english": "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md",
-      "original_2_korean": "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_KO.md",
-      "kind": "selected_prior_art_increment_human_ai_cooperation_evaluator_independence_contestability",
-      "structural_pair_present": true,
-      "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED",
-      "original_conception_language": "KO_USER_RESEARCH_GOAL_AI_ASSISTED_LITERATURE_SEARCH_AND_SYNTHESIS",
-      "independent_review_receipt": null,
-      "one_sided_edit_exception": null,
-      "known_divergences": [
-        "The EN and KO editions are parallel summaries, not independently certified translations.",
-        "Some publisher records were inspected at abstract/metadata level only; the access status is disclosed in the Korean canonical detailed review.",
-        "C18 is an incremental selected-source map; global C01-C17 deduplication, full-text screening, citation chaining and saturation are incomplete.",
-        "No independent replication, AI consciousness or universal coexistence claim is supported."
-      ]
-    },
-    {
-      "id": "PI-C19-PRIOR-ART",
-      "original_1_english": "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md",
-      "original_2_korean": "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md",
-      "kind": "research_source_note",
-      "structural_pair_present": true,
-      "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED",
-      "original_conception_language": "NOT_VERIFIED",
-      "independent_review_receipt": null,
-      "one_sided_edit_exception": null
     }
   ],
   "legacy_priority_unresolved": [
@@ -706,13 +678,13 @@
     }
   ],
   "metrics": {
-    "markdown_total": 270,
+    "markdown_total": 267,
     "filename_classes": {
-      "UNMARKED_LANGUAGE_UNVERIFIED": 46,
+      "UNMARKED_LANGUAGE_UNVERIFIED": 47,
       "LEGACY_MIXED_READER_ENTRY": 2,
-      "KO_SUFFIX_UNVERIFIED": 124,
+      "KO_SUFFIX_UNVERIFIED": 122,
       "ORDERED_BILINGUAL_FOUNDER_OR_GOVERNANCE": 2,
-      "EN_SUFFIX_UNVERIFIED": 54,
+      "EN_SUFFIX_UNVERIFIED": 52,
       "COMBINED_NAMING_UNVERIFIED": 42
     },
     "meaning_verified_pairs": 0,
@@ -1547,6 +1519,12 @@
       "content_equivalence": "NOT_REVIEWED"
     },
     {
+      "path": "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md",
+      "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
+      "counterpart_path": null,
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
       "path": "protocols/PI_RAMP_V0_2_EN.md",
       "filename_class": "EN_SUFFIX_UNVERIFIED",
       "counterpart_path": "protocols/PI_RAMP_V0_2_KO.md",
@@ -2046,30 +2024,6 @@
       "path": "research/PRIOR_ART_C17_SANCTIONS_FIDELITY_EVOLVED_DEPENDENCE_2026-10-21_KO.md",
       "filename_class": "KO_SUFFIX_UNVERIFIED",
       "counterpart_path": null,
-      "content_equivalence": "NOT_REVIEWED"
-    },
-    {
-      "path": "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md",
-      "filename_class": "EN_SUFFIX_UNVERIFIED",
-      "counterpart_path": "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_KO.md",
-      "content_equivalence": "NOT_REVIEWED"
-    },
-    {
-      "path": "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_KO.md",
-      "filename_class": "KO_SUFFIX_UNVERIFIED",
-      "counterpart_path": "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md",
-      "content_equivalence": "NOT_REVIEWED"
-    },
-    {
-      "path": "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md",
-      "filename_class": "EN_SUFFIX_UNVERIFIED",
-      "counterpart_path": "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md",
-      "content_equivalence": "NOT_REVIEWED"
-    },
-    {
-      "path": "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md",
-      "filename_class": "KO_SUFFIX_UNVERIFIED",
-      "counterpart_path": "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md",
       "content_equivalence": "NOT_REVIEWED"
     },
     {
@@ -2932,6 +2886,17 @@
         "research/PI_PACD_PRS_OSL_V0_1_0_KO.md"
       ],
       "scope": "paired filenames only, scientific novelty and translation meaning unverified"
+    },
+    {
+      "date": "2026-12-20",
+      "event": "IVS0R_BENCHMARK_VALIDITY_PROFILE_INVENTORY_ENTRY",
+      "new_documents": [
+        "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"
+      ],
+      "new_edition_pairs": 0,
+      "scope": "Register one Korean-authored working protocol note; no English counterpart or semantic review is claimed.",
+      "meaning_review_status": "NOT_REVIEWED",
+      "validation": "INVENTORY_REGISTRATION_ONLY"
     }
   ],
   "path_layout_policy": "Keep the project root entry-only; bilingual full research editions live in existing research/ and their original historical combined documents retain stable root URLs."
