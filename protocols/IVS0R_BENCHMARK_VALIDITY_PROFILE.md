@@ -1,5 +1,7 @@
 # IVS-0R benchmark-validity profile
 
+<!-- PI-LANGUAGE-EXEMPT: single-language working protocol note, registered in language inventory as UNMARKED_LANGUAGE_UNVERIFIED with no counterpart claimed -->
+
 Status: executable structural profile, pending integration into the canonical IVS-0R gate.
 This profile is not a second scientific verdict engine and does not estimate truth,
 capability, consciousness, autonomy, or real-world validity.
