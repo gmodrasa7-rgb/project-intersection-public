@@ -101,6 +101,14 @@ for _p in ("research/ICM0_NON_DOMINATION_CONTINUANCE_EN.md",
 DIRECT_PATH_CHECKS["knowledge/language-edition-register.json"] = ("LANGUAGE", "NAV_LINKS")
 DIRECT_PATH_CHECKS["operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json"] = ("RISE_MANIFEST",)
 
+# C18/C19 prior-art increments: exact paths only.
+for _p in ("PRIOR_ART_SATURATION_MAP_KO.md",
+           "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md",
+           "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_KO.md",
+           "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md",
+           "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+
 
 class ReplayError(ValueError):
     pass
