@@ -284,6 +284,13 @@ class ReplayGateTests(unittest.TestCase):
             self.assertIn("NAV_LINKS",plan["check_ids"],path)
             self.assertEqual(plan["unmapped_material_paths"],[],path)
 
+    def test_funding_due_diligence_replays_navigation_and_integrity_checks(self):
+        plan=rg.planned_replay(self.data,["funding/DUE_DILIGENCE.md"])
+        self.assertIn("NAV_LINKS",plan["check_ids"])
+        self.assertIn("FLR_META",plan["check_ids"])
+        self.assertIn("FLR_MUTANTS",plan["check_ids"])
+        self.assertEqual(plan["unmapped_material_paths"],[])
+
     def test_ivs0r_listed_paths_replay_profile_checks(self):
         for path in (".github/workflows/ivs0r-benchmark-validity-profile.yml",
                      "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md",
