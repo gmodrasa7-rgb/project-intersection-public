@@ -35,6 +35,7 @@ COMMANDS={
     "E009_REPRODUCE":["python3","experiments/e009/verify_result.py"],
     # Fails closed if a mapped audit file changes while its tests are absent.
     "E009_SENSITIVITY":["python3","-m","unittest","discover","-s","experiments/e009","-p","test_*_sensitivity.py"],
+    "IVS0R_PROFILE":["python3","-m","unittest","discover","-s","tests","-p","test_ivs0r_benchmark_validity_profile.py"],
 }
 # Match rule identifiers declared in the versioned data. These checks do real work.
 RULE_CHECKS={
@@ -100,6 +101,12 @@ for _p in ("research/ICM0_NON_DOMINATION_CONTINUANCE_EN.md",
     DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
 DIRECT_PATH_CHECKS["knowledge/language-edition-register.json"] = ("LANGUAGE", "NAV_LINKS")
 DIRECT_PATH_CHECKS["operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json"] = ("RISE_MANIFEST",)
+
+# IVS-0R benchmark validity profile: exact paths only.
+DIRECT_PATH_CHECKS[".github/workflows/ivs0r-benchmark-validity-profile.yml"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
+DIRECT_PATH_CHECKS["protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"] = ("LANGUAGE", "NAV_LINKS", "IVS0R_PROFILE")
+DIRECT_PATH_CHECKS["tools/ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
+DIRECT_PATH_CHECKS["tests/test_ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 
 
 class ReplayError(ValueError):
