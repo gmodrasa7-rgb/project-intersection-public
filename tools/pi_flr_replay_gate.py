@@ -27,12 +27,18 @@ COMMANDS={
     "NAV_LINKS":["python3","tools/check_public_navigation.py","--strict-all"],
     "PI_ACCESS":["python3","tools/audit_pi_access.py","--self-test"],
     "FLR_META":["python3","tools/pi_flr_audit.py"],
+    "RESEARCH_STATE":["python3","tools/check_research_state_consistency.py"],
+    "AUTONOMOUS_STATE_HEAD":["python3","tools/check_autonomous_research_state_head.py"],
+    "RESEARCH_STATE_TESTS":["python3","-m","unittest","discover","-s","tests","-p","test_research_state_consistency.py"],
     "FLR_MUTANTS":["python3","-m","unittest","discover","-s","tests","-p","test_pi_flr_replay_gate.py"],
     "FLR_ALL_TESTS":["python3","-m","unittest","discover","-s","tests","-p","test_pi_flr_*.py"],
+    "E009_REPRODUCE":["python3","experiments/e009/verify_result.py"],
+    # Fails closed if a mapped audit file changes while its tests are absent.
+    "E009_SENSITIVITY":["python3","-m","unittest","discover","-s","experiments/e009","-p","test_*_sensitivity.py"],
 }
 # Match rule identifiers declared in the versioned data. These checks do real work.
 RULE_CHECKS={
-    "R01":("README_L0","LANGUAGE","RISE_MANIFEST"),
+    "R01":("README_L0","LANGUAGE","RISE_MANIFEST","RESEARCH_STATE"),
     "R02":("RISE_MANIFEST",),
     "R03":("E010_LINEAGE",),
     "R04":("NAV_LINKS",),
@@ -46,13 +52,54 @@ RULE_CHECKS={
 # Precise, reviewed checks for existing material paths not represented in the
 # historical failure taxonomy. Unlisted material changes still block promotion.
 DIRECT_PATH_CHECKS = {
-    "knowledge/language-edition-register.json": ("LANGUAGE", "RISE_MANIFEST", "NAV_LINKS"),
-    "operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
-    "PRIOR_ART_SATURATION_MAP_KO.md": ("NAV_LINKS",),
     "tools/audit_pi_access.py": ("PI_ACCESS", "NAV_LINKS"),
     "tools/check_readme_l0.py": ("README_L0",),
     ".github/workflows/public-repository-audit.yml": ("README_L0", "NAV_LINKS", "FLR_ALL_TESTS"),
+    ".github/workflows/pi-flr-integrity.yml": ("AUTONOMOUS_STATE_HEAD", "RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "FINAL_PURPOSE_EXECUTION_STATE.json": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
+    "AUTONOMOUS_RESEARCH_STATE.json": ("AUTONOMOUS_STATE_HEAD",),
+    "tools/check_autonomous_research_state_head.py": ("AUTONOMOUS_STATE_HEAD",),
+    "research/RESEARCH_ROADMAP_v0_1_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
+    "PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS"),
+    "tools/check_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_META", "FLR_MUTANTS"),
+    "tests/test_research_state_consistency.py": ("RESEARCH_STATE", "RESEARCH_STATE_TESTS", "FLR_ALL_TESTS"),
+    "operations/PI_RISE_CASH_TIMING_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
+    "operations/PI_RISE_VERSION_MANIFEST.json": ("RISE_MANIFEST",),
+    ".github/workflows/execution-evidence-bridge.yml": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "continuity/GITHUB_LOCAL_HANDOFF_PROTOCOL.md": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "continuity/execution-evidence-bridge-v1.json": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "continuity/validate_handoff.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "tests/test_handoff_policy.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
+    "tests/test_pi_flr_autonomous_state_head.py": ("AUTONOMOUS_STATE_HEAD", "FLR_ALL_TESTS"),
+    "tools/pi_flr_replay_gate.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
 }
+
+# E009 result readers, post-hoc audits and pages that quote its headline figure.
+# Exact paths only: any other new or unlisted material file still blocks.
+E009_AUDIT_PATHS = tuple(
+    "experiments/e009/" + name for name in (
+        "RESULT_EN.md", "RESULT_KO.md",
+        "penalty_sensitivity.py", "test_penalty_sensitivity.py",
+        "global_sensitivity.py", "test_global_sensitivity.py",
+        "GLOBAL_SENSITIVITY.json"))
+E009_QUOTING_PAGES = tuple(
+    "navigation/%s_%s.md" % (name, lang)
+    for name in ("START_HERE", "FIVE_MINUTES", "ONE_MINUTE", "RESEARCH_PROGRAM", "AI_REVIEW")
+    for lang in ("EN", "KO")) + (
+    "navigation/RESEARCH_VERSIONS_EN_KO.md",
+    "funding/PI_RISE_APPLICANT_PACK_EN_KO.md")
+DIRECT_PATH_CHECKS.update(
+    {p: ("E009_REPRODUCE", "E009_SENSITIVITY", "NAV_LINKS") for p in E009_AUDIT_PATHS})
+DIRECT_PATH_CHECKS.update(
+    {p: ("E009_REPRODUCE", "NAV_LINKS") for p in E009_QUOTING_PAGES})
+
+# ICM-0 narrative pair: language separation and navigation link checks.
+# Exact paths only: any other new or unlisted material file still blocks.
+for _p in ("research/ICM0_NON_DOMINATION_CONTINUANCE_EN.md",
+           "research/ICM0_NON_DOMINATION_CONTINUANCE_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+DIRECT_PATH_CHECKS["knowledge/language-edition-register.json"] = ("LANGUAGE", "NAV_LINKS")
+DIRECT_PATH_CHECKS["operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json"] = ("RISE_MANIFEST",)
 
 
 class ReplayError(ValueError):
@@ -159,6 +206,8 @@ def execute(plan, root=ROOT, run=subprocess.run):
 
 
 def verify_contract(data, workflow):
+    require("python3 tools/check_autonomous_research_state_head.py" in workflow,
+            "AUTONOMOUS_STATE_HEAD_CHECK_MISSING")
     require("python3 tools/pi_flr_replay_gate.py --baseline-commit \"$BASE\"" in workflow,
             "CI_REPLAY_INVOCATION_MISSING")
     require("path: pi_flr_replay_receipt.json" in workflow and
@@ -166,6 +215,21 @@ def verify_contract(data, workflow):
             "REPLAY_RECEIPT_NOT_PERSISTED_FAIL_CLOSED")
     require("test_pi_flr_replay_gate.py" in workflow,
             "REPLAY_NEGATIVE_MUTATIONS_NOT_RUN")
+    audit_start = workflow.find("      - name: Audit PI-FLR evidence")
+    audit_end = workflow.find("      - name: Save scoped actual replay execution receipt", audit_start)
+    require(audit_start >= 0 and audit_end > audit_start,
+            "REPLAY_AUDIT_STEP_NOT_FOUND")
+    audit_step = workflow[audit_start:audit_end]
+    event_bindings = {
+        "PI_EVENT_NAME": "${{ github.event_name }}",
+        "PI_EVENT_REF": "${{ github.ref }}",
+        "PI_EVENT_BEFORE": "${{ github.event.before }}",
+        "PI_PR_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+        "PI_PR_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    }
+    for key, expression in event_bindings.items():
+        require(key + ": " + expression in audit_step,
+                "REPLAY_EVENT_CONTEXT_MISSING:" + key)
     require(data.get("saturation")=="NOT_ESTABLISHED",
             "LITERATURE_SATURATION_FALSELY_CLOSED")
     return True
