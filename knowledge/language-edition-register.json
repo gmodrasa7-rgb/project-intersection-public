@@ -665,6 +665,22 @@
       "original_conception_language": "NOT_VERIFIED",
       "independent_review_receipt": null,
       "one_sided_edit_exception": null
+    },
+    {
+      "id": "PI-IDI-INTERACTION-DEFINED-INDIVIDUALITY-20261220",
+      "original_1_english": "research/INTERACTION_DEFINED_INDIVIDUALITY_EN.md",
+      "original_2_korean": "research/INTERACTION_DEFINED_INDIVIDUALITY_KO.md",
+      "kind": "research_proposition_hypotheses_NOT_RUN",
+      "structural_pair_present": true,
+      "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "original_conception_language": "KO_HUMAN_RESEARCH_NOTE_AI_ASSISTED_DRAFTING",
+      "independent_review_receipt": null,
+      "one_sided_edit_exception": null,
+      "known_divergences": [
+        "No independent bilingual semantic review.",
+        "Hypotheses H1-H3 are NOT_RUN; no empirical result is claimed.",
+        "Prior-art survey not completed; novelty is not claimed."
+      ]
     }
   ],
   "legacy_priority_unresolved": [
@@ -706,13 +722,13 @@
     }
   ],
   "metrics": {
-    "markdown_total": 271,
+    "markdown_total": 273,
     "filename_classes": {
       "UNMARKED_LANGUAGE_UNVERIFIED": 47,
       "LEGACY_MIXED_READER_ENTRY": 2,
-      "KO_SUFFIX_UNVERIFIED": 124,
+      "KO_SUFFIX_UNVERIFIED": 125,
       "ORDERED_BILINGUAL_FOUNDER_OR_GOVERNANCE": 2,
-      "EN_SUFFIX_UNVERIFIED": 54,
+      "EN_SUFFIX_UNVERIFIED": 55,
       "COMBINED_NAMING_UNVERIFIED": 42
     },
     "meaning_verified_pairs": 0,
@@ -1826,6 +1842,18 @@
       "path": "research/ICM_INDEPENDENT_CHOICE_AUDIT_2026-10-13_KO.md",
       "filename_class": "KO_SUFFIX_UNVERIFIED",
       "counterpart_path": "research/ICM_INDEPENDENT_CHOICE_AUDIT_2026-10-13_EN.md",
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "research/INTERACTION_DEFINED_INDIVIDUALITY_EN.md",
+      "filename_class": "EN_SUFFIX_UNVERIFIED",
+      "counterpart_path": "research/INTERACTION_DEFINED_INDIVIDUALITY_KO.md",
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "research/INTERACTION_DEFINED_INDIVIDUALITY_KO.md",
+      "filename_class": "KO_SUFFIX_UNVERIFIED",
+      "counterpart_path": "research/INTERACTION_DEFINED_INDIVIDUALITY_EN.md",
       "content_equivalence": "NOT_REVIEWED"
     },
     {
@@ -2948,6 +2976,18 @@
       "new_edition_pairs": 0,
       "scope": "Register one Korean-authored working protocol note; no English counterpart or semantic review is claimed.",
       "meaning_review_status": "NOT_REVIEWED",
+      "validation": "INVENTORY_REGISTRATION_ONLY"
+    },
+    {
+      "date": "2026-12-20",
+      "event": "IDI_INTERACTION_DEFINED_INDIVIDUALITY_ENTRY",
+      "new_documents": [
+        "research/INTERACTION_DEFINED_INDIVIDUALITY_EN.md",
+        "research/INTERACTION_DEFINED_INDIVIDUALITY_KO.md"
+      ],
+      "new_edition_pairs": 1,
+      "scope": "Register IDI EN/KO research proposition pair; hypotheses NOT_RUN, meaning unverified.",
+      "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED",
       "validation": "INVENTORY_REGISTRATION_ONLY"
     }
   ],

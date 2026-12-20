@@ -115,6 +115,11 @@ DIRECT_PATH_CHECKS["protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"] = ("LANGUAGE
 DIRECT_PATH_CHECKS["tools/ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 DIRECT_PATH_CHECKS["tests/test_ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 
+# Interaction-Defined Individuality narrative pair: exact paths only.
+for _p in ("research/INTERACTION_DEFINED_INDIVIDUALITY_EN.md",
+           "research/INTERACTION_DEFINED_INDIVIDUALITY_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+
 
 class ReplayError(ValueError):
     pass
