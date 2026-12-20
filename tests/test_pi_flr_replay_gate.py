@@ -265,6 +265,14 @@ class ReplayGateTests(unittest.TestCase):
             self.assertIn("E009_REPRODUCE",plan["check_ids"],path)
             self.assertEqual(plan["unmapped_material_paths"],[],path)
 
+    def test_icm0_listed_paths_replay_language_and_nav_checks(self):
+        for path in ("research/ICM0_NON_DOMINATION_CONTINUANCE_EN.md",
+                     "research/ICM0_NON_DOMINATION_CONTINUANCE_KO.md"):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("LANGUAGE",plan["check_ids"],path)
+            self.assertIn("NAV_LINKS",plan["check_ids"],path)
+            self.assertEqual(plan["unmapped_material_paths"],[],path)
+
     def test_e009_unlisted_neighbours_stay_blocked(self):
         for path in ("experiments/e009/new_policy.py",
                      "experiments/e009/RESULT_EN.py",

@@ -93,6 +93,14 @@ DIRECT_PATH_CHECKS.update(
 DIRECT_PATH_CHECKS.update(
     {p: ("E009_REPRODUCE", "NAV_LINKS") for p in E009_QUOTING_PAGES})
 
+# ICM-0 narrative pair: language separation and navigation link checks.
+# Exact paths only: any other new or unlisted material file still blocks.
+for _p in ("research/ICM0_NON_DOMINATION_CONTINUANCE_EN.md",
+           "research/ICM0_NON_DOMINATION_CONTINUANCE_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+DIRECT_PATH_CHECKS["knowledge/language-edition-register.json"] = ("LANGUAGE", "NAV_LINKS")
+DIRECT_PATH_CHECKS["operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json"] = ("RISE_MANIFEST",)
+
 
 class ReplayError(ValueError):
     pass
