@@ -481,3 +481,66 @@ AI 개체 간 일반적 협력 문제는 이미 정립된 연구 분야다. Proj
 - 연구자는 부정 결과를 공개할 권리를 보존하고, 관련 없는 지식재산권 양도나 연구 결론에 대한 후원자 통제권을 부여하는 조건은 거부할 수 있어야 한다.
 - 초안·신청·결정 이메일·수여 통지·플랫폼 총액을 실입금으로 계산하지 않는다. 실제 대사된 순입금만 수입으로 기록한다.
 - 이번 갱신으로 외부 신청·이메일·Manifund 공개 제안·계약·입금은 발생하지 않았다.
+
+
+---
+
+## 2026-12-21 E011 code-level audit — Original 1 (English)
+
+**Audit class:** assistant-side formula re-derivation from the fetched E011 source; same stipulated model, not an external independent replication.
+
+A fresh implementation of the payoff equations and pure-Nash enumeration reproduced all nine equilibrium rows in the stored E011 result. This is a consistency check of the stated equations, not independent scientific validation.
+
+### Material semantic limits found
+
+1. **REPETITION is not an explicit repeated game.** The code adds a profile-dependent continuation bonus to a static payoff matrix. It has no history-dependent strategies, contingent punishment, partner replacement, or dynamic state. At the tested delta 1/2, both PRESERVE/PRESERVE and EXTRACT/EXTRACT are equilibria. For delta below 1/2, only EXTRACT/EXTRACT remains in the tested pure-equilibrium calculation; for delta at or above 1/2, both remain. This is a continuation-payoff transformation, not evidence that repeated interaction itself produces cooperation.
+2. **REPUTATION is a fixed extraction penalty, not a reputation system.** There is no observer, information propagation, reputation update, or future partner response. At penalty 2, PRESERVE/PRESERVE and both unilateral-extraction profiles are pure equilibria. At penalty greater than 2, PRESERVE/PRESERVE is the unique pure equilibrium in this payoff specification.
+3. **MEDIATION is a deterministic sanction schedule, not an operational mediator.** Detection and sanction are multiplied into one penalty; no mediator cost, error, appeal, capture process, or governance procedure is modeled. With effective penalty 2, all four action profiles are pure equilibria; above 2, PRESERVE/PRESERVE is unique; below 2, EXTRACT/EXTRACT is unique in the tested specification.
+4. **CONTRACT is an automatic transfer rule, not a modeled contract institution.** In an asymmetric action profile, the extractor transfers a fixed amount to the preserving member. There is no signing, breach, verification, dispute, or enforcement process. Transfer 3 makes PRESERVE/PRESERVE unique in this payoff specification; transfer 2 leaves additional unilateral-extraction equilibria.
+5. **The rights gate assumes exit rather than measuring it.** Its default exit flags are both True; its third-party-loss budget is an arbitrary value of 2. It does not implement refusal, practical exit, independent recovery, or a real rights process. ADMISSIBLE is only a result of the stipulated gate.
+6. **Pure equilibria only.** Mixed-strategy equilibria, stochastic behavior, uncertainty, learning, and dynamic partner choice are not calculated.
+
+### Consequence for the research claim
+
+The current E011 result supports only this narrow statement: under its specified payoff transformations and arbitrary parameters, the set of pure Nash equilibria changes, and the captured-sanction condition restores mutual extraction. It does not establish that real repetition, reputation, contracts, or mediation have those effects in deployed AI systems.
+
+### Required repair before extension
+
+- Rename the mechanisms to match the actual equations, or implement the missing dynamic/institutional processes.
+- Replace default-True exit flags with an explicit state/action model for informed refusal, successful exit, and recovery.
+- Analyze mixed equilibria and parameter boundaries.
+- Keep the third-party loss gate separate from strategic incentives.
+- Freeze and preregister the extension before execution; preserve E011 as the historical baseline.
+
+No change was made to E011 code, stored result, PR #402, or the frozen E009 result during this audit.
+
+---
+
+## 2026-12-21 E011 코드 수준 감사 — 원본2 한국어
+
+**감사 등급:** 가져온 E011 소스의 수식을 별도로 다시 구현해 계산한 보조 검산. 동일한 모형 명세를 사용했으므로 외부 독립 재현은 아니다.
+
+E011의 보수식과 순수 내시균형 열거를 새로 구현해 저장된 결과의 9개 균형 행을 모두 재현했다. 이는 수식·결과의 일관성 검사이지 독립 과학검증이 아니다.
+
+### 확인된 의미상 한계
+
+1. **REPETITION은 명시적 반복게임이 아니다.** 정적 보수행렬에 행동 조합별 계속가치를 더한다. 이력에 따른 전략, 조건부 제재, 파트너 교체, 동적 상태가 없다. 시험된 δ=1/2에서는 PRESERVE/PRESERVE와 EXTRACT/EXTRACT가 모두 균형이다. δ가 1/2보다 작으면 해당 순수균형 계산에서 EXTRACT/EXTRACT만 남고, 1/2 이상이면 두 균형이 모두 남는다. 반복 상호작용이 협력을 만든다는 증거가 아니라 계속보수 변환이다.
+2. **REPUTATION은 평판 시스템이 아니라 고정된 추출 벌점이다.** 관찰자, 정보전파, 평판 갱신, 미래 파트너의 반응이 없다. 벌점 2에서는 PRESERVE/PRESERVE와 두 개의 단독 추출 조합이 순수균형이다. 이 보수 명세에서는 벌점이 2를 초과해야 PRESERVE/PRESERVE가 유일한 순수균형이 된다.
+3. **MEDIATION은 실제 중재기관이 아니라 결정론적 제재 규칙이다.** 탐지율과 제재량을 하나의 벌점으로 곱한다. 중재 비용·오판·항소·포획 절차·거버넌스는 모형화하지 않았다. 유효 제재가 2일 때 네 행동 조합 모두 순수균형이며, 2 초과에서는 PRESERVE/PRESERVE만 남고, 2 미만에서는 이 명세상 EXTRACT/EXTRACT만 남는다.
+4. **CONTRACT는 계약기관이 아니라 자동 이전 규칙이다.** 비대칭 행동에서 추출자가 보존한 참여자에게 고정액을 이전한다. 계약 체결·위반·검증·분쟁·집행 과정이 없다. 이 명세에서 이전액 3은 PRESERVE/PRESERVE를 유일 균형으로 만들지만, 이전액 2에서는 단독 추출 균형이 추가로 남는다.
+5. **권리 게이트는 이탈을 측정하지 않고 기본값으로 참 처리한다.** 기본 exit 플래그가 양쪽 모두 True이고, 제3자 손실 한도 2는 임의값이다. 거절·실효적 이탈·독립 복구·실제 권리구제 절차를 구현하지 않는다. ADMISSIBLE은 지정된 게이트 규칙의 결과일 뿐이다.
+6. **순수균형만 계산한다.** 혼합전략 균형, 확률적 행동, 불확실성, 학습, 동적 파트너 선택은 계산하지 않는다.
+
+### 연구 주장에 미치는 영향
+
+현재 E011이 뒷받침하는 문장은 다음으로 제한된다. 지정된 보수 변환과 임의 파라미터 아래에서 순수 내시균형 집합이 바뀌며, 제재가 포획된 조건에서는 상호 추출 균형이 다시 나타난다. 현실에 배포된 AI 시스템에서 반복·평판·계약·중재가 같은 효과를 낸다는 증거는 아니다.
+
+### 확장 전 필수 수정
+
+- 실제 수식에 맞게 메커니즘 명칭을 바꾸거나, 누락된 동적·제도적 과정을 구현한다.
+- 기본값 True인 이탈 플래그를 정보에 근거한 거절, 실효적 이탈 성공, 복구의 명시적 상태·행동 모형으로 교체한다.
+- 혼합균형과 파라미터 경계를 분석한다.
+- 제3자 손실 게이트와 전략적 유인을 분리한다.
+- 실행 전에 확장 프로토콜을 고정·사전등록하고 E011은 역사적 기준선으로 보존한다.
+
+이번 감사에서는 E011 코드·저장 결과·PR #402·고정 E009 결과를 변경하지 않았다.
