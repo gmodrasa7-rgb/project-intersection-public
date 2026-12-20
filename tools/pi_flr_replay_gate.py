@@ -98,6 +98,7 @@ DIRECT_PATH_CHECKS.update(
 for _p in ("research/ICM0_NON_DOMINATION_CONTINUANCE_EN.md",
            "research/ICM0_NON_DOMINATION_CONTINUANCE_KO.md"):
     DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+DIRECT_PATH_CHECKS["knowledge/language-edition-register.json"] = ("LANGUAGE", "NAV_LINKS")
 
 
 class ReplayError(ValueError):
