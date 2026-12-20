@@ -12,7 +12,7 @@ When observed harm is zero, can we distinguish: (1) genuinely voluntary non-expl
 
 ### Existing public record
 - [E007 reproducible timing study](../experiments/e007/README_EN.md): selected synthetic cases, 17/72 timing-sensitive classifications; **no field inference**.
-- [E009 preregistered negative result](../experiments/e009/RESULT_EN.md): candidate complex policy underperformed a simple baseline by 42.35% mean regret and failed 3/4 preregistered criteria; this adverse evidence is preserved.
+- [E009 preregistered negative result](../experiments/e009/RESULT_EN.md): candidate complex policy underperformed a simple baseline by 42.35% mean regret and failed 3/4 preregistered criteria; this adverse evidence is preserved. (size depends on penalty and scoring assumptions: [post-hoc sensitivity](../experiments/e009/RESULT_EN.md#post-hoc-sensitivity-2026-12-13))
 - [E008 open main comparison](../experiments/e008/README_EN.md): not completed. [Independent challenge issue #220](https://github.com/gmodrasa7-rgb/project-intersection-public/issues/220) specifies rival explanations and a bounded external falsification route.
 
 ### What independent support makes possible
@@ -33,7 +33,7 @@ Evaluate the specific narrow research packet, earlier original work and the chea
 
 ### 이미 공개한 반증과 한계
 - [E007](../experiments/e007/README_KO.md): 선정한 합성조건 72개 중 17건 분류가 행위 시점에 따라 변함. 현실 인과 증거 아님.
-- [E009](../experiments/e009/RESULT_KO.md): 자체 복잡한 후보가 단순 기준선보다 평균후회 42.35% 악화, 사전등록된 4개 중 3개 조건 실패.
+- [E009](../experiments/e009/RESULT_KO.md): 자체 복잡한 후보가 단순 기준선보다 평균후회 42.35% 악화, 사전등록된 4개 중 3개 조건 실패. (크기는 벌점·채점 가정에 의존: [사후 민감도](../experiments/e009/RESULT_KO.md#사후-민감도-2026-12-13))
 - [E008](../experiments/e008/README_KO.md): 본 비교실험 미완료. [독립반증 요청](https://github.com/gmodrasa7-rgb/project-intersection-public/issues/220).
 
 ### 지원금이 만드는 검증 가능한 결과
