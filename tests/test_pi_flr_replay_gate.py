@@ -273,6 +273,17 @@ class ReplayGateTests(unittest.TestCase):
             self.assertIn("NAV_LINKS",plan["check_ids"],path)
             self.assertEqual(plan["unmapped_material_paths"],[],path)
 
+    def test_c18_c19_listed_paths_replay_language_and_nav_checks(self):
+        for path in ("PRIOR_ART_SATURATION_MAP_KO.md",
+                     "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md",
+                     "research/PRIOR_ART_C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_KO.md",
+                     "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md",
+                     "research/PRIOR_ART_C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md"):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("LANGUAGE",plan["check_ids"],path)
+            self.assertIn("NAV_LINKS",plan["check_ids"],path)
+            self.assertEqual(plan["unmapped_material_paths"],[],path)
+
     def test_ivs0r_listed_paths_replay_profile_checks(self):
         for path in (".github/workflows/ivs0r-benchmark-validity-profile.yml",
                      "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md",
