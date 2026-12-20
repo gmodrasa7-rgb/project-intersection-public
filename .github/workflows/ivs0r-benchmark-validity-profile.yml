@@ -1,0 +1,28 @@
+name: IVS-0R benchmark validity profile
+on:
+  pull_request:
+    paths:
+      - "tools/ivs0r_benchmark_validity_profile.py"
+      - "tests/test_ivs0r_benchmark_validity_profile.py"
+      - "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"
+      - ".github/workflows/ivs0r-benchmark-validity-profile.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/ivs0r_benchmark_validity_profile.py"
+      - "tests/test_ivs0r_benchmark_validity_profile.py"
+      - "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"
+      - ".github/workflows/ivs0r-benchmark-validity-profile.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run adversarial validity-profile tests
+        run: python -m unittest discover -s tests -p 'test_ivs0r_benchmark_validity_profile.py' -v
