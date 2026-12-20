@@ -273,15 +273,6 @@ class ReplayGateTests(unittest.TestCase):
             self.assertIn("NAV_LINKS",plan["check_ids"],path)
             self.assertEqual(plan["unmapped_material_paths"],[],path)
 
-    def test_ivs0r_listed_paths_replay_profile_checks(self):
-        for path in (".github/workflows/ivs0r-benchmark-validity-profile.yml",
-                     "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md",
-                     "tools/ivs0r_benchmark_validity_profile.py",
-                     "tests/test_ivs0r_benchmark_validity_profile.py"):
-            plan=rg.planned_replay(self.data,[path])
-            self.assertIn("IVS0R_PROFILE",plan["check_ids"],path)
-            self.assertEqual(plan["unmapped_material_paths"],[],path)
-
     def test_e009_unlisted_neighbours_stay_blocked(self):
         for path in ("experiments/e009/new_policy.py",
                      "experiments/e009/RESULT_EN.py",

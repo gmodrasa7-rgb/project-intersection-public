@@ -678,9 +678,9 @@
     }
   ],
   "metrics": {
-    "markdown_total": 267,
+    "markdown_total": 266,
     "filename_classes": {
-      "UNMARKED_LANGUAGE_UNVERIFIED": 47,
+      "UNMARKED_LANGUAGE_UNVERIFIED": 46,
       "LEGACY_MIXED_READER_ENTRY": 2,
       "KO_SUFFIX_UNVERIFIED": 122,
       "ORDERED_BILINGUAL_FOUNDER_OR_GOVERNANCE": 2,
@@ -1515,12 +1515,6 @@
     {
       "path": "protocols/INTERSECTION_SYMMETRIC_HARM_POWER_PROTOCOL_v0_2_KO.md",
       "filename_class": "KO_SUFFIX_UNVERIFIED",
-      "counterpart_path": null,
-      "content_equivalence": "NOT_REVIEWED"
-    },
-    {
-      "path": "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md",
-      "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
       "counterpart_path": null,
       "content_equivalence": "NOT_REVIEWED"
     },
@@ -2886,17 +2880,6 @@
         "research/PI_PACD_PRS_OSL_V0_1_0_KO.md"
       ],
       "scope": "paired filenames only, scientific novelty and translation meaning unverified"
-    },
-    {
-      "date": "2026-12-20",
-      "event": "IVS0R_BENCHMARK_VALIDITY_PROFILE_INVENTORY_ENTRY",
-      "new_documents": [
-        "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"
-      ],
-      "new_edition_pairs": 0,
-      "scope": "Register one Korean-authored working protocol note; no English counterpart or semantic review is claimed.",
-      "meaning_review_status": "NOT_REVIEWED",
-      "validation": "INVENTORY_REGISTRATION_ONLY"
     }
   ],
   "path_layout_policy": "Keep the project root entry-only; bilingual full research editions live in existing research/ and their original historical combined documents retain stable root URLs."
