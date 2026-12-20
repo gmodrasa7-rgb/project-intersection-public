@@ -32,6 +32,10 @@ COMMANDS={
     "RESEARCH_STATE_TESTS":["python3","-m","unittest","discover","-s","tests","-p","test_research_state_consistency.py"],
     "FLR_MUTANTS":["python3","-m","unittest","discover","-s","tests","-p","test_pi_flr_replay_gate.py"],
     "FLR_ALL_TESTS":["python3","-m","unittest","discover","-s","tests","-p","test_pi_flr_*.py"],
+    "E009_REPRODUCE":["python3","experiments/e009/verify_result.py"],
+    # Fails closed if a mapped audit file changes while its tests are absent.
+    "E009_SENSITIVITY":["python3","-m","unittest","discover","-s","experiments/e009","-p","test_*_sensitivity.py"],
+    "IVS0R_PROFILE":["python3","-m","unittest","discover","-s","tests","-p","test_ivs0r_benchmark_validity_profile.py"],
 }
 # Match rule identifiers declared in the versioned data. These checks do real work.
 RULE_CHECKS={
@@ -68,7 +72,41 @@ DIRECT_PATH_CHECKS = {
     "continuity/validate_handoff.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "tests/test_handoff_policy.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
     "tests/test_pi_flr_autonomous_state_head.py": ("AUTONOMOUS_STATE_HEAD", "FLR_ALL_TESTS"),
+    "tools/pi_flr_replay_gate.py": ("FLR_META", "FLR_MUTANTS", "FLR_ALL_TESTS"),
 }
+
+# E009 result readers, post-hoc audits and pages that quote its headline figure.
+# Exact paths only: any other new or unlisted material file still blocks.
+E009_AUDIT_PATHS = tuple(
+    "experiments/e009/" + name for name in (
+        "RESULT_EN.md", "RESULT_KO.md",
+        "penalty_sensitivity.py", "test_penalty_sensitivity.py",
+        "global_sensitivity.py", "test_global_sensitivity.py",
+        "GLOBAL_SENSITIVITY.json"))
+E009_QUOTING_PAGES = tuple(
+    "navigation/%s_%s.md" % (name, lang)
+    for name in ("START_HERE", "FIVE_MINUTES", "ONE_MINUTE", "RESEARCH_PROGRAM", "AI_REVIEW")
+    for lang in ("EN", "KO")) + (
+    "navigation/RESEARCH_VERSIONS_EN_KO.md",
+    "funding/PI_RISE_APPLICANT_PACK_EN_KO.md")
+DIRECT_PATH_CHECKS.update(
+    {p: ("E009_REPRODUCE", "E009_SENSITIVITY", "NAV_LINKS") for p in E009_AUDIT_PATHS})
+DIRECT_PATH_CHECKS.update(
+    {p: ("E009_REPRODUCE", "NAV_LINKS") for p in E009_QUOTING_PAGES})
+
+# ICM-0 narrative pair: language separation and navigation link checks.
+# Exact paths only: any other new or unlisted material file still blocks.
+for _p in ("research/ICM0_NON_DOMINATION_CONTINUANCE_EN.md",
+           "research/ICM0_NON_DOMINATION_CONTINUANCE_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+DIRECT_PATH_CHECKS["knowledge/language-edition-register.json"] = ("LANGUAGE", "NAV_LINKS")
+DIRECT_PATH_CHECKS["operations/PI_RISE_V0_2_0_VERSION_MANIFEST.json"] = ("RISE_MANIFEST",)
+
+# IVS-0R benchmark validity profile: exact paths only.
+DIRECT_PATH_CHECKS[".github/workflows/ivs0r-benchmark-validity-profile.yml"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
+DIRECT_PATH_CHECKS["protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"] = ("LANGUAGE", "NAV_LINKS", "IVS0R_PROFILE")
+DIRECT_PATH_CHECKS["tools/ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
+DIRECT_PATH_CHECKS["tests/test_ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 
 
 class ReplayError(ValueError):

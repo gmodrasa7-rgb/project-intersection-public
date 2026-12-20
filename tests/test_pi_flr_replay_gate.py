@@ -259,6 +259,35 @@ class ReplayGateTests(unittest.TestCase):
         with self.assertRaisesRegex(rg.ReplayError, "REPLAY_EVENT_CONTEXT_MISSING:PI_PR_BASE_SHA"):
             rg.verify_contract(self.data, broken)
 
+    def test_e009_listed_paths_replay_real_e009_checks(self):
+        for path in rg.E009_AUDIT_PATHS + rg.E009_QUOTING_PAGES:
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("E009_REPRODUCE",plan["check_ids"],path)
+            self.assertEqual(plan["unmapped_material_paths"],[],path)
+
+    def test_icm0_listed_paths_replay_language_and_nav_checks(self):
+        for path in ("research/ICM0_NON_DOMINATION_CONTINUANCE_EN.md",
+                     "research/ICM0_NON_DOMINATION_CONTINUANCE_KO.md"):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("LANGUAGE",plan["check_ids"],path)
+            self.assertIn("NAV_LINKS",plan["check_ids"],path)
+            self.assertEqual(plan["unmapped_material_paths"],[],path)
+
+    def test_ivs0r_listed_paths_replay_profile_checks(self):
+        for path in (".github/workflows/ivs0r-benchmark-validity-profile.yml",
+                     "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md",
+                     "tools/ivs0r_benchmark_validity_profile.py",
+                     "tests/test_ivs0r_benchmark_validity_profile.py"):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("IVS0R_PROFILE",plan["check_ids"],path)
+            self.assertEqual(plan["unmapped_material_paths"],[],path)
+
+    def test_e009_unlisted_neighbours_stay_blocked(self):
+        for path in ("experiments/e009/new_policy.py",
+                     "experiments/e009/RESULT_EN.py",
+                     "navigation/NEW_PAGE_EN.md"):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertEqual(plan["unmapped_material_paths"],[path])
 
 
 if __name__=="__main__":
