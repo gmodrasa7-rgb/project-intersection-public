@@ -259,6 +259,18 @@ class ReplayGateTests(unittest.TestCase):
         with self.assertRaisesRegex(rg.ReplayError, "REPLAY_EVENT_CONTEXT_MISSING:PI_PR_BASE_SHA"):
             rg.verify_contract(self.data, broken)
 
+    def test_e009_listed_paths_replay_real_e009_checks(self):
+        for path in rg.E009_AUDIT_PATHS + rg.E009_QUOTING_PAGES:
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("E009_REPRODUCE",plan["check_ids"],path)
+            self.assertEqual(plan["unmapped_material_paths"],[],path)
+
+    def test_e009_unlisted_neighbours_stay_blocked(self):
+        for path in ("experiments/e009/new_policy.py",
+                     "experiments/e009/RESULT_EN.py",
+                     "navigation/NEW_PAGE_EN.md"):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertEqual(plan["unmapped_material_paths"],[path])
 
 
 if __name__=="__main__":
