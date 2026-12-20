@@ -35,7 +35,7 @@ The project asks when humans, deployed AI and future agents with different goals
 | --- | --- |
 | [E007](../experiments/e007/README_EN.md) | Classification changed in 17 of 72 selected synthetic conditions; not a field test |
 | [E008](../experiments/e008/README_EN.md) | No completed main policy benchmark |
-| [E009](../experiments/e009/RESULT_EN.md) | Project-v3's mean regret was 42.35% worse than the best simple baseline; it failed 3 of 4 criteria |
+| [E009](../experiments/e009/RESULT_EN.md) | Project-v3's mean regret was 42.35% worse than the best simple baseline; it failed 3 of 4 criteria (size depends on penalty and scoring assumptions: [post-hoc sensitivity](../experiments/e009/RESULT_EN.md#post-hoc-sensitivity-2026-12-13)) |
 | [E010](../experiments/e010/README_EN.md) | Post-hoc exploratory synthetic analysis; not independently replicated confirmation |
 
 These records do not prove future voluntary coexistence or reveal an AI's inner experience. [Evidence and missing claims](../research/PUBLIC_EVIDENCE_INDEX_EN.md) is the appropriate next source.

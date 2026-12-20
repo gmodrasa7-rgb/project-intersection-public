@@ -44,7 +44,7 @@
     },
     {
       "path": "README.md",
-      "git_blob_sha": "1b17caefeffad5457e3779e7ebebc193e4841157"
+      "git_blob_sha": "98ef2a5072882cbd72e85ad66f078d9537e060db"
     },
     {
       "path": "funding/README.md",
@@ -64,7 +64,7 @@
     },
     {
       "path": "navigation/RESEARCH_VERSIONS_EN_KO.md",
-      "git_blob_sha": "591e3331f17540b8d7646b1ff0dcca0cadd0e924"
+      "git_blob_sha": "1fd33df9c1df2f04eda65250a212fc08cc1f8c4e"
     },
     {
       "path": "tools/pi_rise_manifest_guard.py",

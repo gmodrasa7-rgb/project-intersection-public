@@ -34,6 +34,32 @@ Best mean-regret baseline: `TWO_RULE_SIMPLE` (0.063241). `MINIMAL_4VAR` was clos
 
 Project-v3 had the lowest competitive-loss metric (0.117646), but this did not compensate for worse regret, recovery cost, and higher severe-harm frequency.
 
+## Post-hoc sensitivity (2026-12-13)
+
+Everything here is **post-hoc**, project-run and not independent validation. It does not replace the frozen result or verdict above.
+
+**1. Complexity penalty.** The preregistered loss adds `0.0035 × declared input count` to each policy, not to the oracle. The protocol calls this an arbitrary modeling choice. ([script](penalty_sensitivity.py), [earlier 2026-10-11 audit, Korean](../../E009_RANDOMNESS_COMPLEXITY_POSTHOC_AUDIT_2026-10-11_KO.md))
+
+| Variant | TWO_RULE | MINIMAL_4VAR | PROJECT_V3 | Best simple | V3 excess over best |
+|---|---:|---:|---:|---|---:|
+| Frozen (preregistered) | 0.063241 | 0.065323 | 0.090022 | TWO_RULE | 42.35% |
+| No penalty | 0.052741 | 0.040823 | 0.051522 | MINIMAL_4VAR | 26.21% |
+| Count only action-affecting inputs | 0.059741 | 0.065323 | 0.090022 | TWO_RULE | 50.69% |
+
+The last column compares against a **different** baseline in the no-penalty row. TWO_RULE_SIMPLE (declared 3) and MAK_PLUS_POINTWISE (declared 5) change their action on only the two harm inputs; the protocol does not say whether "declared" meant conceptual or code-level inputs.
+
+**2. Scoring weights and consequence-engine constants**, all varied at once ([script](global_sensitivity.py), [full output](GLOBAL_SENSITIVITY.json)). Cells are the number of 2,000 draws in which PROJECT_V3 passes **all four** survival criteria (share ± Monte Carlo standard error in brackets).
+
+| Varied | Range | Penalty 0.0035 | No penalty |
+|---|---|---:|---:|
+| Weights only | ±20% / ±50% | 0 / 0 | 0 / 0 |
+| Engine constants only | ±20% | 0 | 38 (1.9 ± 0.3%) |
+| Engine constants only | ±50% | 69 (3.5 ± 0.4%) | 492 (24.6 ± 1.0%) |
+| Both | ±20% | 0 | 40 (2.0 ± 0.3%) |
+| Both | ±50% | 87 (4.4 ± 0.5%) | 513 (25.7 ± 1.0%) |
+
+So the failed verdict is stable to the weight changes tried, but **not** to all consequence-engine assumptions. Draws are uniform and independent, can invert the intended ordering between actions, and are not probabilities about the real world. Policy thresholds, cases, noise levels and the severe-harm threshold were not varied.
+
 ## Survival criteria
 
 - `criterion_no_weight_profile_regret_over_10pct_worse_than_best_simple`: **FALSE**
