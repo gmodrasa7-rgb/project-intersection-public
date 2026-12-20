@@ -210,3 +210,14 @@ tools/pi_context_source_readback_v03.py는 공개 GitHub 체크아웃의 실제 
 이번 대화에서 Library에 대한 4종 직접 검색을 수행했다. G10 계보·복구·E009·인계규약 질의의 일부에서 과거 스냅샷과 영수증이 상위에 나타났으며, 같은 state.json 이름을 가진 서로 다른 Library 파일도 반환됐다. 일부 선택 질의의 관찰일 뿐 통계적 검색 성능률은 아니다.
 
 처리 순서: 현재 권한 있는 정본을 확인한다 → 파일 식별자와 저장소 경계를 확인한다 → 경로 제안이 아니라 실제 원문을 읽는다 → 시점·SHA·이전 부정결과를 대조한다 → 미관측과 충돌을 남긴다 → 반대 입장 감사 후 제한된 결론을 낸다. Library 자료의 내용과 접근 권한을 공개 GitHub에 자동 이식하지 않는다. G10 계보와 원저자·기여자의 권리는 보존한다. 외부 선행 저작물의 코드는 복제하지 않았다.
+
+
+## External execution-ledger interoperability
+
+The cross-system mapping is defined in [execution-evidence-bridge-v1.json](execution-evidence-bridge-v1.json). It maps generic execution stages to this handoff state machine without creating a third canonical store.
+
+- An external task marked `PERSISTED` is at most equivalent to `READ_BACK_VERIFIED`; it does not establish `COMMITTED_TO_LOCAL_STATE`.
+- Execution receipts establish task provenance and operational checks, not scientific validity or research-claim promotion.
+- Private execution receipts remain private by default. Public distillation requires sensitivity, license, attribution, and read-back review.
+- A local structural audit that cannot authenticate verifier identity or fetch the remote target is `INDETERMINATE`, not PASS.
+- Existing source, experiment, and negative-result authority remains unchanged.

@@ -59,8 +59,11 @@ def check_ci_contract(text):
     triggers = match.group(1)
     require(re.search(r"(?m)^  pull_request:\s*$", triggers) is not None,
             "CI_MISSING_UNFILTERED_PULL_REQUEST")
-    require(re.search(r"(?m)^  push:\s*$", triggers) is not None and
-            re.search(r"(?m)^    branches: \[main\]\s*$", triggers) is not None,
+    push_match = re.search(r"(?m)^  push:\s*\n((?:^[ \t].*\n)*)", triggers)
+    branch_match = re.search(r"(?m)^    branches: \[([^\]]+)\]\s*$", triggers)
+    branches = ([x.strip().strip("\"'") for x in branch_match.group(1).split(",")]
+                if branch_match else [])
+    require(push_match is not None and "main" in branches,
             "CI_MISSING_MAIN_PUSH")
     require("paths:" not in triggers and "paths-ignore:" not in triggers and
             "branches-ignore:" not in triggers, "CI_PATH_OR_BRANCH_FILTER_REINTRODUCED")

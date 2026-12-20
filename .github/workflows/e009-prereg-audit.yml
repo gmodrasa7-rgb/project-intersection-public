@@ -19,7 +19,7 @@ jobs:
   validate-e009:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: python experiments/e009/validate.py
       - name: Validate or reproduce E009
         run: |
@@ -28,6 +28,9 @@ jobs:
           else
             python experiments/e009/benchmark.py --validate-only
           fi
+
+      - name: Check E009 penalty and global sensitivity (posthoc)
+        run: cd experiments/e009 && python -B -m unittest test_penalty_sensitivity test_global_sensitivity
 
       - name: Audit original E009 decision-level denominator, complete family roster and LOFO influence (posthoc)
         run: |

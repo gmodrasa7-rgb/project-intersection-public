@@ -199,6 +199,18 @@ class FLRValidationTests(unittest.TestCase):
     def test_unfiltered_ci_contract(self):
         self.assertTrue(flr.check_ci_contract(self.workflow))
 
+    def test_extra_audit_branch_does_not_remove_main_push_contract(self):
+        lines = self.workflow.splitlines()
+        branch_index = next(i for i, line in enumerate(lines)
+                            if line.startswith("    branches: ["))
+        lines[branch_index] = "    branches: [main, audit/test]"
+        extra = "\n".join(lines) + "\n"
+        self.assertTrue(flr.check_ci_contract(extra))
+        lines[branch_index] = "    branches: [audit/test]"
+        missing_main = "\n".join(lines) + "\n"
+        with self.assertRaisesRegex(flr.FLRError, "CI_MISSING_MAIN_PUSH"):
+            flr.check_ci_contract(missing_main)
+
     def test_duplicate_case_rejected(self):
         x = self.case()
         x["cases"].append(copy.deepcopy(x["cases"][0]))
@@ -341,7 +353,7 @@ class FLRValidationTests(unittest.TestCase):
         data=json.loads((ROOT/replay.TRANSFER_PATH).read_text(encoding="utf-8"))
         plan=replay.planned_replay(data,["README.md"])
         self.assertEqual(set(plan["check_ids"]),
-                         {"README_L0","LANGUAGE","RISE_MANIFEST"})
+                         {"README_L0","LANGUAGE","RISE_MANIFEST","RESEARCH_STATE"})
         def forced_failure(command, **kwargs):
             return SimpleNamespace(returncode=1 if
                                    "tools/pi_rise_manifest_guard.py" in command else 0)
@@ -364,6 +376,33 @@ class FLRValidationTests(unittest.TestCase):
         self.assertEqual(status["status"],"BLOCKED_UNMAPPED_MATERIAL")
 
 
+
+
+    def test_required_ci_workflows_cannot_be_path_skipped(self):
+        """Both required checks must be unconditional for PR and main push."""
+        required = {
+            ".github/workflows/language-separation.yml": "language-entry-regression",
+            ".github/workflows/public-repository-audit.yml": "public-governance-regression",
+        }
+        unfiltered = "  pull_request:\n  push:\n    branches: [main]\n"
+
+        def valid(source, job):
+            header, delimiter, body = source.partition("\npermissions:\n")
+            return bool(delimiter and unfiltered in header
+                        and "    paths:" not in header and f"  {job}:" in body)
+
+        for path, job in required.items():
+            with self.subTest(path=path):
+                source = (ROOT / path).read_text(encoding="utf-8")
+                self.assertTrue(valid(source, job))
+                pull_mutant = source.replace(
+                    "  pull_request:\n",
+                    "  pull_request:\n    paths:\n      - 'docs/**'\n", 1)
+                push_mutant = source.replace(
+                    "    branches: [main]\n",
+                    "    branches: [main]\n    paths:\n      - 'docs/**'\n", 1)
+                self.assertFalse(valid(pull_mutant, job))
+                self.assertFalse(valid(push_mutant, job))
 
 if __name__ == "__main__":
     unittest.main()

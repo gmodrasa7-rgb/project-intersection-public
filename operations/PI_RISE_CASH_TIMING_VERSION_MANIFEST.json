@@ -32,7 +32,7 @@
     },
     {
       "path": "funding/PI_RISE_APPLICANT_PACK_EN_KO.md",
-      "git_blob_sha": "410a2f081a41b60c06cbfdabadc90a3fca2595a9"
+      "git_blob_sha": "b4de24ed7f066738b4f91124f4d750fc72ac2ddc"
     },
     {
       "path": "tools/pi_rise_opportunity_audit.py",
@@ -52,7 +52,7 @@
     },
     {
       "path": ".github/workflows/pi-rise-integrity.yml",
-      "git_blob_sha": "ffc47c4237064be93057ef00ff1af11352bdfad7"
+      "git_blob_sha": "ed445a4003292238af1dbba92224f7a8db2a8d17"
     }
   ],
   "revision_gate": "Status or rules must be reverified against exact official page and relevant applicant evidence, no synthetic-to-bank certification."

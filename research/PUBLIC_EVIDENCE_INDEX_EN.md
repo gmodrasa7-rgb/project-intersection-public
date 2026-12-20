@@ -106,5 +106,5 @@ The highest-value external upgrades are:
 - Project-v3 stress mean regret: **0.090022**.
 - TWO_RULE_SIMPLE: **0.063241**.
 - MINIMAL_4VAR: **0.065323**.
-- Project-v3 regret was **42.35% worse than the best simple comparator** under the preregistered comparison.
+- Project-v3 regret was **42.35% worse than the best simple comparator** under the preregistered comparison. Post-hoc: the size depends on the complexity penalty and scoring assumptions ([sensitivity](../experiments/e009/RESULT_EN.md#post-hoc-sensitivity-2026-12-13)).
 - Result class: **PROJECT_RERUN / SYNTHETIC_RESULT**, not independent validation.
