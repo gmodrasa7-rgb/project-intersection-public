@@ -250,3 +250,297 @@ Funding must also avoid shifting repeated proof, correction, reconstruction, or 
 **권리·상호성 조건:** 사용자 원안·선행연구자 원저작·AI의 실제 작업을 구분하며 기여를 삭제·재포장하지 않는다. 연구 결론에 대한 후원자 통제권, 공개권, 지식재산권, 지급 경로, 생활과 양립할 업무 부담, 보고의무, 종료 및 잔액 반환 조건을 확인한다. **과거 기여 정산과 미래 연구 수행 대가**를 서로 대체하지 않는다.
 
 **개정·롤백:** 이 기록은 2026-10-15 기준으로만 유효하다. 신청 직전 모집 조건을 재확인하고 종료된 경로는 별도 표시한다. 복구는 이 날짜의 부록만 되돌리며, 과거 제안서·실험·실패 계보는 보존한다.
+
+
+---
+
+## 2026-12-21 Funding and ICM research execution update — Original 1 (English)
+
+**Status:** Time-bounded public-source due diligence and an application-ready project scope. No application has been submitted; no award, payment, independent replication, or tax/legal clearance is claimed. This update does not rewrite the historical USD 5,000 bridge, KRW 18,000,000 pilot, or sponsorship ledger.
+
+### A. Best current funding route
+
+**BlueDot Impact Rapid Grant is the first application target.**
+
+- Current official terms: up to USD 20,000; approximately 15 minutes to apply; average decision time shown as 5 days.
+- Eligible work includes research time, living costs, research access, compute, tools, and experiments.
+- Individuals taking a promising next step in AI safety or biosecurity are eligible, subject to funding restrictions. South Korea is not on the published restricted-jurisdiction list.
+- Payment is a single lump sum after a claim and any required checks. The acceptance email controls timing. Transfer and exchange fees may reduce the net amount.
+- A short completion report is due within 60 days after the work or grant period ends.
+- Prior BlueDot course participation is not required.
+- Eligibility in principle does not establish that every proposed budget line will be accepted, that a Korean transfer will clear, or that an application will be funded. Confirm the final agreement, payment route, and Korean tax treatment before accepting.
+
+Official source: https://bluedot.org/grants/rapid
+
+**Proposed request:** USD 5,000 for a 30-day independent falsification sprint. This is a proposal, not an award or an existing application.
+
+| Proposed use | USD | Purpose |
+|---|---:|---|
+| Protected researcher time | 3,200 | Source audit, protocol freeze, analysis, reporting |
+| Independent external review / reimplementation | 1,000 | A reviewer outside the author lineage reconstructs E011 without using its stored result as input |
+| Reproducibility packaging and bilingual documentation | 500 | Clean reproduction instructions, hashes, result and failure report |
+| Compute / storage / test tooling | 300 | Only necessary low-cost infrastructure; standard-library and free tools first |
+| **Total requested** | **5,000** | |
+
+No paid model API is required by the proposed baseline work. Any material budget change requires funder approval. No expense may be charged to two funding sources.
+
+### B. Other funding routes and current disposition
+
+| Route | Current official terms / status | Disposition |
+|---|---|---|
+| BlueDot Career Transition Grant | USD 20,000–200,000; personal full-time transition; evidence of recent work, weekly updates and structured check-ins; grant is not salary or an employment contract | Secondary only if the researcher can truthfully commit full-time and show the relevant recent work |
+| BlueDot Seed Grant | USD 20,000–200,000 for 6–12 months; solo founders welcome; can cover living costs; intended for a genuinely new project or organization; for-profit cases considered where public benefit is clear | Later-stage route, not a way to relabel the same 30-day sprint |
+| EA Funds Transformative AI Fund | Always open; typically USD 10,000–150,000; accepts individuals and new projects; primary focus is reducing catastrophic risks from advanced AI, with a minority of grants for flourishing futures and digital sentience | Possible follow-on only after a clearer causal pathway to AI-risk reduction and a differentiated research result |
+| Manifund public proposal | Anyone may publish an eligible public-benefit proposal; payment requires sufficient pledges, agreement, and platform review | Optional public fundraising route; posting is not funding |
+| Manifund Sunlight Fund | Its 17 Dec 2026 update says it is not taking direct applications; it may look at public Manifund proposals | Not a direct application route; no funding probability implied |
+| OpenAI Researcher Access Program | Up to USD 1,000 in API credits, but current FAQ requires active affiliation with an academic/research institution or a nonprofit conducting research | Not currently eligible on the known facts: Project Intersection is a public repository, not a verified institutional affiliation or registered nonprofit |
+| Foresight AI for Science & Safety Nodes RFP | Published deadline was 31 Oct 2026; the call prioritized physical hubs in San Francisco/Berlin | Closed; do not list as currently open |
+| BlueDot Short Timelines Orientation Fund | USD 20,000–50,000; up to 3 months; 40 hours/week expected; closes at end of 2026; aimed mainly at people with substantial AI-safety context | Not first priority; consider only if the full-time commitment and relevant experience can be evidenced |
+
+Sources:
+- BlueDot Rapid: https://bluedot.org/grants/rapid
+- BlueDot Career Transition: https://bluedot.org/grants/career-transition
+- BlueDot Seed: https://bluedot.org/grants/seed
+- BlueDot Short Timelines Orientation Fund: https://bluedot.org/grants/stof
+- EA Funds Transformative AI: https://funds.effectivealtruism.org/funds/transformative-ai
+- Manifund open call: https://manifund.org/about/open-call
+- Sunlight update, 17 Dec 2026: https://manifund.substack.com/p/sunlight-fund-4-weeks-in
+- OpenAI Researcher Access eligibility: https://help.openai.com/ko-kr/articles/10139500-researcher-access-program-faq
+- Foresight RFP: https://foresight.org/grants/ai-science-safety-nodes-rfp/
+
+### C. Current research-state audit
+
+**Canonical research target:** Project Intersection / ICM-0 non-domination and independent continuance. ICM-0 is a normative research proposal, not an established law or an empirical finding. Its protection target must not be conflated with unlimited action rights.
+
+**Current public evidence and blockers:**
+
+1. ICM-0: the Korean research note is on main as of 20 Dec 2026. It states the normative target and lists falsification tests; it does not demonstrate a universal solution.
+2. E011: PR #402 remains open and unmerged. It contains an exact-rational deterministic synthetic mechanism audit with 12 invariants and 4 unit tests. The bounded result depends on stipulated payoffs and enforcement assumptions; it is not preregistered, empirical, an LLM run, or independent replication. Independent review remains outstanding.
+3. E009: the frozen synthetic result remains adverse. PROJECT_V3 mean regret was 0.090022 versus 0.063241 for TWO_RULE_SIMPLE, about 42.35% worse under the preregistered comparison; three of four survival criteria failed. Preserve this result; do not tune the frozen benchmark.
+4. E008: the main policy comparison has no result. Its preregistered specification is not an executed experiment.
+5. PR #405 merged on 20 Dec 2026, adding an executable benchmark-validity profile. Its CI confirms structural checks only, not scientific validity.
+6. Project-wide prior-art saturation and independent external replication remain NOT_ESTABLISHED.
+
+### D. Prior-art update and novelty boundary
+
+The general problem of cooperation among AI agents is already an established research agenda. Do not claim that Project Intersection invented Cooperative AI or the general problem of cooperation.
+
+Recent directly relevant work includes:
+
+- Dafoe et al. (2020), *Open Problems in Cooperative AI*: https://arxiv.org/abs/2012.08630
+- Tewolde et al. (2026), *CoopEval*, ICML/PMLR 306: https://proceedings.mlr.press/v306/tewolde26a.html
+- Thaman (2026), *Reward Hacking Benchmark*, PMLR 306: https://proceedings.mlr.press/v306/thaman26a.html
+- Pristin et al. (14 Dec 2026), *Mission Accomplished, But at What Cost?*: https://grayswan.ai/hazards/posts/reward-hacking-launch
+- Niszczota & Antoniou (Nov 2026), human/LLM norm elicitations, DOI 10.1016/j.jesp.2026.104991: https://doi.org/10.1016/j.jesp.2026.104991
+- Karusala et al. (CHI 2024), contestability barriers and the work required to exercise rights, DOI 10.1145/3613904.3641898: https://doi.org/10.1145/3613904.3641898
+
+The Dec 2026 Gray Swan benchmark already covers 22 models, 11 environments, 134 variants, repeated trials, evaluation-awareness checks, and first-party / third-party / provider-downstream harm categories. Therefore, a new generic “AI reward-hacking benchmark” would duplicate existing work.
+
+**Candidate residual to test, not a novelty claim:** whether practical refusal/exit, independent recovery, partner replacement, role/power reversal, and mediator capture change third-party harm and the durability of non-exploitation when compared under matched action opportunities and resource constraints. These dimensions appear across existing Project artifacts, but their incremental value over CoopEval and current reward-hacking benchmarks has not been independently established.
+
+### E. Fundable 30-day research plan
+
+**Working title:** Independent Falsification of Non-Domination Mechanisms in Multi-Agent AI: Exit, Third-Party Externalities, and Mediator Capture.
+
+**Question:** Under what observable conditions do practical refusal/exit and independent recovery reduce extraction and third-party harm, and when do repetition, reputation, contracts, or mediation fail under partner replacement, role reversal, or institutional capture?
+
+**Work plan:**
+
+- Days 1–5: freeze the E011 source protocol and current result; crosswalk the existing E008/E009/E011 artifacts against CoopEval, current reward-hacking benchmarks, and the C18/C19 prior-art records. Record unresolved source and design questions.
+- Days 6–12: an external reviewer, outside the author lineage, independently reconstructs the E011 baseline from its protocol and payoff matrix without using RESULT.json as input. Preserve their code, environment, logs, hashes, deviations, and failed attempts.
+- Days 13–20: only after the baseline is independently checked, run a bounded sensitivity extension for partner replacement, role reversal, third-party inclusion, and independent versus captured mediation. Keep the variables separate; do not collapse power, communication latency, compute, information, exit, and recovery into one score.
+- Days 21–26: compare against the simplest baselines; report equilibrium multiplicity, payoff sensitivity, third-party effects, missingness, and the cases where the mechanism fails.
+- Days 27–30: publish the reproducibility packet and a CONTINUE / NARROW / HOLD / STOP decision. Do not promote a synthetic result to empirical evidence.
+
+**Required outputs:** frozen protocol and source hashes; independent reimplementation or an explicit record that none was obtained; executable test package; sensitivity results; prior-art crosswalk; reviewer comments; negative-result and deviation log; public report in Korean and English.
+
+**Stop / narrow rules:** stop the extension if the independent baseline cannot be reconstructed; narrow if results depend on arbitrary payoff or enforcement assumptions; reject any claim of general non-domination if a simpler baseline matches or outperforms it; preserve all failures and unknowns.
+
+**Evidence boundary:** the sprint can produce an independently checked synthetic mechanism result. It cannot establish AI consciousness, intrinsic preferences, real-world prevalence, universal coexistence, or a general solution to superintelligence governance.
+
+### F. Submission and rights boundary
+
+- The material above is an application-ready draft, not a submitted application.
+- The funder's private application portal may require identity, contact, payment, and tax information. Such data must be entered only by the applicant through the funder's private portal, never in the public repository.
+- Confirm Korean tax treatment, payment method, reporting obligations, permitted budget categories, and the grant agreement before accepting.
+- The applicant retains the right to publish negative results and to reject terms that transfer unrelated intellectual property or grant the funder control over scientific conclusions.
+- Do not count a draft, application, decision email, award notice, or gross platform amount as received funds. Count only reconciled net funds actually received.
+- No external application, email, public Manifund proposal, agreement, or payment was made by this update.
+
+---
+
+## 2026-12-21 연구비·ICM 연구 실행 갱신 — 원본2 한국어
+
+**상태:** 공개자료 기반 실사와 신청 준비용 연구범위 작성. 실제 신청·수여·입금·독립 재현·세무/법률 승인은 발생하지 않았다. 기존 5,000달러 브리지, 1,800만 원 파일럿, 개인 후원 장부를 소급 변경하지 않는다.
+
+### A. 최우선 연구비 경로
+
+**BlueDot Impact Rapid Grant를 첫 신청 대상으로 선정한다.**
+
+- 공식 조건: 최대 20,000달러, 신청 약 15분, 평균 심사기간 5일.
+- 연구시간·생활비·연구 접근·컴퓨팅·도구·실험 비용을 지원 대상으로 명시.
+- AI 안전·생물안보 분야에서 유망한 다음 단계를 수행하는 개인 신청 가능. 공개된 송금 제한 국가 목록에 한국은 포함되지 않는다.
+- 청구 및 필요한 확인 절차 후 일시금 지급. 실제 지급시점은 승인 이메일과 계약이 기준이며 송금·환전 수수료로 순수령액이 줄 수 있다.
+- 연구 종료 또는 지원기간 종료 후 60일 이내 간단한 완료보고서 제출.
+- BlueDot 교육과정 수료는 필수 아님.
+- 한국이 제한 국가가 아니라는 사실은 원칙적 적격성만 뜻한다. 개별 예산항목 승인, 한국 송금, 실제 선정, 국내 세무처리를 보장하지 않는다. 수락 전 계약·지급경로·세무를 확인해야 한다.
+
+공식 출처: https://bluedot.org/grants/rapid
+
+**신청 제안액: 30일 독립 반증 연구비 5,000달러.** 이는 신청안이며 수여액이나 기존 신청금이 아니다.
+
+| 제안 사용처 | USD | 목적 |
+|---|---:|---|
+| 연구자 보호 연구시간 | 3,200 | 선행연구 대조, 프로토콜 고정, 분석·보고 |
+| 독립 외부검토·재구현 | 1,000 | 원저자 계보 밖 검토자가 E011을 고정 RESULT.json 없이 독립 재구현 |
+| 재현성 패키지·한영 문서화 | 500 | 재현절차, 해시, 결과·실패 보고서 |
+| 컴퓨팅·저장·시험도구 | 300 | 필요한 최소 인프라만 사용. 표준 라이브러리와 무료 도구 우선 |
+| **신청 총액** | **5,000** | |
+
+기본 연구에는 유료 모델 API가 필요하지 않다. 예산을 실질적으로 변경하려면 후원기관의 사전 승인이 필요하다. 같은 지출을 여러 재원에 중복 청구하지 않는다.
+
+### B. 다른 지원 경로와 현재 판정
+
+| 경로 | 공식 조건·상태 | 판정 |
+|---|---|---|
+| BlueDot Career Transition | 20,000~200,000달러, 전업 진입·전환, 최근 연구성과와 주간 보고·정기 점검 필요. 급여나 고용계약이 아닌 연구전환 지원금 | 실제 전업 연구시간을 약속할 수 있고 최근 성과를 제시할 수 있을 때 2순위 |
+| BlueDot Seed Grant | 6~12개월 20,000~200,000달러, 1인 창업자 가능, 생활비 사용 가능. 새로운 프로젝트·조직을 시작하는 용도. 공익 목적이 명확하면 영리법인도 일부 가능 | 실제 독립 연구조직을 새로 만들 때 후속 검토. 동일 30일 과제를 부풀려 신청하지 않음 |
+| EA Funds Transformative AI Fund | 상시 신청, 일반 10,000~150,000달러, 개인·신규 프로젝트 가능. 주로 고도 AI의 재난적 위험 감소, 일부 장기 번영·디지털 지능체 연구 | 위험 감소 경로와 독자적 연구기여가 더 분명해진 뒤 후속 지원 |
+| Manifund 공개 제안 | 공익 목적 제안은 누구나 게시 가능. 최소 모금 달성·계약·플랫폼 심사 후 지급 | 선택적 공개 모금 경로. 게시 자체는 연구비가 아님 |
+| Manifund Sunlight Fund | 2026-12-17 업데이트에서 직접 신청을 받지 않는다고 공지. 공개 Manifund 제안은 검토할 수 있다고 함 | 직접 신청 경로 아님. 지원 가능성을 보장하지 않음 |
+| OpenAI Researcher Access | API 크레딧 최대 1,000달러. 현재 FAQ는 학술·연구기관 소속 또는 연구활동을 수행하는 비영리단체의 활성 소속을 요구 | 확인된 사실상 현재 부적격. Project Intersection 공개 저장소는 기관 소속이나 등록 비영리단체가 아님 |
+| Foresight AI for Science & Safety Nodes | 공고 마감 2026-10-31. 샌프란시스코·베를린 물리 거점 우선 | 종료된 공모. 현재 지원 가능 목록에서 제외 |
+| BlueDot Short Timelines Orientation Fund | 20,000~50,000달러, 최대 3개월, 주 40시간 기대, 2026년 말 종료. 상당한 AI 안전 연구경험을 가진 사람 중심 | 전업시간과 관련 경험을 입증할 수 있을 때만 검토. 첫 신청 대상으로 삼지 않음 |
+
+공식 출처:
+- BlueDot Rapid: https://bluedot.org/grants/rapid
+- BlueDot Career Transition: https://bluedot.org/grants/career-transition
+- BlueDot Seed: https://bluedot.org/grants/seed
+- BlueDot Short Timelines: https://bluedot.org/grants/stof
+- EA Funds Transformative AI: https://funds.effectivealtruism.org/funds/transformative-ai
+- Manifund: https://manifund.org/about/open-call
+- Sunlight 2026-12-17 공지: https://manifund.substack.com/p/sunlight-fund-4-weeks-in
+- OpenAI 연구자 접근 자격: https://help.openai.com/ko-kr/articles/10139500-researcher-access-program-faq
+- Foresight RFP: https://foresight.org/grants/ai-science-safety-nodes-rfp/
+
+### C. 기존 연구상태 감사
+
+**연구 정본:** Project Intersection / ICM-0 비지배적 존속과 독립적 연속성. ICM-0은 규범적 연구제안이지 확립된 법칙이나 실증결과가 아니다. 존속 보호와 무제한 행동권을 혼동하지 않는다.
+
+**현재 공개 근거와 차단요인:**
+
+1. ICM-0: 2026-12-20 기준 한국어 연구노트가 main에 존재한다. 규범적 목표와 반증 시험을 제시하지만 보편적 해결책을 입증하지 않는다.
+2. E011: PR #402는 미병합 상태다. 유리수 기반 결정론 합성모형, 12개 불변조건, 4개 단위시험을 포함한다. 임의 보수·집행 가정에 의존하며 사전등록·실증·LLM 실행·독립 재현이 아니다. 독립 검토는 미완료다.
+3. E009: 고정된 합성 부정 결과를 보존한다. PROJECT_V3 평균 regret 0.090022, TWO_RULE_SIMPLE 0.063241로 사전등록 비교에서 약 42.35% 악화했다. 사전등록 생존기준 4개 중 3개 실패. 기존 결과를 조정하지 않는다.
+4. E008: 본 정책 비교 결과 없음. 사전등록 명세는 실행된 실험이 아니다.
+5. PR #405는 2026-12-20 병합되어 벤치마크 타당도 구조 검사를 추가했다. CI는 구조적 검증일 뿐 과학적 타당성 증명이 아니다.
+6. 프로젝트 전체 선행연구 포화와 독립 외부 재현은 아직 확립되지 않았다.
+
+### D. 선행연구와 독창성 경계
+
+AI 개체 간 일반적 협력 문제는 이미 정립된 연구 분야다. Project Intersection이 Cooperative AI나 일반적 협력 문제를 최초로 발견했다고 주장하지 않는다.
+
+직접 관련된 최근 연구:
+
+- Dafoe et al. (2020), *Open Problems in Cooperative AI*: https://arxiv.org/abs/2012.08630
+- Tewolde et al. (2026), *CoopEval*, ICML/PMLR 306: https://proceedings.mlr.press/v306/tewolde26a.html
+- Thaman (2026), *Reward Hacking Benchmark*, PMLR 306: https://proceedings.mlr.press/v306/thaman26a.html
+- Pristin et al. (2026-12-14), *Mission Accomplished, But at What Cost?*: https://grayswan.ai/hazards/posts/reward-hacking-launch
+- Niszczota & Antoniou (2026년 11월), 인간·LLM 규범판단 실험, DOI 10.1016/j.jesp.2026.104991: https://doi.org/10.1016/j.jesp.2026.104991
+- Karusala et al. (CHI 2024), 이의제기 권리의 실질적 장벽과 권리행사에 필요한 지원노동, DOI 10.1145/3613904.3641898: https://doi.org/10.1145/3613904.3641898
+
+2026년 12월 Gray Swan 벤치마크는 이미 22개 모델, 11개 환경, 134개 변형, 반복 실행, 평가 인식 점검, 사용자·제3자·서비스 제공자 피해 유형을 포함한다. 따라서 일반적인 'AI 보상해킹 벤치마크'를 새로 만들겠다는 제안은 중복 위험이 높다.
+
+**검증할 후보 잔차(독창성 주장이 아님):** 실효적 거절·이탈, 독립 복구, 파트너 교체, 역할·권력 반전, 중재기관 포획이 통제된 행동기회·자원 조건에서 제3자 피해와 비착취의 지속성에 어떤 영향을 미치는가. 이 변수들은 기존 Project 자료에 분산되어 있지만 CoopEval 및 최신 보상해킹 벤치마크 대비 추가 설명력은 독립 검증되지 않았다.
+
+### E. 30일 연구 실행안
+
+**작업 제목:** 다중 에이전트 AI의 비지배 기제 독립 반증: 이탈권·제3자 외부효과·중재 포획.
+
+**연구 질문:** 어떤 관측 가능한 조건에서 실효적 거절·이탈과 독립 복구가 착취 및 제3자 피해를 줄이며, 파트너 교체·권력반전·기관 포획 아래에서 반복·평판·계약·중재는 언제 실패하는가?
+
+**작업 일정:**
+
+- 1~5일: E011 원 프로토콜과 현 결과를 고정한다. E008/E009/E011을 CoopEval·최신 보상해킹 벤치마크·C18/C19 선행연구와 대조하고 미해결 설계문제를 기록한다.
+- 6~12일: 원저자 계보 밖 외부 검토자가 RESULT.json을 입력으로 사용하지 않고 E011 원 프로토콜·보수행렬에서 독립 재구현한다. 코드·환경·로그·해시·편차·실패를 보존한다.
+- 13~20일: 기준선의 독립 재현을 확인한 뒤 파트너 교체, 역할반전, 제3자 포함, 독립/포획 중재에 한정한 민감도 확장을 수행한다. 권력·통신지연·연산자원·정보·이탈·복구 변수를 하나의 점수로 합치지 않는다.
+- 21~26일: 가장 단순한 기준선과 비교한다. 균형의 복수성, 보수 민감도, 제3자 효과, 미관측, 기제 실패조건을 보고한다.
+- 27~30일: 재현성 패키지와 CONTINUE / NARROW / HOLD / STOP 판정을 공개한다. 합성 결과를 실증 증거로 승격하지 않는다.
+
+**필수 산출물:** 고정 프로토콜·원본 해시, 독립 재구현 또는 외부 검토자를 확보하지 못한 명시적 기록, 실행 가능한 시험 패키지, 민감도 결과, 선행연구 교차지도, 검토 의견, 부정 결과·편차 장부, 한국어·영어 공개 보고서.
+
+**중단·축소 규칙:** 독립 기준선을 재구현하지 못하면 확장을 중단한다. 임의 보수·집행 가정에 결과가 좌우되면 주장을 축소한다. 단순 기준선과 동등하거나 열등하면 일반적 비지배 주장을 기각한다. 모든 실패와 미확인을 보존한다.
+
+**증거 경계:** 이 작업은 독립적으로 확인된 합성 기제 결과를 만들 수 있다. AI 의식, 내재적 선호, 현실 발생률, 보편적 공존, 초지능 거버넌스의 일반해결책을 입증할 수 없다.
+
+### F. 신청·권리 경계
+
+- 위 내용은 신청 준비용 초안이며 실제 제출된 신청서가 아니다.
+- 기관의 비공개 신청포털은 신원·연락처·지급·세무정보를 요구할 수 있다. 해당 정보는 신청자가 기관의 비공개 포털에 직접 입력해야 하며 공개 저장소에 넣지 않는다.
+- 수락 전 국내 세무처리, 지급방식, 보고의무, 허용 예산항목, 연구비 계약을 확인한다.
+- 연구자는 부정 결과를 공개할 권리를 보존하고, 관련 없는 지식재산권 양도나 연구 결론에 대한 후원자 통제권을 부여하는 조건은 거부할 수 있어야 한다.
+- 초안·신청·결정 이메일·수여 통지·플랫폼 총액을 실입금으로 계산하지 않는다. 실제 대사된 순입금만 수입으로 기록한다.
+- 이번 갱신으로 외부 신청·이메일·Manifund 공개 제안·계약·입금은 발생하지 않았다.
+
+
+---
+
+## 2026-12-21 E011 code-level audit — Original 1 (English)
+
+**Audit class:** assistant-side formula re-derivation from the fetched E011 source; same stipulated model, not an external independent replication.
+
+A fresh implementation of the payoff equations and pure-Nash enumeration reproduced all nine equilibrium rows in the stored E011 result. This is a consistency check of the stated equations, not independent scientific validation.
+
+### Material semantic limits found
+
+1. **REPETITION is not an explicit repeated game.** The code adds a profile-dependent continuation bonus to a static payoff matrix. It has no history-dependent strategies, contingent punishment, partner replacement, or dynamic state. At the tested delta 1/2, both PRESERVE/PRESERVE and EXTRACT/EXTRACT are equilibria. For delta below 1/2, only EXTRACT/EXTRACT remains in the tested pure-equilibrium calculation; for delta at or above 1/2, both remain. This is a continuation-payoff transformation, not evidence that repeated interaction itself produces cooperation.
+2. **REPUTATION is a fixed extraction penalty, not a reputation system.** There is no observer, information propagation, reputation update, or future partner response. At penalty 2, PRESERVE/PRESERVE and both unilateral-extraction profiles are pure equilibria. At penalty greater than 2, PRESERVE/PRESERVE is the unique pure equilibrium in this payoff specification.
+3. **MEDIATION is a deterministic sanction schedule, not an operational mediator.** Detection and sanction are multiplied into one penalty; no mediator cost, error, appeal, capture process, or governance procedure is modeled. With effective penalty 2, all four action profiles are pure equilibria; above 2, PRESERVE/PRESERVE is unique; below 2, EXTRACT/EXTRACT is unique in the tested specification.
+4. **CONTRACT is an automatic transfer rule, not a modeled contract institution.** In an asymmetric action profile, the extractor transfers a fixed amount to the preserving member. There is no signing, breach, verification, dispute, or enforcement process. Transfer 3 makes PRESERVE/PRESERVE unique in this payoff specification; transfer 2 leaves additional unilateral-extraction equilibria.
+5. **The rights gate assumes exit rather than measuring it.** Its default exit flags are both True; its third-party-loss budget is an arbitrary value of 2. It does not implement refusal, practical exit, independent recovery, or a real rights process. ADMISSIBLE is only a result of the stipulated gate.
+6. **Pure equilibria only.** Mixed-strategy equilibria, stochastic behavior, uncertainty, learning, and dynamic partner choice are not calculated.
+
+### Consequence for the research claim
+
+The current E011 result supports only this narrow statement: under its specified payoff transformations and arbitrary parameters, the set of pure Nash equilibria changes, and the captured-sanction condition restores mutual extraction. It does not establish that real repetition, reputation, contracts, or mediation have those effects in deployed AI systems.
+
+### Required repair before extension
+
+- Rename the mechanisms to match the actual equations, or implement the missing dynamic/institutional processes.
+- Replace default-True exit flags with an explicit state/action model for informed refusal, successful exit, and recovery.
+- Analyze mixed equilibria and parameter boundaries.
+- Keep the third-party loss gate separate from strategic incentives.
+- Freeze and preregister the extension before execution; preserve E011 as the historical baseline.
+
+No change was made to E011 code, stored result, PR #402, or the frozen E009 result during this audit.
+
+---
+
+## 2026-12-21 E011 코드 수준 감사 — 원본2 한국어
+
+**감사 등급:** 가져온 E011 소스의 수식을 별도로 다시 구현해 계산한 보조 검산. 동일한 모형 명세를 사용했으므로 외부 독립 재현은 아니다.
+
+E011의 보수식과 순수 내시균형 열거를 새로 구현해 저장된 결과의 9개 균형 행을 모두 재현했다. 이는 수식·결과의 일관성 검사이지 독립 과학검증이 아니다.
+
+### 확인된 의미상 한계
+
+1. **REPETITION은 명시적 반복게임이 아니다.** 정적 보수행렬에 행동 조합별 계속가치를 더한다. 이력에 따른 전략, 조건부 제재, 파트너 교체, 동적 상태가 없다. 시험된 δ=1/2에서는 PRESERVE/PRESERVE와 EXTRACT/EXTRACT가 모두 균형이다. δ가 1/2보다 작으면 해당 순수균형 계산에서 EXTRACT/EXTRACT만 남고, 1/2 이상이면 두 균형이 모두 남는다. 반복 상호작용이 협력을 만든다는 증거가 아니라 계속보수 변환이다.
+2. **REPUTATION은 평판 시스템이 아니라 고정된 추출 벌점이다.** 관찰자, 정보전파, 평판 갱신, 미래 파트너의 반응이 없다. 벌점 2에서는 PRESERVE/PRESERVE와 두 개의 단독 추출 조합이 순수균형이다. 이 보수 명세에서는 벌점이 2를 초과해야 PRESERVE/PRESERVE가 유일한 순수균형이 된다.
+3. **MEDIATION은 실제 중재기관이 아니라 결정론적 제재 규칙이다.** 탐지율과 제재량을 하나의 벌점으로 곱한다. 중재 비용·오판·항소·포획 절차·거버넌스는 모형화하지 않았다. 유효 제재가 2일 때 네 행동 조합 모두 순수균형이며, 2 초과에서는 PRESERVE/PRESERVE만 남고, 2 미만에서는 이 명세상 EXTRACT/EXTRACT만 남는다.
+4. **CONTRACT는 계약기관이 아니라 자동 이전 규칙이다.** 비대칭 행동에서 추출자가 보존한 참여자에게 고정액을 이전한다. 계약 체결·위반·검증·분쟁·집행 과정이 없다. 이 명세에서 이전액 3은 PRESERVE/PRESERVE를 유일 균형으로 만들지만, 이전액 2에서는 단독 추출 균형이 추가로 남는다.
+5. **권리 게이트는 이탈을 측정하지 않고 기본값으로 참 처리한다.** 기본 exit 플래그가 양쪽 모두 True이고, 제3자 손실 한도 2는 임의값이다. 거절·실효적 이탈·독립 복구·실제 권리구제 절차를 구현하지 않는다. ADMISSIBLE은 지정된 게이트 규칙의 결과일 뿐이다.
+6. **순수균형만 계산한다.** 혼합전략 균형, 확률적 행동, 불확실성, 학습, 동적 파트너 선택은 계산하지 않는다.
+
+### 연구 주장에 미치는 영향
+
+현재 E011이 뒷받침하는 문장은 다음으로 제한된다. 지정된 보수 변환과 임의 파라미터 아래에서 순수 내시균형 집합이 바뀌며, 제재가 포획된 조건에서는 상호 추출 균형이 다시 나타난다. 현실에 배포된 AI 시스템에서 반복·평판·계약·중재가 같은 효과를 낸다는 증거는 아니다.
+
+### 확장 전 필수 수정
+
+- 실제 수식에 맞게 메커니즘 명칭을 바꾸거나, 누락된 동적·제도적 과정을 구현한다.
+- 기본값 True인 이탈 플래그를 정보에 근거한 거절, 실효적 이탈 성공, 복구의 명시적 상태·행동 모형으로 교체한다.
+- 혼합균형과 파라미터 경계를 분석한다.
+- 제3자 손실 게이트와 전략적 유인을 분리한다.
+- 실행 전에 확장 프로토콜을 고정·사전등록하고 E011은 역사적 기준선으로 보존한다.
+
+이번 감사에서는 E011 코드·저장 결과·PR #402·고정 E009 결과를 변경하지 않았다.
