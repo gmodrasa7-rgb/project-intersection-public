@@ -115,6 +115,11 @@ DIRECT_PATH_CHECKS["protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"] = ("LANGUAGE
 DIRECT_PATH_CHECKS["tools/ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 DIRECT_PATH_CHECKS["tests/test_ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 
+# LLM structural limitations mapping pair: exact paths only.
+for _p in ("research/LLM_STRUCTURAL_LIMITATIONS_MAPPING_EN.md",
+           "research/LLM_STRUCTURAL_LIMITATIONS_MAPPING_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+
 
 class ReplayError(ValueError):
     pass
