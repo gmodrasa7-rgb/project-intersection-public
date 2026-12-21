@@ -114,6 +114,9 @@ DIRECT_PATH_CHECKS[".github/workflows/ivs0r-benchmark-validity-profile.yml"] = (
 DIRECT_PATH_CHECKS["protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"] = ("LANGUAGE", "NAV_LINKS", "IVS0R_PROFILE")
 DIRECT_PATH_CHECKS["tools/ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 DIRECT_PATH_CHECKS["tests/test_ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
+# ICM global resource constitution documents: exact paths only.
+for _p in ('research/ICM_GLOBAL_RESOURCE_AND_DYNAMIC_REWARD_CONSTITUTION_v1_0_KO.md', 'research/ICM_WEB_PRIOR_ART_AND_REMEDIATION_ADDENDUM_v1_1_KO.md'):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
 
 
 class ReplayError(ValueError):
