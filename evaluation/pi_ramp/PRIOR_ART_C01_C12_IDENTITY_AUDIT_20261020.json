@@ -6,10 +6,10 @@
   "manifest_status": "REPRODUCIBLE_METADATA_SNAPSHOT_NOT_STUDY_DEDUP_CERTIFICATION",
   "counting_unit": "CURATED_SOURCE_RECORD_NOT_UNIQUE_EXPERIMENT_OR_UNIQUE_STUDY",
   "file_count": 12,
-  "source_record_count": 233,
-  "doi_identified_records": 203,
+  "source_record_count": 235,
+  "doi_identified_records": 205,
   "non_doi_record_count": 30,
-  "unique_normalized_dois": 203,
+  "unique_normalized_dois": 205,
   "exact_doi_collisions": 0,
   "duplicate_normalized_title_groups": 0,
   "study_identity_verified_count": null,
@@ -21,7 +21,7 @@
     },
     {
       "path": "research/PRIOR_ART_EI_EXTREME_ASYMMETRY_CYCLE01_2026-10-20.json",
-      "git_blob_sha": "5d2af6409f602a3a4e15e2443d94b975a78b3fc5",
+      "git_blob_sha": "06a3dfc65cd028bc91549c9b63f9721358427bb2",
       "records": 20
     },
     {
@@ -36,8 +36,8 @@
     },
     {
       "path": "research/PRIOR_ART_INFORMED_VETO_POWER_CYCLE10_2026-10-20.json",
-      "git_blob_sha": "1b0f5fb48613cebade652ad864a14c7d6fb531db",
-      "records": 13
+      "git_blob_sha": "07c41cdc0c5afda2b176857eb5dde4047df1ae97",
+      "records": 15
     },
     {
       "path": "research/PRIOR_ART_MER_INTRINSIC_MORAL_MOTIVES_CYCLE02_2026-10-20.json",
@@ -142,7 +142,8 @@
     "Near-title signals are screening suggestions, not proof of duplicate reports or scientific contradiction.",
     "DOI metadata was copied from local structured source reports; this snapshot does not independently re-resolve each original DOI.",
     "Full-text access, retraction/correction status, search recall, systematic saturation and independent authorship review are not certified.",
-    "Metric correctness is software checks, not improved reader performance."
+    "Metric correctness is software checks, not improved reader performance.",
+    "The Cycle-10 C10-15 citation was found to duplicate Cycle-01 EI-C01-18 by exact DOI and exact title; it is retained as a provenance cross-reference, not a second counted source record."
   ],
-  "recommended_next_step": "For six candidate pairs, manually compare design, samples, recruitment, author and DOI provenance; never remove either source before a documented study-level decision."
+  "recommended_next_step": "Re-run the C01-C12 identity audit after each source-register change; resolve exact DOI collisions by preserving provenance and enriching one canonical record, never by silently deleting evidence. Then manually review the six similar-title candidate pairs for study-level identity."
 }

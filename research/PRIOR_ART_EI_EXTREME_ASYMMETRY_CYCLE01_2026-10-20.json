@@ -359,11 +359,14 @@
       "original_or_publisher_source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0163867",
       "independent_metadata_or_author_source": "https://pubmed.ncbi.nlm.nih.gov/27701427/",
       "topic": "ECR/EI/MER/IVS-0R",
-      "read_scope": "PUBLISHER_FULL_HTML_REVIEWED",
+      "read_scope": "Original PLOS ONE full text reviewed, including participant count, experimental schedule, replacement treatment, extortioner classification, payoff analysis and limitations. Bibliographic identity cross-checked against PubMed. No independent replication claimed.",
       "evidence_status": "METADATA_VERIFIED_ABSTRACT_SCOPE",
       "comparison_note": "Metadata corroboration is not independent scientific replication",
       "screening_decision": "INCLUDED_FOR_DEEPER_FOLLOW_UP",
-      "license_note": "Link/citation and own analysis only; no unauthorized full-text redistribution"
+      "license_note": "Link/citation and own analysis only; no unauthorized full-text redistribution",
+      "experiment_details": "167 first-year biology students at Kiel and Hamburg; repeated Prisoner's Dilemma over 60 rounds. In the replacement treatment, a strategically advantaged double player could replace one of three single players every ten rounds.",
+      "result_details": "Replacement option increased cooperation rates overall, but double players earned a larger payoff share. In the replacement condition, 13 of 29 double players met the paper's extortioner criteria; extortioners obtained a net payoff advantage. The paper reports 45% of double players used the unilateral replacement option.",
+      "design_limitations": "Small, stylized student laboratory sample; repeated-game incentives and the replacement option are specific to this design. Aggregate cooperation cannot be treated as evidence of equal payoff, autonomous refusal, or intrinsic respect. Not evidence about AI agents."
     },
     {
       "id": "EI-C01-19",

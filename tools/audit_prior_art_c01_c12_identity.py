@@ -2,8 +2,8 @@
 """Project Intersection C01-C12 primary-literature identity/contrast audit.
 
 Pure standard library. The frozen manifest verifies source JSON Git blob identities,
-233 bibliographic records, normalized identifier uniqueness, and six similar-title
-pairs that require review rather than automatic merging. This is NOT a study-level
+the manifest-declared bibliographic record count, normalized identifier uniqueness,
+and similar-title pairs that require review rather than automatic merging. This is NOT a study-level
 deduplication, research-quality, independent bibliographic, or saturation certificate.
 """
 from __future__ import annotations

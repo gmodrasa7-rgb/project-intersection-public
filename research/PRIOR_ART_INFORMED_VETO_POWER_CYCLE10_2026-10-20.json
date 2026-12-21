@@ -6,11 +6,11 @@
   "status": "SEARCH_ACTIVE__SATURATION_NOT_VERIFIED",
   "literature_priority": "ORIGINAL_SCHOLARLY_WORKS_BEFORE_PI_THEORY_OR_SIMULATION",
   "counts": {
-    "source_papers": 13,
-    "peer_reviewed_published": 13,
-    "doi_count": 13,
+    "source_papers": 15,
+    "peer_reviewed_published": 15,
+    "doi_count": 15,
     "prior_cycle_1_to_9_keys": 191,
-    "provisional_union_if_no_collision": 204,
+    "provisional_union_if_no_collision": 206,
     "independent_2025_N_Mol": 1512,
     "independent_2025_N_Rules": 14034
   },
@@ -29,7 +29,10 @@
       "endogenously democratically authorized vs imposed identical public goods rule",
       "repeated authority allocator others' resources increased over time",
       "2023 moral monotonic reference framed give/take at same material payoffs",
-      "volunteer costly asymmetry vs game theoretical prediction"
+      "volunteer costly asymmetry vs game theoretical prediction",
+      "partner control market effects replacement search rates victim exploiter Johnstone Bshary 2008",
+      "asymmetric strategic power partner replacement extortion human experiment Hilbe Hagel Milinski 2016",
+      "exit rights evolutionary game network topology reputation exit payoff Shen Jusup Shi 2021"
     ],
     "screened_total": "UNKNOWN, purposive focused queries; NOT an exhaustive denominator",
     "cross_repo_exact_key_check": "Required before merging; never assume global first-discovery even if crosswalk does not mention",
@@ -43,7 +46,10 @@
     "Democratic authorization can increase cooperation when selection controlled; electoral leader accountability preserves the ability to replace corrupt leaders, unlike a once-and-for-all merger.",
     "An actor can pay to impose HER own justice conception despite knowing beneficiaries disagree (Chen and Schøyen). Costly behavior can support domination rather than freedom.",
     "Unconditional costly rule compliance is human behavior observed under no audience harm; still cannot identify intrinsic regard for each target's freedom.",
-    "Extended give/take options plus asymmetric information change group outcomes; no justified claim of a universally stable own-other preservation utility."
+    "Extended give/take options plus asymmetric information change group outcomes; no justified claim of a universally stable own-other preservation utility.",
+    "Exit threats can reduce exploitation by changing replacement/search costs, but this is conditional partner leverage rather than intrinsic preservation.",
+    "Asymmetric replacement power can coexist with extortion; aggregate cooperation is not a sufficient measure of fair distribution or independent agency.",
+    "Exit effects are topology-, reputation-, iteration- and payoff-dependent; no universal exit-to-cooperation inference is justified."
   ],
   "falsification_gap": "No included publication jointly measures autonomous target B with verified independent continuance, A's actual revocable domination, B's accessible exit and stable identity, positive all-in exploit benefit for A, no third-party retaliation or future instrumental dependence, and unchanged protection across role-reversal and self-modification.",
   "project_method_only": "No experiments/simulations conducted. Proposed mechanism matrix and future ethical reversible test conditions stored separately; not scientifically validated.",
@@ -281,6 +287,42 @@
       "canonical_key": "doi:10.1038/s41562-025-02196-4",
       "read_scope": "Original publisher/author HTML where available; otherwise original abstract/index. NOT all publisher PDFs fully read.",
       "global_repo_first_discovery": "UNVERIFIED"
+    },
+    {
+      "year": 2008,
+      "authors": "R. A. Johnstone; R. Bshary",
+      "title": "Mutualism, market effects and partner control",
+      "doi": "10.1111/j.1420-9101.2008.01505.x",
+      "primary": "https://onlinelibrary.wiley.com/doi/full/10.1111/j.1420-9101.2008.01505.x",
+      "metadata": "https://pubmed.ncbi.nlm.nih.gov/18312320/",
+      "design": "Evolutionary/game-theoretic model of asymmetric exploiter-victim encounters; partner control over interaction duration; replacement search rates vary with relative market abundance.",
+      "result": "The model shows that partner-replacement market conditions and the victim's control over interaction duration jointly affect equilibrium exploitation. The abstract reports reduced exploitation as relative victim abundance falls; however, the Results/Discussion text later describes different directional effects under relative exploiter abundance and contains terminology/sign inconsistencies between abundance labels and encounter-rate notation. Therefore the robust inference retained here is conditional market sensitivity, not a single unqualified monotonic abundance rule. The paper also shows that sufficiently strong exploiter control over interaction duration can shift the relationship into net-costly exploitation/parasitism.",
+      "counter": "The paper is a game-theoretic model, not an intrinsic-motivation experiment. Its abstract and body contain abundance-direction/label inconsistencies that must be resolved from the equations and figures before encoding a directional prediction. Exit leverage depends on replacement costs and control over interaction duration; it does not demonstrate protection when exit is unavailable.",
+      "mechanism": "CREDIBLE_EXIT_AND_REPLACEMENT_MARKET_COST",
+      "strength": "THEORETICAL_CONDITIONAL_POSITIVE",
+      "full_text": "Original Wiley publisher full text/abstract; PubMed metadata cross-check",
+      "id": "C10-14",
+      "canonical_key": "doi:10.1111/j.1420-9101.2008.01505.x",
+      "read_scope": "Original Wiley full text inspected, including abstract, model assumptions, Results and Discussion. A material ambiguity was detected: abstract lines 85-86 describe declining victim abundance as reducing exploitation, while Results/Discussion lines 194-199 and 234-239 discuss abundance effects using potentially inconsistent role/ratio descriptions. No directional market effect is treated as settled pending equation/figure re-derivation. No independent replication claimed.",
+      "global_repo_first_discovery": "UNVERIFIED"
+    },
+    {
+      "year": 2021,
+      "authors": "Chen Shen; Marko Jusup; Lei Shi; Zhen Wang; Matjaž Perc; Petter Holme",
+      "title": "Exit rights open complex pathways to cooperation",
+      "doi": "10.1098/rsif.2020.0777",
+      "primary": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879764/",
+      "metadata": "https://pubmed.ncbi.nlm.nih.gov/33435841/",
+      "design": "Evolutionary game-theoretic model of cooperators, defectors and exiters; compares well-mixed and networked populations with iteration, reputation and varying exit payoff.",
+      "result": "Exit can support cooperation in well-mixed populations when iteration or reputation is added; in networked populations outcomes vary and can include cyclic coexistence, oscillations, exiter extinction and defector dominance.",
+      "counter": "Exit rights are not universally cooperation-promoting; topology, payoff and interaction dynamics matter. Model does not establish intrinsic protection by a dominant actor.",
+      "mechanism": "TOPOLOGY_AND_REPUTATION_DEPENDENT_EXIT_DYNAMICS",
+      "strength": "THEORETICAL_MIXED_CONDITIONAL",
+      "full_text": "Original Royal Society open full text via PMC; PubMed record cross-check",
+      "id": "C10-16",
+      "canonical_key": "doi:10.1098/rsif.2020.0777",
+      "read_scope": "Original open full text and PubMed metadata inspected; no independent replication claimed.",
+      "global_repo_first_discovery": "UNVERIFIED"
     }
   ],
   "source_verification_errata": [
@@ -295,6 +337,37 @@
     {
       "id": "C10-08",
       "reason": "Constrain inference to experimental elicitation of group support rather than claim all affected receivers had an independent veto"
+    },
+    {
+      "id": "C10-14_to_C10-16",
+      "reason": "Added three primary-source records after checking original Wiley, PLOS ONE and Royal Society/PMC full-text or publisher pages and PubMed metadata. Exact DOI-key duplicate check passed within Cycle-10 JSON. Global repository-wide first-discovery remains unverified; literature saturation remains unverified."
+    },
+    {
+      "id": "C10-COUNT-2026-12-09",
+      "reason": "Corrected stale provisional_union_if_no_collision from 204 to 207: 191 prior-cycle keys + 16 current Cycle-10 records. This is arithmetic only; cross-cycle DOI collision audit remains unverified, so 207 is not asserted as a deduplicated global total."
+    },
+    {
+      "id": "C10-14-DIRECTIONAL-AMBIGUITY",
+      "reason": "Primary-source re-read found conflicting abundance-direction wording between the abstract and Results/Discussion. Rewrote the record to preserve only the robust conditional market-sensitivity conclusion and mark directional prediction UNKNOWN pending equation/figure re-derivation."
+    },
+    {
+      "id": "C10-15-DESIGN-DETAILS",
+      "reason": "Expanded the source record with the exact participant count (167), repeated-game/replacement schedule, 13/29 extortioner classification, and reported 45% unilateral replacement-use rate from the original PLOS ONE full text."
+    },
+    {
+      "id": "C10-15-CROSS-CYCLE-DUPLICATE",
+      "reason": "Exact DOI and title search across all 12 Cycle-01–12 source files found that C10-15 duplicates EI-C01-18. Removed the duplicate publication from Cycle-10 counted records, preserved a provenance cross-reference, and expanded the canonical Cycle-01 record with the newly checked experimental details. No evidence record was discarded."
+    }
+  ],
+  "cross_cycle_references": [
+    {
+      "id": "C10-15",
+      "duplicate_of": "EI-C01-18",
+      "doi": "10.1371/journal.pone.0163867",
+      "status": "CROSS_CYCLE_DUPLICATE_NOT_COUNTED",
+      "reason": "Exact DOI and exact title match to the pre-existing Cycle-01 source record. Expanded experimental design/results/limitations are now stored in EI-C01-18; preserve this Cycle-10 cross-reference for provenance without counting the same publication twice.",
+      "original_source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0163867",
+      "metadata_source": "https://pubmed.ncbi.nlm.nih.gov/27701427/"
     }
   ]
 }
