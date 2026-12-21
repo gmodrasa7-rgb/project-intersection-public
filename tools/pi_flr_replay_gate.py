@@ -114,6 +114,9 @@ DIRECT_PATH_CHECKS[".github/workflows/ivs0r-benchmark-validity-profile.yml"] = (
 DIRECT_PATH_CHECKS["protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"] = ("LANGUAGE", "NAV_LINKS", "IVS0R_PROFILE")
 DIRECT_PATH_CHECKS["tools/ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 DIRECT_PATH_CHECKS["tests/test_ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
+# Constitution version archive: exact paths only.
+for _p in ('constitution/versions/README.md', 'constitution/versions/v0.5.md', 'constitution/versions/v0.6.md'):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
 
 
 class ReplayError(ValueError):

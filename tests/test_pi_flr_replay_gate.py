@@ -284,6 +284,15 @@ class ReplayGateTests(unittest.TestCase):
             self.assertIn("NAV_LINKS",plan["check_ids"],path)
             self.assertEqual(plan["unmapped_material_paths"],[],path)
 
+    def test_constitution_archive_listed_paths_replay_language_and_nav_checks(self):
+        for path in ('constitution/versions/README.md',
+                     'constitution/versions/v0.5.md',
+                     'constitution/versions/v0.6.md'):
+            plan=rg.planned_replay(self.data,[path])
+            self.assertIn("LANGUAGE",plan["check_ids"],path)
+            self.assertIn("NAV_LINKS",plan["check_ids"],path)
+            self.assertEqual(plan["unmapped_material_paths"],[],path)
+
     def test_ivs0r_listed_paths_replay_profile_checks(self):
         for path in (".github/workflows/ivs0r-benchmark-validity-profile.yml",
                      "protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md",

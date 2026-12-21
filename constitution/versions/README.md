@@ -1,4 +1,4 @@
-# 헌법 버전 아카이브 / Constitution Version Archive
+# Constitution Version Archive
 **Repository:** Project Intersection (public)
 **Path:** `constitution/versions/`
 **Policy:** Append-only historical snapshots. Never overwrite a released version file.
