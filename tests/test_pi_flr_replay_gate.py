@@ -285,8 +285,8 @@ class ReplayGateTests(unittest.TestCase):
             self.assertEqual(plan["unmapped_material_paths"],[],path)
 
     def test_icm_constitution_listed_paths_replay_language_and_nav_checks(self):
-        for path in ('research/ICM_GLOBAL_RESOURCE_AND_DYNAMIC_REWARD_CONSTITUTION_v1_0_KO.md',
-                     'research/ICM_WEB_PRIOR_ART_AND_REMEDIATION_ADDENDUM_v1_1_KO.md'):
+        for path in ('research/ICM_GLOBAL_RESOURCE_AND_DYNAMIC_REWARD_CONSTITUTION_v1_0.md',
+                     'research/ICM_WEB_PRIOR_ART_AND_REMEDIATION_ADDENDUM_v1_1.md'):
             plan=rg.planned_replay(self.data,[path])
             self.assertIn("LANGUAGE",plan["check_ids"],path)
             self.assertIn("NAV_LINKS",plan["check_ids"],path)
