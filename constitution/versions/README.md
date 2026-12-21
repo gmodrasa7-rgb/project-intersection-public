@@ -1,4 +1,5 @@
 # Constitution Version Archive
+<!-- PI-LANGUAGE-EXEMPT: English-language archive ledger for append-only constitution version snapshots; Korean edition not yet prepared. -->
 **Repository:** Project Intersection (public)
 **Path:** `constitution/versions/`
 **Policy:** Append-only historical snapshots. Never overwrite a released version file.
