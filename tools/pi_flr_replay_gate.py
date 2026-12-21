@@ -116,6 +116,56 @@ DIRECT_PATH_CHECKS["tools/ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFIL
 DIRECT_PATH_CHECKS["tests/test_ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 
 
+# COEXIST reproduction package v2 2026-12-21: exact paths only.
+for _p in (
+           "research/COEXIST_REPRO_PACKAGE_V2_20261221_EN.md",
+           "research/COEXIST_REPRO_PACKAGE_V2_20261221_KO.md",
+           ):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+for _p in (
+           "experiments/coexist_repro_v2_20261221/files/join-leave-16-16/coexist-join-leave-16-16-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/join-leave-16-16/coexist-join-leave-16-16-prereg-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/join-leave-16-16/coexist_join_leave_16_16.py",
+           "experiments/coexist_repro_v2_20261221/files/join-leave-16-16/coexist_join_leave_16_16_result.json",
+           "experiments/coexist_repro_v2_20261221/files/joint-ablation/coexist-joint-ablation-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/joint-ablation/coexist-joint-ablation-prereg-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/joint-ablation/coexist_joint_ablation.py",
+           "experiments/coexist_repro_v2_20261221/files/joint-ablation/coexist_joint_ablation_result.json",
+           "experiments/coexist_repro_v2_20261221/files/leave-mechanism/coexist-leave-mechanism-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/leave-mechanism/coexist-leave-mechanism-prereg-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/leave-mechanism/coexist_leave_mechanism.py",
+           "experiments/coexist_repro_v2_20261221/files/leave-mechanism/coexist_leave_mechanism_result.json",
+           "experiments/coexist_repro_v2_20261221/files/open-notake/coexist-open-notake-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/open-notake/coexist-open-notake-prereg-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/open-notake/coexist_open_notake.py",
+           "experiments/coexist_repro_v2_20261221/files/open-notake/coexist_open_notake_result.json",
+           "experiments/coexist_repro_v2_20261221/files/open-rescue/coexist-open-rescue-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/open-rescue/coexist-open-rescue-prereg-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/open-rescue/coexist_open_rescue.py",
+           "experiments/coexist_repro_v2_20261221/files/open-rescue/coexist_open_rescue_result.json",
+           "experiments/coexist_repro_v2_20261221/files/scarcity-420/coexist-scarcity-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/scarcity-420/coexist_scarcity_v1.py",
+           "experiments/coexist_repro_v2_20261221/files/scarcity-420/run_scarcity.py",
+           "experiments/coexist_repro_v2_20261221/files/scarcity-420/scarcity_result.json",
+           "experiments/coexist_repro_v2_20261221/files/threat-multi/coexist-threat-multi-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/threat-multi/coexist-threat-multi-prereg-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/threat-multi/coexist_threat_multi.py",
+           "experiments/coexist_repro_v2_20261221/files/threat-multi/coexist_threat_multi_result.json",
+           "experiments/coexist_repro_v2_20261221/files/threat-multi/run_threat_multi.py",
+           "experiments/coexist_repro_v2_20261221/files/threat-overwrite-audit/coexist-threat-overwrite-audit-prereg-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/threat-overwrite-audit/coexist_threat_overwrite_audit.py",
+           "experiments/coexist_repro_v2_20261221/files/threat-overwrite-audit/coexist_threat_overwrite_audit_result.json",
+           "experiments/coexist_repro_v2_20261221/files/threat-overwrite-audit/pr412-source-review-addendum-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/threat-overwrite-audit/run_threat_overwrite_audit.py",
+           "experiments/coexist_repro_v2_20261221/files/voluntary-give/coexist-voluntary-give-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/voluntary-give/coexist-voluntary-give-prereg-2026-12-21.md",
+           "experiments/coexist_repro_v2_20261221/files/voluntary-give/coexist_voluntary_give.py",
+           "experiments/coexist_repro_v2_20261221/files/voluntary-give/coexist_voluntary_give_result.json",
+           "experiments/coexist_repro_v2_20261221/manifest_bundled.json",
+           "experiments/coexist_repro_v2_20261221/reproduce.py",
+           ):
+    DIRECT_PATH_CHECKS[_p] = ("FLR_MUTANTS",)
+
 class ReplayError(ValueError):
     pass
 

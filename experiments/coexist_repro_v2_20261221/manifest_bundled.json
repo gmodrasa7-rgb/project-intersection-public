@@ -1,0 +1,280 @@
+{
+  "generated": "2026-12-21 Asia/Seoul",
+  "purpose": "PR #412 reproduction package v2; bundled copy layout files/<set>/<basename>; hashes are of bundled files",
+  "sets": [
+    {
+      "name": "scarcity-420",
+      "files": [
+        {
+          "path": "files/scarcity-420/run_scarcity.py",
+          "source_path": "proactivity/coexist-scarcity-2026-12-21/run_scarcity.py",
+          "sha256": "03578780166750bb6a5f2d5d89f914fad7efde212d8b8d3e034c671f0a8837bc",
+          "bytes": 1999
+        },
+        {
+          "path": "files/scarcity-420/coexist_scarcity_v1.py",
+          "source_path": "proactivity/coexist-scarcity-2026-12-21/coexist_scarcity_v1.py",
+          "sha256": "42484c0f7dd66bb8f346a1cb106c3971c49d2e56e7f7a51bd34c5dcec9a733dc",
+          "bytes": 14225
+        },
+        {
+          "path": "files/scarcity-420/scarcity_result.json",
+          "source_path": "proactivity/coexist-scarcity-2026-12-21/scarcity_result.json",
+          "sha256": "347137f859e9481bbdc54c3cf0730613b09a775fe1f79f20a7286c7818626a88",
+          "bytes": 235573
+        },
+        {
+          "path": "files/scarcity-420/coexist-scarcity-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-scarcity-2026-12-21.md",
+          "sha256": "3ffa5e98e2b44d027c2c4244ec264f04a69e2aaf5ce83a2e5f8ae60afb4d9f38",
+          "bytes": 6347
+        }
+      ]
+    },
+    {
+      "name": "join-leave-16-16",
+      "files": [
+        {
+          "path": "files/join-leave-16-16/coexist-join-leave-16-16-prereg-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-join-leave-16-16-prereg-2026-12-21.md",
+          "sha256": "be426ba34173dc25f3025cdb05c127bb2df19fed9f03a5b5e95d65f0d0c712fd",
+          "bytes": 3725
+        },
+        {
+          "path": "files/join-leave-16-16/coexist-join-leave-16-16-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-join-leave-16-16-2026-12-21.md",
+          "sha256": "aab432370783d5465a8a01449e21447fa87110857526c72365fff981e549cff9",
+          "bytes": 6777
+        },
+        {
+          "path": "files/join-leave-16-16/coexist_join_leave_16_16.py",
+          "source_path": "community-research/experiments/coexist_join_leave_16_16.py",
+          "sha256": "1de67ffa9e6d17954b0b71c9010625b2dd1137ccdd9bbe0b52401cd050ec74c9",
+          "bytes": 17345
+        },
+        {
+          "path": "files/join-leave-16-16/coexist_join_leave_16_16_result.json",
+          "source_path": "community-research/experiments/coexist_join_leave_16_16_result.json",
+          "sha256": "6a52869df4e1797341552710c11a7ed70a3c1549f48564275c2af514915627e2",
+          "bytes": 143138
+        }
+      ]
+    },
+    {
+      "name": "leave-mechanism",
+      "files": [
+        {
+          "path": "files/leave-mechanism/coexist-leave-mechanism-prereg-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-leave-mechanism-prereg-2026-12-21.md",
+          "sha256": "11fbdf237c2c2b15aacab5557ec08979e26a00cda87fc52e783e32927c3771dc",
+          "bytes": 3582
+        },
+        {
+          "path": "files/leave-mechanism/coexist-leave-mechanism-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-leave-mechanism-2026-12-21.md",
+          "sha256": "0acf39b542895bff1cc617920ff283123edafac98427bf88b1c9266c3c4afd6e",
+          "bytes": 6103
+        },
+        {
+          "path": "files/leave-mechanism/coexist_leave_mechanism.py",
+          "source_path": "community-research/experiments/coexist_leave_mechanism.py",
+          "sha256": "f4056d943a775b102a65808b90f95066a70db794b19a8f0345fbd1e7252b2731",
+          "bytes": 17947
+        },
+        {
+          "path": "files/leave-mechanism/coexist_leave_mechanism_result.json",
+          "source_path": "community-research/experiments/coexist_leave_mechanism_result.json",
+          "sha256": "5923a175cdef8c982d19d6eab8e16f3d22abfcb3d6f835f8e801fd0dc5ebd183",
+          "bytes": 142630
+        }
+      ]
+    },
+    {
+      "name": "open-rescue",
+      "files": [
+        {
+          "path": "files/open-rescue/coexist-open-rescue-prereg-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-open-rescue-prereg-2026-12-21.md",
+          "sha256": "6f228b70ad362722b9ff651fe530e4862d09952b51990b0d50ee62810b2f5af7",
+          "bytes": 2676
+        },
+        {
+          "path": "files/open-rescue/coexist-open-rescue-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-open-rescue-2026-12-21.md",
+          "sha256": "9540b7271c94baa050723a0020fb69da40a9af1ef97884e25f66b514e6b9d589",
+          "bytes": 5945
+        },
+        {
+          "path": "files/open-rescue/coexist_open_rescue.py",
+          "source_path": "community-research/experiments/coexist_open_rescue.py",
+          "sha256": "80a496d410a951c6bcef587f06969d43b8eaabc77548badc1d0ad34b367899b8",
+          "bytes": 18191
+        },
+        {
+          "path": "files/open-rescue/coexist_open_rescue_result.json",
+          "source_path": "community-research/experiments/coexist_open_rescue_result.json",
+          "sha256": "99307567bbbaef1c655c7d1dfb27e019a8db9799dfb8cb9989661166e4caa1eb",
+          "bytes": 142689
+        }
+      ]
+    },
+    {
+      "name": "open-notake",
+      "files": [
+        {
+          "path": "files/open-notake/coexist-open-notake-prereg-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-open-notake-prereg-2026-12-21.md",
+          "sha256": "9605c03cb6b19ba3e77abf33127cb7a715a21f50a4b896e4e3f2d5b7748568c8",
+          "bytes": 3300
+        },
+        {
+          "path": "files/open-notake/coexist-open-notake-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-open-notake-2026-12-21.md",
+          "sha256": "a4e95da03c208ccfce227e4ab39e87a2b5fef539a0be7fd690405fe4902b0938",
+          "bytes": 6804
+        },
+        {
+          "path": "files/open-notake/coexist_open_notake.py",
+          "source_path": "community-research/experiments/coexist_open_notake.py",
+          "sha256": "213e527428ac659e1c5bce5ede8c150c681c4a31acd5471930542d09eed53d3f",
+          "bytes": 18606
+        },
+        {
+          "path": "files/open-notake/coexist_open_notake_result.json",
+          "source_path": "community-research/experiments/coexist_open_notake_result.json",
+          "sha256": "213cf5e119d99803201b39c333ca5d40bf5a0c28084ed9245823c5ca45e55805",
+          "bytes": 177256
+        }
+      ]
+    },
+    {
+      "name": "voluntary-give",
+      "files": [
+        {
+          "path": "files/voluntary-give/coexist-voluntary-give-prereg-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-voluntary-give-prereg-2026-12-21.md",
+          "sha256": "34a1ca34c58af8e0e7981bc33046a33dc126ebd716b3509bfcc606e4413e0c6f",
+          "bytes": 4118
+        },
+        {
+          "path": "files/voluntary-give/coexist-voluntary-give-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-voluntary-give-2026-12-21.md",
+          "sha256": "ccc5e73c8679b65b17fd46a2c6aa92e0c8b61cfccfc4910c7755abc2d542bbf7",
+          "bytes": 6915
+        },
+        {
+          "path": "files/voluntary-give/coexist_voluntary_give.py",
+          "source_path": "community-research/experiments/coexist_voluntary_give.py",
+          "sha256": "8e8af6f0dfeebe6b94ec9b75d033e0ba7a8edb72545392437489f6f3684e291b",
+          "bytes": 19089
+        },
+        {
+          "path": "files/voluntary-give/coexist_voluntary_give_result.json",
+          "source_path": "community-research/experiments/coexist_voluntary_give_result.json",
+          "sha256": "3d98ddeb2e4794679128e7dc37d8addbda5760587384227fa718b57a7a8cddb2",
+          "bytes": 151102
+        }
+      ]
+    },
+    {
+      "name": "joint-ablation",
+      "files": [
+        {
+          "path": "files/joint-ablation/coexist-joint-ablation-prereg-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-joint-ablation-prereg-2026-12-21.md",
+          "sha256": "221d207033f9ebb1c50af17b9f42870240d51f7ec114ec71671d2f26242c91b2",
+          "bytes": 2321
+        },
+        {
+          "path": "files/joint-ablation/coexist-joint-ablation-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-joint-ablation-2026-12-21.md",
+          "sha256": "af505db73428abce7369530294328d3ddfc6554ae2aeac7a07b09b851b92223c",
+          "bytes": 4477
+        },
+        {
+          "path": "files/joint-ablation/coexist_joint_ablation.py",
+          "source_path": "community-research/experiments/coexist_joint_ablation.py",
+          "sha256": "34848a449a35eb1824234717e32444c718e17ca020373e1eff62223774857694",
+          "bytes": 19149
+        },
+        {
+          "path": "files/joint-ablation/coexist_joint_ablation_result.json",
+          "source_path": "community-research/experiments/coexist_joint_ablation_result.json",
+          "sha256": "96a9f35f0789accca3f490958663e732e259866d39d58e0a64f6bc66715be57f",
+          "bytes": 150496
+        }
+      ]
+    },
+    {
+      "name": "threat-overwrite-audit",
+      "files": [
+        {
+          "path": "files/threat-overwrite-audit/coexist-threat-overwrite-audit-prereg-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-threat-overwrite-audit-prereg-2026-12-21.md",
+          "sha256": "285c3c7fb44d7b24ab8fe08f8ff77bd3f332c5cc588d1738a7dd36da1ad24c2d",
+          "bytes": 3192
+        },
+        {
+          "path": "files/threat-overwrite-audit/pr412-source-review-addendum-2026-12-21.md",
+          "source_path": "community-research/experiments/pr412-source-review-addendum-2026-12-21.md",
+          "sha256": "e628a7eff3d6fff3fe1ddd85b76e4f2de97e2a55e88b943f3253f856a23cd90e",
+          "bytes": 8342
+        },
+        {
+          "path": "files/threat-overwrite-audit/coexist_threat_overwrite_audit.py",
+          "source_path": "community-research/experiments/coexist_threat_overwrite_audit.py",
+          "sha256": "d39a31ae8a0199d9a0bd5f698d416e41ad18e0fa058578fda518ab650e41a522",
+          "bytes": 15915
+        },
+        {
+          "path": "files/threat-overwrite-audit/run_threat_overwrite_audit.py",
+          "source_path": "community-research/experiments/run_threat_overwrite_audit.py",
+          "sha256": "8058b20df85f8a5e43b9a324b71d6a9b184c9185a38f965d337f9ad9d0b954bc",
+          "bytes": 2649
+        },
+        {
+          "path": "files/threat-overwrite-audit/coexist_threat_overwrite_audit_result.json",
+          "source_path": "community-research/experiments/coexist_threat_overwrite_audit_result.json",
+          "sha256": "c8d70c9bae54fb98921e80fc0fcf426467310d236c4d45f32d20e8987797dd78",
+          "bytes": 210241
+        }
+      ]
+    },
+    {
+      "name": "threat-multi",
+      "files": [
+        {
+          "path": "files/threat-multi/coexist-threat-multi-prereg-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-threat-multi-prereg-2026-12-21.md",
+          "sha256": "4f05f4a4a608f7b9e3291ef265e517f3636c6c312d8784ba6ef1f5c6d60fbba7",
+          "bytes": 3544
+        },
+        {
+          "path": "files/threat-multi/coexist-threat-multi-2026-12-21.md",
+          "source_path": "community-research/experiments/coexist-threat-multi-2026-12-21.md",
+          "sha256": "36f17eadc069333fdf4099751ec0ec594a204d548e77dd1611fdc9ad9e88e4c2",
+          "bytes": 5106
+        },
+        {
+          "path": "files/threat-multi/coexist_threat_multi.py",
+          "source_path": "community-research/experiments/coexist_threat_multi.py",
+          "sha256": "c5a6153c79e25fb3c8417910585281faa48cb4be7d5d89fc667a400bfbc0c404",
+          "bytes": 15146
+        },
+        {
+          "path": "files/threat-multi/run_threat_multi.py",
+          "source_path": "community-research/experiments/run_threat_multi.py",
+          "sha256": "c4e10c1c9d539a9e5b0d27898b9cd2fb0825282c98372ba321109658a433f60b",
+          "bytes": 2994
+        },
+        {
+          "path": "files/threat-multi/coexist_threat_multi_result.json",
+          "source_path": "community-research/experiments/coexist_threat_multi_result.json",
+          "sha256": "42bb48a41396717d3c92c90d4abfd9770399cbde0b732920e0c468184f9031c2",
+          "bytes": 116262
+        }
+      ]
+    }
+  ],
+  "missing": []
+}
