@@ -23,5 +23,5 @@
 
 ## Current limitations
 - v0.5 and v0.6 are conversation-derived drafts, not ratified law.
-- v0.6's preamble is new; the v0.5 clause body is referenced as its inherited body. A future fully consolidated release should copy the entire inherited article text into the new snapshot and verify it byte-for-byte against v0.5.
+- v0.6 includes its own complete preamble and a full copy of the v0.5 article body. The v0.5 file remains separately preserved. The v0.6 body is a conversation-derived transcription, not a byte-exact export of a prior chat artifact.
 - No independent legal review, operational simulation or external replication is certified by this archive entry.
