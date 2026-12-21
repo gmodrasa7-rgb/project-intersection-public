@@ -115,6 +115,15 @@ DIRECT_PATH_CHECKS["protocols/IVS0R_BENCHMARK_VALIDITY_PROFILE.md"] = ("LANGUAGE
 DIRECT_PATH_CHECKS["tools/ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 DIRECT_PATH_CHECKS["tests/test_ivs0r_benchmark_validity_profile.py"] = ("IVS0R_PROFILE", "FLR_MUTANTS")
 
+# COEXIST verification bundle 2026-12-21: exact paths only.
+for _p in ("research/COEXIST_VERIFICATION_BUNDLE_20261221_EN.md",
+           "research/COEXIST_VERIFICATION_BUNDLE_20261221_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+for _p in ("experiments/coexist_verify_20261221/coexist_pax03_voluntary_rescue.py",
+           "experiments/coexist_verify_20261221/sandbox_v9c_solved.py",
+           "experiments/coexist_verify_20261221/coexist_scarcity_v1.py",
+           "experiments/coexist_verify_20261221/coexist_ablation_v3.py"):
+    DIRECT_PATH_CHECKS[_p] = ("FLR_MUTANTS",)
 
 class ReplayError(ValueError):
     pass
