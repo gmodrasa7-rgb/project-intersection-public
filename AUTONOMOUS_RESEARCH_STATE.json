@@ -4,8 +4,8 @@
   "public_repository": "gmodrasa7-rgb/project-intersection-public",
   "canonical_boundary": "Public continuation pointer only; source artifacts and commit history outrank this state file.",
   "recovery_entrypoint": "AUTONOMOUS_RESEARCH_LOOP.md",
-  "current_public_head": "8cac82e48c37848b596221e80c1be08e8f870dff",
-  "updated_at": "2026-12-20T19:25:38+09:00",
+  "current_public_head": "b873260609717495ee24cdb48216b44db89d4e31",
+  "updated_at": "2026-12-21T18:18:02+09:00",
   "execution_policy": {
     "atomic_material_delta_per_run": 1,
     "require_prior_art_gate": true,
