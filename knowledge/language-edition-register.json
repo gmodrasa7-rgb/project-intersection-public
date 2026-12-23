@@ -738,9 +738,9 @@
     }
   ],
   "metrics": {
-    "markdown_total": 275,
+    "markdown_total": 277,
     "filename_classes": {
-      "UNMARKED_LANGUAGE_UNVERIFIED": 47,
+      "UNMARKED_LANGUAGE_UNVERIFIED": 49,
       "LEGACY_MIXED_READER_ENTRY": 2,
       "KO_SUFFIX_UNVERIFIED": 126,
       "ORDERED_BILINGUAL_FOUNDER_OR_GOVERNANCE": 2,
@@ -1849,6 +1849,12 @@
       "content_equivalence": "NOT_REVIEWED"
     },
     {
+      "path": "research/ICM_GLOBAL_RESOURCE_AND_DYNAMIC_REWARD_CONSTITUTION_v1_0.md",
+      "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
+      "counterpart_path": null,
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
       "path": "research/ICM_INDEPENDENT_CHOICE_AUDIT_2026-10-13_EN.md",
       "filename_class": "EN_SUFFIX_UNVERIFIED",
       "counterpart_path": "research/ICM_INDEPENDENT_CHOICE_AUDIT_2026-10-13_KO.md",
@@ -1858,6 +1864,12 @@
       "path": "research/ICM_INDEPENDENT_CHOICE_AUDIT_2026-10-13_KO.md",
       "filename_class": "KO_SUFFIX_UNVERIFIED",
       "counterpart_path": "research/ICM_INDEPENDENT_CHOICE_AUDIT_2026-10-13_EN.md",
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "research/ICM_WEB_PRIOR_ART_AND_REMEDIATION_ADDENDUM_v1_1.md",
+      "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
+      "counterpart_path": null,
       "content_equivalence": "NOT_REVIEWED"
     },
     {
@@ -3028,6 +3040,18 @@
       "new_edition_pairs": 1,
       "scope": "Register IDI EN/KO research proposition pair; hypotheses NOT_RUN, meaning unverified.",
       "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "validation": "INVENTORY_REGISTRATION_ONLY"
+    },
+    {
+      "date": "2026-12-21",
+      "event": "ICM_GLOBAL_RESOURCE_CONSTITUTION_INVENTORY_ENTRY",
+      "new_documents": [
+        "research/ICM_GLOBAL_RESOURCE_AND_DYNAMIC_REWARD_CONSTITUTION_v1_0.md",
+        "research/ICM_WEB_PRIOR_ART_AND_REMEDIATION_ADDENDUM_v1_1.md"
+      ],
+      "new_edition_pairs": 0,
+      "scope": "Register two Korean ICM constitution documents; no English counterpart or semantic review is claimed.",
+      "meaning_review_status": "NOT_REVIEWED",
       "validation": "INVENTORY_REGISTRATION_ONLY"
     }
   ],
