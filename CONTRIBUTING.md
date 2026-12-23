@@ -21,6 +21,8 @@ This priority is a research-integrity and operations rule, **not** a claim that 
 
 Prioritize independent checks, stronger prior art, counterexamples, reproduction failures, and corrections to evidence boundaries. Preserve the project's human research originator, upstream scholars, rights holders, assisting AI systems, and affected parties as **distinct** roles; refer to the [contributor-continuity policy](TECHNOLOGY_PROGRESS_CONTRIBUTOR_CONTINUITY_EN_KO.md).
 
+Apply the evidence-bounded [AI contribution ledger (English)](AI_CONTRIBUTION_LEDGER_EN.md) · [한국어 원장](AI_CONTRIBUTION_LEDGER_KO.md) for model-specific attribution. A model mention or session record alone is not proof of a contribution; missing commit metadata is not proof of no contribution.
+
 Useful contributions include: (1) independent reruns, (2) independently developed implementations, (3) contradiction or reproducibility reports, (4) stronger prior art narrowing claimed novelty, (5) traceable historical/empirical evidence with identification limits, and (6) negative results that change claim status.
 
 ### 2. Language publication rule
