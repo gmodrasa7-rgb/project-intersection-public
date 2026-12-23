@@ -121,6 +121,11 @@ for _p in ("research/LLM_STRUCTURAL_LIMITATIONS_MAPPING_EN.md",
     DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
 
 
+# Interaction-Defined Individuality narrative pair: exact paths only.
+for _p in ("research/INTERACTION_DEFINED_INDIVIDUALITY_EN.md",
+           "research/INTERACTION_DEFINED_INDIVIDUALITY_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+
 class ReplayError(ValueError):
     pass
 
