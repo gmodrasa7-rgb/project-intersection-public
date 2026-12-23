@@ -738,9 +738,9 @@
     }
   ],
   "metrics": {
-    "markdown_total": 277,
+    "markdown_total": 280,
     "filename_classes": {
-      "UNMARKED_LANGUAGE_UNVERIFIED": 49,
+      "UNMARKED_LANGUAGE_UNVERIFIED": 52,
       "LEGACY_MIXED_READER_ENTRY": 2,
       "KO_SUFFIX_UNVERIFIED": 126,
       "ORDERED_BILINGUAL_FOUNDER_OR_GOVERNANCE": 2,
@@ -1138,6 +1138,24 @@
     {
       "path": "capability_lab/RESULT_FORMAL_LOGIC_2026-10-11_KO.md",
       "filename_class": "KO_SUFFIX_UNVERIFIED",
+      "counterpart_path": null,
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "constitution/versions/README.md",
+      "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
+      "counterpart_path": null,
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "constitution/versions/v0.5.md",
+      "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
+      "counterpart_path": null,
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "constitution/versions/v0.6.md",
+      "filename_class": "UNMARKED_LANGUAGE_UNVERIFIED",
       "counterpart_path": null,
       "content_equivalence": "NOT_REVIEWED"
     },
@@ -3051,6 +3069,19 @@
       ],
       "new_edition_pairs": 0,
       "scope": "Register two Korean ICM constitution documents; no English counterpart or semantic review is claimed.",
+      "meaning_review_status": "NOT_REVIEWED",
+      "validation": "INVENTORY_REGISTRATION_ONLY"
+    },
+    {
+      "date": "2026-12-21",
+      "event": "CONSTITUTION_VERSION_ARCHIVE_INVENTORY_ENTRY",
+      "new_documents": [
+        "constitution/versions/README.md",
+        "constitution/versions/v0.5.md",
+        "constitution/versions/v0.6.md"
+      ],
+      "new_edition_pairs": 0,
+      "scope": "Register constitution version archive snapshots; no counterpart or semantic review is claimed.",
       "meaning_review_status": "NOT_REVIEWED",
       "validation": "INVENTORY_REGISTRATION_ONLY"
     }
