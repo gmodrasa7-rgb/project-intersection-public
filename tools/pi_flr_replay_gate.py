@@ -125,6 +125,9 @@ for _p in ("research/LLM_STRUCTURAL_LIMITATIONS_MAPPING_EN.md",
 for _p in ("research/INTERACTION_DEFINED_INDIVIDUALITY_EN.md",
            "research/INTERACTION_DEFINED_INDIVIDUALITY_KO.md"):
     DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+# ICM global resource constitution documents: exact paths only.
+for _p in ('research/ICM_GLOBAL_RESOURCE_AND_DYNAMIC_REWARD_CONSTITUTION_v1_0.md', 'research/ICM_WEB_PRIOR_ART_AND_REMEDIATION_ADDENDUM_v1_1.md'):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
 
 class ReplayError(ValueError):
     pass
