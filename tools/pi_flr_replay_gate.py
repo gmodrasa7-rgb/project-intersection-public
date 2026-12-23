@@ -131,6 +131,15 @@ for _p in ('research/ICM_GLOBAL_RESOURCE_AND_DYNAMIC_REWARD_CONSTITUTION_v1_0.md
 # Constitution version archive: exact paths only.
 for _p in ('constitution/versions/README.md', 'constitution/versions/v0.5.md', 'constitution/versions/v0.6.md'):
     DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+# COEXIST verification bundle 2026-12-21: exact paths only.
+for _p in ("research/COEXIST_VERIFICATION_BUNDLE_20261221_EN.md",
+           "research/COEXIST_VERIFICATION_BUNDLE_20261221_KO.md"):
+    DIRECT_PATH_CHECKS[_p] = ("LANGUAGE", "NAV_LINKS")
+for _p in ("experiments/coexist_verify_20261221/coexist_pax03_voluntary_rescue.py",
+           "experiments/coexist_verify_20261221/sandbox_v9c_solved.py",
+           "experiments/coexist_verify_20261221/coexist_scarcity_v1.py",
+           "experiments/coexist_verify_20261221/coexist_ablation_v3.py"):
+    DIRECT_PATH_CHECKS[_p] = ("FLR_MUTANTS",)
 
 class ReplayError(ValueError):
     pass
