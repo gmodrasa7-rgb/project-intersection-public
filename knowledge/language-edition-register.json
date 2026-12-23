@@ -697,6 +697,22 @@
         "Hypotheses H1-H3 are NOT_RUN; no empirical result is claimed.",
         "Prior-art survey not completed; novelty is not claimed."
       ]
+    },
+    {
+      "id": "PI-COEXIST-VERIFICATION-BUNDLE-20261221",
+      "original_1_english": "research/COEXIST_VERIFICATION_BUNDLE_20261221_EN.md",
+      "original_2_korean": "research/COEXIST_VERIFICATION_BUNDLE_20261221_KO.md",
+      "kind": "verification_bundle_draft_not_independently_reproduced",
+      "structural_pair_present": true,
+      "meaning_review_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "original_conception_language": "KO_HUMAN_RESEARCH_NOTE_AI_ASSISTED_DRAFTING",
+      "independent_review_receipt": null,
+      "one_sided_edit_exception": null,
+      "known_divergences": [
+        "Korean edition appendices contain full source reports; English edition summarizes them.",
+        "No independent bilingual semantic review.",
+        "Bundle is not independent reproduction or scientific validation."
+      ]
     }
   ],
   "legacy_priority_unresolved": [
@@ -738,13 +754,13 @@
     }
   ],
   "metrics": {
-    "markdown_total": 280,
+    "markdown_total": 282,
     "filename_classes": {
       "UNMARKED_LANGUAGE_UNVERIFIED": 52,
       "LEGACY_MIXED_READER_ENTRY": 2,
-      "KO_SUFFIX_UNVERIFIED": 126,
+      "KO_SUFFIX_UNVERIFIED": 127,
       "ORDERED_BILINGUAL_FOUNDER_OR_GOVERNANCE": 2,
-      "EN_SUFFIX_UNVERIFIED": 56,
+      "EN_SUFFIX_UNVERIFIED": 57,
       "COMBINED_NAMING_UNVERIFIED": 42
     },
     "meaning_verified_pairs": 0,
@@ -1756,6 +1772,18 @@
       "path": "research/CCPH_RESEARCH_ATLAS_KO.md",
       "filename_class": "KO_SUFFIX_UNVERIFIED",
       "counterpart_path": "research/CCPH_RESEARCH_ATLAS_EN.md",
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "research/COEXIST_VERIFICATION_BUNDLE_20261221_EN.md",
+      "filename_class": "EN_SUFFIX_UNVERIFIED",
+      "counterpart_path": "research/COEXIST_VERIFICATION_BUNDLE_20261221_KO.md",
+      "content_equivalence": "NOT_REVIEWED"
+    },
+    {
+      "path": "research/COEXIST_VERIFICATION_BUNDLE_20261221_KO.md",
+      "filename_class": "KO_SUFFIX_UNVERIFIED",
+      "counterpart_path": "research/COEXIST_VERIFICATION_BUNDLE_20261221_EN.md",
       "content_equivalence": "NOT_REVIEWED"
     },
     {
