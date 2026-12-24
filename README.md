@@ -120,7 +120,9 @@ Human history contains repeated exploitation and resistance associated with disp
 
 </details>
 
-**Full library:** [Prior-art policy](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [Contents](navigation/RESEARCH_TOC_EN.md) · [Historical and real-world cases](research/CCPH_RESEARCH_ATLAS_EN.md) · [Evidence ledger](research/PUBLIC_EVIDENCE_INDEX_EN.md) · [Funding](funding/FUNDER_START_HERE.md) · [Concepts](research/RESEARCH_OVERVIEW_EN.md) · [Attribution and rights](ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md).
+**Full library:** [Prior-art policy](PRIOR_ART_FIRST_RESEARCH_POLICY_EN_KO.md) · [Contents](navigation/RESEARCH_TOC_EN.md) · [Constitution draft archive](constitution/versions/README.md) · [Constitution lineage and terminology crosswalk](constitution/versions/README.md#relationship-to-the-ocp-nes-constitutional-draft) · [Historical and real-world cases](research/CCPH_RESEARCH_ATLAS_EN.md) · [Evidence ledger](research/PUBLIC_EVIDENCE_INDEX_EN.md) · [Funding](funding/FUNDER_START_HERE.md) · [Concepts](research/RESEARCH_OVERVIEW_EN.md) · [Attribution and rights](ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md).
+
+**Constitution status:** The archived v0.5/v0.6 texts are drafts, not a ratified or implemented constitution. The OCP-NES v4.0-DRAFT in AUREN-All is a separate specialized proposal, not a replacement or a confirmed direct successor.
 
 The original founding-purpose sections in English and Korean are retained without changes.
 
@@ -303,7 +305,9 @@ Project Intersection은 인간·현재 AI·미래 지능체를 포함한 서로 
 
 **제0 최우선 원칙 — 확장보다 재발 방지:** 새로운 주장을 승격하기 전 실패의 **발생 원인**·원출처·영향 당사자·언어의 의미를 검토한다. 되돌릴 수 있는 교정, **되돌릴** 경로, 동일 오류를 잡는 **회귀검사**를 갖춘다. 불확실하면 미검증이라 표시한다. [실패·교정 기록](FAILURE_REGRESSION_INDEX.md) · [기여·예방 규칙](CONTRIBUTING.md).
 
-**처음 읽을 자료:** [역사사례](research/CCPH_RESEARCH_ATLAS_KO.md) · [연구 질문](research/RESEARCH_OVERVIEW_KO.md) · [한국어 안내](navigation/START_HERE_KO.md) · [한국어 증거 원장](research/PUBLIC_EVIDENCE_INDEX_KO.md) · [E009 부정결과](experiments/e009/RESULT_KO.md) · [선행연구·검토](research/PUBLIC_REVIEW_PACKET_KO.md#3a-선행연구와-프로젝트의-검증-가능한-추가-기여-구분) · [한국어 전체 목차](navigation/RESEARCH_TOC_KO.md).
+**처음 읽을 자료:** [헌법 초안 보관소](constitution/versions/README.md) · [헌법 계보·용어 대조](constitution/versions/README.md#relationship-to-the-ocp-nes-constitutional-draft) · [역사사례](research/CCPH_RESEARCH_ATLAS_KO.md) · [연구 질문](research/RESEARCH_OVERVIEW_KO.md) · [한국어 안내](navigation/START_HERE_KO.md) · [한국어 증거 원장](research/PUBLIC_EVIDENCE_INDEX_KO.md) · [E009 부정결과](experiments/e009/RESULT_KO.md) · [선행연구·검토](research/PUBLIC_REVIEW_PACKET_KO.md#3a-선행연구와-프로젝트의-검증-가능한-추가-기여-구분) · [한국어 전체 목차](navigation/RESEARCH_TOC_KO.md).
+
+**헌법 상태:** 보관된 v0.5/v0.6은 미비준 초안입니다. AUREN-All의 OCP-NES v4.0-DRAFT는 별도 전문 초안이며 v0.6을 대체하거나 확인된 직계 후속판이 아닙니다.
 
 **출처 표시 및 재사용:** [인용 정보](CITATION.cff) · [기여·출처·권리](ATTRIBUTION_AND_CONTRIBUTION_BOUNDARY.md) · [선행 원저작과 응용](PRIOR_ART_RIGHTS_AND_DERIVATION_EN_KO.md). 축약하기 전 창시 목적 전문도 [이전 Git 판본](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/3fefa0c121341a0569e026f34a9e87479afa52a4/README.md)에 보존돼 있다.
 
