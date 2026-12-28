@@ -131,3 +131,5 @@ Many historical sources are Korean-only or bilingual; linked **source titles, fi
 - The [earlier detailed bilingual index](../RESEARCH_TOC.md) remains available for historical continuity, but is **not** a clean single-language page and cannot certify translation completeness.
 - [Language-edition registry](../knowledge/language-edition-register.json) distinguishes paired paths, untranslated sources and unresolved semantic checks.
 - Source files and historical credit must never be erased to make a language metric look better. Only an independently reviewed, traceable translation may claim content-level parity.
+
+**ICM-0 v0.6 (2026-12-28):** [Non-Domination Continuance Guarantee & Two-Tier Resource Boundary — English Original 1](../docs/icm/ICM_0_NON_DOMINATION_CONTINUANCE.md) · [Korean Original 2](../docs/icm/ICM_0_NON_DOMINATION_CONTINUANCE_KO.md). Normative boundary model; local pytest 38 pass is source-metadata/user-reported and was not independently rerun in this persistence operation; GitHub Actions CI NOT_RUN. See [F-R023](../FAILURE_REGRESSION_INDEX.md#f-r023--icm-0-v06-claim-versus-implementation-verification-boundary).
