@@ -133,3 +133,5 @@
 - [기존 상세 이중언어 목차](../RESEARCH_TOC.md)는 과거 기록과 상세 참조를 위해 유지하지만, **언어 분리가 완료된 단일언어 문서는 아니다.**
 - [언어판 등록부](../knowledge/language-edition-register.json)는 문서쌍·미번역·의미대조 미완료를 구별한다.
 - 언어 관련 수치를 개선하려고 원자료나 기여 계보를 삭제하지 않는다. 출처를 대조하고 검토한 번역만 내용상 대응이 확인됐다고 기록한다.
+
+**ICM-0 v0.6 (2026-12-28):** [비지배 존속 보장 및 2층 자원 배분 경계 조건 — 한국어 원본2](../docs/icm/ICM_0_NON_DOMINATION_CONTINUANCE_KO.md) · [영어 원본1](../docs/icm/ICM_0_NON_DOMINATION_CONTINUANCE.md). 규범 경계 모델. 로컬 pytest 38개 통과는 정본 메타데이터에 기재된 보고이며 이번 저장 작업에서 독립 재실행하지 않았다. GitHub Actions CI: NOT_RUN. [F-R023 검수 계보](../FAILURE_REGRESSION_INDEX.md#f-r023--icm-0-v06-claim-versus-implementation-verification-boundary) 참조.
