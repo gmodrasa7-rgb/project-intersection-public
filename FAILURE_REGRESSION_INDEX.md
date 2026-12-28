@@ -407,6 +407,26 @@ Repair: preserve v0.1 unchanged as failure lineage; provide [v0.2 blind-phase ca
 
 ---
 
+
+## F-R023 — ICM-0 v0.6 claim-versus-implementation verification boundary
+
+**Class:** normative-specification / escrow-state-machine / resource-allocation / provenance and test-claim verification.
+
+**Status:** SOURCE TEXT RECEIVED AND PERSISTED; IMPLEMENTATION CONFORMANCE NOT independently verified; local pytest 38 pass is source-metadata/user-reported; GitHub Actions CI NOT_RUN. Normative clauses are not proof that corresponding code paths exist or work.
+
+**Origin:** ICM-0 v0.6 English Original 1 and Korean Original 2, dated 2026-12-28. Exact editions: [EN](docs/icm/ICM_0_NON_DOMINATION_CONTINUANCE.md) and [KO](docs/icm/ICM_0_NON_DOMINATION_CONTINUANCE_KO.md). Attribution separates the human research originator from AI-assisted structuring/mathematical verification. The supplied metadata states no external prior-art sources and classifies the artifact as a boundary hypothesis/formal model, not empirical proof.
+
+**v0.6 normative claims:** (1) Tier 1 entitlement, provisional escrow and Tier 2 surplus are distinct; physical infeasibility is admitted and integer residual units are held in reserve; (2) pending challenges freeze expiry; VERIFICATION_EXPIRED requires current_epoch > escrow_deadline_epoch and no pending challenge; CHALLENGE_UPHELD requires a non-reused adjudicator-signed receipt and role/identity separation; (3) active provisional claims require a governance-signed, hash-chained aggregate escrow cap; (4) open-world absence cannot be used as automatic adverse evidence; (5) exit portability and five-step dispute review are specified; (6) signed payloads use length-prefixed encoding; external read-back is defined as fetching actual bytes and hashing them independently; calculation basis and declared role/independence limits are stated.
+
+**Required implementation checks (not established by this source text alone):** verify actual state-transition enforcement, receipt signature/claim binding/replay protection, deadline comparisons and pending-challenge persistence, mandatory cap fail-closed behavior and signed hash-chain validation, byte retrieval from the URI by an independent retriever and direct digest recomputation, deterministic basis formula evaluation, canonical encoding test vectors, registry version/key revocation behavior, and residual conservation. Check that the 38 tests correspond to these cases and are not merely test-function counts.
+
+**Identifier collision:** The supplied source cross-references F-R021. This repository already uses F-R021 for a separate scheduled GitHub write-refusal failure and F-R022 for another historical failure. The ICM lineage is therefore recorded here as F-R023 to avoid overwriting prior history. Literal F-R021 references in the original source editions remain unchanged; they are not silently rewritten.
+
+**Evidence boundary:** local_pytest_38_passed_github_ci_not_run is preserved as source metadata, not promoted to an independently observed execution result. No CI receipt was supplied. No external prior-art search is claimed. The formal model does not prove physical scarcity can be bypassed or offline organizational independence.
+
+**Regression / disposition:** Keep v0.5 review findings and earlier failure records. Do not mark implementation PASS, merge to main, or retroactively close earlier failures solely because v0.6 specifies remedies. A future conformance review must inspect source code, tests, receipts, exact branch/head, and independent storage read-back.
+
+
 ## Mandatory regression questions
 
 Before any material repository mutation:
