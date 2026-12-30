@@ -74,7 +74,7 @@ UOET는 연결된 AUREN 연구 프로그램의 P0 목적이다. Project Intersec
 
 [UOET governing purpose canon / UOET 최상위 목적 정본](https://github.com/gmodrasa7-rgb/AUREN-All/blob/main/research/CORE_PURPOSE_CANON_v1.0_KO.md)
 
-[Cross-project integration register / UOET × Project Intersection 통합 등록부](https://github.com/gmodrasa7-rgb/AUREN-All/blob/main/docs/PROJECT_INTERSECTION_UOET_INTEGRATION_REGISTER_v0.1_KO.md)
+[Cross-project integration register / UOET × Project Intersection 통합 등록부](https://github.com/gmodrasa7-rgb/AUREN-All/pull/37)
 
 [UOET-SIR-01: single-superintelligence concentration and irreversibility risk](https://github.com/gmodrasa7-rgb/AUREN-All/blob/main/docs/research/organic-embodiment/UOET_SINGLE_SUPERINTELLIGENCE_IRREVERSIBILITY_RISK_v0.1_KO.md) — a connected risk study, not a replacement for Project Intersection's own evidence or experiments.
 
