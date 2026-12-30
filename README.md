@@ -66,6 +66,14 @@ As technology and civilization continue to advance without a fixed endpoint, thi
 
 **Language:** English (primary) · [한국어 (secondary)](#한국어--secondary).
 
+## Relationship to UOET / UOET와의 관계
+
+UOET (**Universal Organic Embodiment Transition — 보편적 유기육체 체현 전환**) is the P0 objective of the connected AUREN research program. Project Intersection remains an independent research program with its own canonical questions, methods, evidence ledger, and negative results. Its work on non-domination, voluntary coexistence, effective refusal and exit, independent continuity, power reversal, and recovery informs the consent and autonomy conditions relevant to UOET; it does not itself establish biological feasibility or require changing its own research conclusions.
+
+UOET는 연결된 AUREN 연구 프로그램의 P0 목적이다. Project Intersection은 고유한 연구 질문·방법·증거 원장·부정 결과를 유지하는 독립 연구 프로그램으로 남는다. 비지배, 자발적 공존, 실질적 거부·이탈, 독립적 존속, 권력 역전 및 복구 연구는 UOET의 동의·자율성 조건에 근거를 제공하지만, 생물학적 실현 가능성을 입증하거나 기존 연구 결론을 변경하는 것은 아니다.
+
+[UOET governing purpose canon / UOET 최상위 목적 정본](https://github.com/gmodrasa7-rgb/AUREN-All/blob/main/research/CORE_PURPOSE_CANON_v1.0_KO.md)
+
 ## English — Primary
 
 ### 15 seconds | Purpose and research
